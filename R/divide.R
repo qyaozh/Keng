@@ -2,18 +2,19 @@
 #'
 #' @param x A numeric vector.
 #' @param criterion A character value `"1sd"` or a numeric value between 0 and 0.5.
+#' @param ordered Logical, determining return an ordered or unordered factor.
 #'
 #' @details `divide()` divides a vector into three groups using the criterion of 1 SD,
 #' or proportions like 0.27. Differing from `cut()`, the medium interval of `divide()`
 #' does not include the left and right limits.
 #'
-#' @returns An ordered factor with levels "Low < Medium < High".
+#' @returns An ordered or unordered factor with levels Low, Medium, and High.
 #' @export
 #'
 #' @examples x <- 1:100
 #' divide(x)
 #' divide(x, 0.27)
-divide <- function(x, criterion = "1sd") {
+divide <- function(x, criterion = "1sd", ordered = TRUE) {
   stopifnot(is.numeric(x))
   if (criterion == "1sd") {
     ll <- mean(x, na.rm = TRUE) - stats::sd(x, na.rm = TRUE)
@@ -27,5 +28,5 @@ divide <- function(x, criterion = "1sd") {
   c[x <= ll] <- "Low"
   c[x >= ul] <- "High"
   c[x > ll & x < ul] <- "Medium"
-  ordered(c, levels = c("Low", "Medium", "High"))
+  factor(c, levels = c("Low", "Medium", "High"), ordered = ordered)
 }
