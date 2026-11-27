@@ -1,6 +1,7 @@
 # Keng 2026.11.0
 
 * `divide()` has been rewritten. It's left to users to determine whether the returned factor is ordered.
+* `dtukey()` has been added to compute the density of the studentized range distribution.
 
 # Keng 2026.9.0
 

@@ -52,6 +52,10 @@ from the D (depression) research.
 Four data sets (i.e., `well`, `well1`, `well2`, `well3`) from the W
 (well-being) research.
 
+### Distribution
+
+`dtukey()` computes the density of the studentized range distribution.
+
 ### Variable transformation
 
 `Scale()` could standardize the mean and standard deviation of `x`

@@ -9,7 +9,7 @@
 #' `well2`, and `well3` serves to support users' practicing data wrangling.
 #'
 #' @format ## `well`
-#' The 3rd wave data frame with 200 rows and 152 columns:
+#' The 3rd wave data frame with 200 rows and 50 columns:
 #' \describe{
 #'   \item{id}{Participant id}
 #'   \item{gender}{Gender. 0 = boy, 1 = girl. This variable ends with "100".

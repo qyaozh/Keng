@@ -54,6 +54,10 @@ Four data sets (i.e., `depress`, `depress1`, `depress2`, `depress3`) from the D 
 
 Four data sets (i.e., `well`, `well1`, `well2`, `well3`) from the W (well-being) research.
 
+### Distribution
+
+`dtukey()` computes the density of the studentized range distribution.
+
 ### Variable transformation
 
 `Scale()` could standardize the mean and standard deviation of `x` (including transforming it to its z-score). To change the origin of `x`, just change its mean.

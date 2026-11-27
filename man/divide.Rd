@@ -4,15 +4,17 @@
 \alias{divide}
 \title{Divide a vector into three groups}
 \usage{
-divide(x, criterion = "1sd")
+divide(x, criterion = "1sd", ordered = TRUE)
 }
 \arguments{
 \item{x}{A numeric vector.}
 
 \item{criterion}{A character value \code{"1sd"} or a numeric value between 0 and 0.5.}
+
+\item{ordered}{Logical, determining return an ordered or unordered factor.}
 }
 \value{
-An ordered factor with levels "Low < Medium < High".
+An ordered or unordered factor with levels Low, Medium, and High.
 }
 \description{
 Divide a vector into three groups
