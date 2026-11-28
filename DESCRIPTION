@@ -8,23 +8,23 @@ Authors@R:
     email = "qingyaozhang@outlook.com", 
     role = c("aut", "cre"),
     comment = c(ORCID = "0000-0002-6891-5982"))
-Description: Miscellaneous functions and data used in psychological research and teaching. Keng 
-    currently has four built-in datasets, and could 
-    (1) compute the density of the the studentized range distribution;
-    (2) scale a vector; 
-    (3) divide a vector into three groups, 
-    (4) compute the cut-off values of Pearson's r with known sample size; 
-    (5) test the significance and compute the post-hoc power for Pearson's r with known sample size; 
-    (6) conduct a priori power analysis and plan the sample size for Pearson's r; 
-    (7) compare lm()'s fitted outputs using R-squared, f_squared, post-hoc power, 
+Description: Miscellaneous data and functions used in psychological research and teaching, such as:
+    (1) computing the density of the studentized range distribution;
+    (2) scaling a vector; 
+    (3) dividing a vector into three groups; 
+    (4) computing the cut-off values of Pearson's r with known sample size; 
+    (5) testing the significance and computing the post-hoc power for Pearson's r with known sample size; 
+    (6) conducting a priori power analysis and planning the sample size for Pearson's r; 
+    (7) comparing lm()'s fitted outputs using R-squared, f_squared, post-hoc power, 
     and PRE (Proportional Reduction in Error, also called partial R-squared or 
-    partial Eta-squared); 
-    (8) calculate PRE from partial correlation, Cohen's f, or f_squared; 
-    (9) conduct a priori power analysis and plan the sample size for one or a set of predictors in 
+    partial eta-squared); 
+    (8) calculating PRE from partial correlation, Cohen's f, or f_squared; 
+    (9) conducting a priori power analysis and planning the sample size for one or a set of predictors in 
     regression analysis; 
-    (10) conduct post-hoc power analysis for one or a set of predictors in 
-    regression analysis with known sample size; (10) randomly pick numbers for Chinese Super Lotto
-    and Double Color Balls; (11) assess course objective achievement in Outcome-Based Education.
+    (10) conducting post-hoc power analysis for one or a set of predictors in 
+    regression analysis with a known sample size; 
+    (11) randomly picking numbers for Chinese Super Lotto and Double Color Balls; 
+    (12) assessing course objective achievement in Outcome-Based Education.
 License: CC BY 4.0
 Language: en-US
 Encoding: UTF-8
