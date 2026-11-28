@@ -18,24 +18,16 @@
 #'
 #' @examples dtukey(1, 3, 196)
 dtukey <- function(q, nmeans, df, nranges = 1, method = "Richardson", ...) {
-  stopifnot(is.numeric(q),
-            is.numeric(nmeans),
-            is.numeric(df),
-            is.numeric(nranges),
-            nmeans > 1,
-            df > 0,
-            nranges >= 1)
-  method <- match.arg(method)
-  vapply(q,
-         function(qq) {
-           # 支持域 q >= 0，负值密度为 0
-           if (qq < 0) return(0)
-           # 避免 0 处中心差分探到负值区，用右导数近似
-           x0 <- max(qq, 1e-8)
-
-           numDeriv::grad(function(x) ptukey(q = x, nmeans = nmeans, df = df, nranges = nranges, lower.tail = TRUE, log.p = FALSE),
-                          x = x0,
-                          method = method,
-                          ...)},
-         numeric(1))
+  stopifnot(all(is.numeric(c(q, nmeans, df, nranges))),
+            nmeans > 1, df > 0, nranges >= 1)
+  method <- match.arg(method, c("Richardson", "simple"))
+  F <- function(x) ptukey(x, nmeans, df, nranges, lower.tail = TRUE,  log.p = FALSE)
+  S <- function(x) ptukey(x, nmeans, df, nranges, lower.tail = FALSE, log.p = FALSE)
+  vapply(q, function(qq) {
+    if (qq < 0) return(0)
+    if (qq < 1e-4) return(numDeriv::grad(F, qq, method = method, side = 1, ...))
+    if (qq < 4) numDeriv::grad(F, qq, method = method, ...)
+    else       -numDeriv::grad(S, qq, method = method, ...)
+  }, numeric(1))
 }
+
