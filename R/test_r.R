@@ -59,15 +59,16 @@ test_r <- function(r = NULL,
                    power = 0.80){
   n <- as.integer(n)
 
-  stopifnot(r > -1,
-            r < 1,
-            r != 0,
+  stopifnot(length(r) == 1L,
+            is.double(r),
+            abs(r) < 1,
+            length(n) == 1L,
+            n >= 4,
             power > 0,
             power <= 1,
             sig_level > 0,
             sig_level <= 1,
-            !identical(n, integer(0)),
-            n >= 3)
+            !identical(n, integer(0)))
 
   d <- 2 * r / sqrt(1 - r ^ 2) # approximate estimate of d
 

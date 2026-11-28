@@ -33,7 +33,7 @@
 #' Scale(x, m = 100, sd = 15)
 
 Scale <- function(x, m = 0, sd = NULL) {
-  stopifnot(is.numeric(x))
+  stopifnot(is.numeric(x), is.vector(x))
   if (is.null(m))
     m <- mean(x, na.rm = TRUE)
   else
