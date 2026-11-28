@@ -1,6 +1,6 @@
 Package: Keng
 Title: Knock Errors Off Nice Guesses
-Version: 2026.12.0
+Version: 2026.12.1
 Authors@R: 
     person(
     given = "Qingyao",
