@@ -16,17 +16,51 @@
 #'
 #' @examples dtukey(1, 3, 196)
 dtukey <- function(q, nmeans, df, nranges = 1) {
-  vapply(q, function(qq) {
+  stopifnot(
+    is.numeric(q),
+    is.numeric(nmeans), is.numeric(df), is.numeric(nranges),
+    nmeans > 1, df > 0, nranges >= 1
+  )
+
+  h  <- .Machine$double.eps^(1/3)    # ~6.06e-6, central step
+  h1 <- 1e-5                         # one-sided step near the boundary
+
+  vapply(as.numeric(q), function(qq) {
     if (qq < 0) return(0)
+
     env <- list2env(list(
-      x = qq, nmeans = as.numeric(nmeans),
-      df = as.numeric(df), nranges = as.numeric(nranges)
+      x = qq, nmeans = nmeans, df = df, nranges = nranges
     ))
-    g <- stats::numericDeriv(
-      quote(stats::ptukey(x, nmeans, df, nranges, lower.tail = TRUE)),
-      theta = "x", rho = env, central = TRUE
-    )
-    as.numeric(attr(g, "gradient"))
+
+    d_lower <- function(central, eps, dir = 1) {
+      g <- stats::numericDeriv(
+        quote(stats::ptukey(x, nmeans, df, nranges, lower.tail = TRUE)),
+        theta = "x", rho = env,
+        central = central, eps = eps, dir = dir
+      )
+      as.numeric(attr(g, "gradient"))
+    }
+
+    d_upper <- function(eps) {
+      g <- stats::numericDeriv(
+        quote(stats::ptukey(x, nmeans, df, nranges, lower.tail = FALSE)),
+        theta = "x", rho = env,
+        central = TRUE, eps = eps
+      )
+      as.numeric(attr(g, "gradient"))
+    }
+
+    if (qq < h) {
+      # Boundary: a central step would probe x - h < 0, where the lower-tail
+      # CDF is flat at 0, halving the density. Use a right-sided difference.
+      d_lower(central = FALSE, eps = h1, dir = 1)
+    } else if (stats::ptukey(qq, nmeans, df, nranges, lower.tail = TRUE) <= 0.5) {
+      # Left / central region: lower-tail probability is the smaller one.
+      d_lower(central = TRUE, eps = h)
+    } else {
+      # Right tail: upper-tail probability is the smaller one. Its derivative
+      # is -f(q), so negate to recover the density.
+      -d_upper(eps = h)
+    }
   }, numeric(1))
 }
-
