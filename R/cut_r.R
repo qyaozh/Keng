@@ -1,6 +1,7 @@
 #' Cut-off values of Pearson's correlation r with known sample size n.
 #'
-#' @param n Sample size of Pearson's correlation r. `n` should be larger than 3.
+#' @param n Sample size of Pearson's correlation r. n could be a vector.
+#' All elements of n should be larger than 3.
 #'
 #' @return A data.frame including the cut-off values of r at the significance levels of p = 0.1, 0.05, 0.01, 0.001.
 #' r with the absolute value larger than the cut-off value is significant at the corresponding significance level.
