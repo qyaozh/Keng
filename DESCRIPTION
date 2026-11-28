@@ -12,8 +12,8 @@ Description: Miscellaneous data and functions used in psychological research and
     (1) computing the density of the studentized range distribution;
     (2) scaling a vector; 
     (3) dividing a vector into three groups; 
-    (4) computing the cut-off values of Pearson's r with known sample size; 
-    (5) testing the significance and computing the post-hoc power for Pearson's r with known sample size; 
+    (4) computing the cut-off values of Pearson's r with a known sample size; 
+    (5) testing the significance and computing the post-hoc power for Pearson's r with a known sample size; 
     (6) conducting a priori power analysis and planning the sample size for Pearson's r; 
     (7) comparing lm()'s fitted outputs using R-squared, f_squared, post-hoc power, 
     and PRE (Proportional Reduction in Error, also called partial R-squared or 
