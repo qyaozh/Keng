@@ -4,7 +4,7 @@
 \alias{dtukey}
 \title{Density of the Studentized Range Distribution}
 \usage{
-dtukey(q, nmeans, df, nranges = 1, method = "Richardson", ...)
+dtukey(q, nmeans, df, nranges = 1)
 }
 \arguments{
 \item{q}{Vector of quantiles.}
@@ -14,10 +14,6 @@ dtukey(q, nmeans, df, nranges = 1, method = "Richardson", ...)
 \item{df}{Degrees of freedom for s (Error).}
 
 \item{nranges}{Number of independent ranges (for simultaneous coverage). Default is 1.}
-
-\item{method}{One of "Richardson", "simple", or "complex" indicating the method to use for the approximation.}
-
-\item{...}{Additional arguments passed to numDeriv::grad (usually not needed).}
 }
 \value{
 Density of the Studentized Range Distribution.

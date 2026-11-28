@@ -15,7 +15,7 @@
 #' @export
 #'
 #' @examples dtukey(1, 3, 196)
-dtukey_base <- function(q, nmeans, df, nranges = 1) {
+dtukey <- function(q, nmeans, df, nranges = 1) {
   vapply(q, function(qq) {
     if (qq < 0) return(0)
     env <- list2env(list(
