@@ -4,19 +4,20 @@
 \alias{dtukey}
 \title{Density of the Studentized Range Distribution}
 \usage{
-dtukey(q, nmeans, df, nranges = 1)
+dtukey(q, nmeans, df, nranges = 1L)
 }
 \arguments{
 \item{q}{Vector of quantiles.}
 
-\item{nmeans}{Number of means (groups) being compared.}
+\item{nmeans}{Number of means (groups) being compared. Greater than 1. Internally coerced to integer.}
 
-\item{df}{Degrees of freedom for s (Error).}
+\item{df}{Degrees of freedom for s (Error). Should be equal to or greater than 2.}
 
-\item{nranges}{Number of independent ranges (for simultaneous coverage). Default is 1.}
+\item{nranges}{Number of independent ranges (for simultaneous coverage).
+Should be equal to or greater than 1. Default is 1. Internally coerced to integer.}
 }
 \value{
-Density of the Studentized Range Distribution.
+Density of the studentized range distribution.
 }
 \description{
 Density of the Studentized Range Distribution
@@ -25,7 +26,7 @@ Density of the Studentized Range Distribution
 dtukey(1, 3, 196)
 }
 \references{
-Copenhaver MD, Holland B (1988).
+Copenhaver, M.D., & Holland, B. (1988).
 Computation of the distribution of the maximum studentized range statistic
 with application to multiple significance testing of simple effects.
 \emph{Journal of Statistical Computation and Simulation}, \emph{30}(1), 1–15.
