@@ -4,8 +4,6 @@
 #' @param nmeans Number of means (groups) being compared.
 #' @param df Degrees of freedom for s (Error).
 #' @param nranges Number of independent ranges (for simultaneous coverage). Default is 1.
-#' @param method One of "Richardson", "simple", or "complex" indicating the method to use for the approximation.
-#' @param ... Additional arguments passed to numDeriv::grad (usually not needed).
 #'
 #' @return Density of the Studentized Range Distribution.
 #'
@@ -17,17 +15,18 @@
 #' @export
 #'
 #' @examples dtukey(1, 3, 196)
-dtukey <- function(q, nmeans, df, nranges = 1, method = "Richardson", ...) {
-  stopifnot(all(is.numeric(c(q, nmeans, df, nranges))),
-            nmeans > 1, df > 0, nranges >= 1)
-  method <- match.arg(method, c("Richardson", "simple"))
-  F <- function(x) ptukey(x, nmeans, df, nranges, lower.tail = TRUE,  log.p = FALSE)
-  S <- function(x) ptukey(x, nmeans, df, nranges, lower.tail = FALSE, log.p = FALSE)
+dtukey_base <- function(q, nmeans, df, nranges = 1) {
   vapply(q, function(qq) {
     if (qq < 0) return(0)
-    if (qq < 1e-4) return(numDeriv::grad(F, qq, method = method, side = 1, ...))
-    if (qq < 4) numDeriv::grad(F, qq, method = method, ...)
-    else       -numDeriv::grad(S, qq, method = method, ...)
+    env <- list2env(list(
+      x = qq, nmeans = as.numeric(nmeans),
+      df = as.numeric(df), nranges = as.numeric(nranges)
+    ))
+    g <- stats::numericDeriv(
+      quote(stats::ptukey(x, nmeans, df, nranges, lower.tail = TRUE)),
+      theta = "x", rho = env, central = TRUE
+    )
+    as.numeric(attr(g, "gradient"))
   }, numeric(1))
 }
 
