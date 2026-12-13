@@ -30,15 +30,6 @@
 #'   HEEMA measures hedonic (item 01, 04, 06, 07, 09, 16),
 #'   eudaimonic (item 02, 03, 05, 08, 10), and extrinsic (item 11, 12, 13, 14, 15)
 #'   well-being motivations on a 7-point scale (1 = not at all, 7 = very much).}
-#'   \item{cssp01}{Career Social Support from Parents, item 01.
-#'   CSS investigates material (item 01, 02, 03), advice (item 04, 05, 06, 07, 08, 09),
-#'   emotional (item 10, 11, 12, 13), and information (14, 15, 16, 17, 18, 19, 20)
-#'   support from parents, siblings, relatives, friends, and teachers using
-#'   a 5-point scale (1 = almost none, 5 = very much; Hou et al., 2010).}
-#'   \item{csss01}{Career Social Support from Siblings, item 01.}
-#'   \item{csst01}{Career Social Support from Teachers, item 01.}
-#'   \item{cssf01}{Career Social Support from Friends, item 01.}
-#'   \item{cssr01}{Career Social Support from Relatives, item 01.}
 #'   \item{grit01}{Grit scale, item 01. Grit is rated on a 5-point scale
 #'   (1 = not at all like me, 5 = very much like me).
 #'   Item 1, 3, 5, and 6 should be reverse-scored.
