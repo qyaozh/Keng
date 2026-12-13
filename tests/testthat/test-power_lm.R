@@ -6,12 +6,11 @@ test_that("power_lm", {
   expect_equal(out1, out2, ignore_attr = TRUE)
 
   # test 2, power_lm, compare_lm
-  data(depress)
-  depress <- depress[!(is.na(depress$cope_task1)|(is.na(depress$cope_emo1))),]
-  fit1 <- lm(depr1 ~ cope_task1, depress)
-  fit2 <- lm(depr1 ~ cope_task1 + cope_emo1, depress)
+  data("well1")
+  fit1 <- lm(flourish ~ csss + cssr + cssf + csst, well1)
+  fit2 <- lm(flourish ~ csss + cssr + cssf + csst + cssp, well1)
   expect_equal(
-    powered_lm(PRE = compare_lm(fit1, fit2)[8, 4], PC = 2, PA = 3, n = nrow(depress))$F,
+    powered_lm(PRE = compare_lm(fit1, fit2)[8, 4], PC = 5, PA = 6, n = nrow(well1))$F,
     compare_lm(fit1, fit2)[9, 4],
     ignore_attr = TRUE)
 

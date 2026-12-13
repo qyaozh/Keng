@@ -71,19 +71,19 @@ Note that in this case you must use the **CORRECT** *PRE* to yield the correct p
 
 ```{r}
 library(Keng)
-data("depress")
+data("well1")
 # WRONG PRE for the one-sample t-test
-(Cohens_d <- effectsize::cohens_d(cope_task1 ~ 1, data = depress)$Cohens_d)
-(r_from_d <- effectsize::d_to_r(Cohens_d, n1 = 94))
+(Cohens_d <- effectsize::cohens_d(flourish ~ 1, data = well1)$Cohens_d)
+(r_from_d <- effectsize::d_to_r(Cohens_d, n1 = 200))
 (PRE_from_d <- r_from_d^2)
 # CORRECT PRE for the one-sample t-test
-out <- t.test(cope_task1 ~ 1, depress)
+out <- t.test(flourish ~ 1, well1)
 (r_from_t <- effectsize::t_to_r(t = out$statistic, df_error = out$parameter)$r)
 (PRE_from_t <- r_from_t^2)
 # PRE from lm()
-fit0 <- lm(cope_task1 ~ 0, depress)
-fit1 <- lm(cope_task1 ~ 1, depress)
-compare_lm(fit0, fit1)[7, 4]
+fit0 <- lm(flourish ~ 0, well1)
+fit1 <- lm(flourish ~ 1, well1)
+compare_lm(fit0, fit1)[8, 4]
 ```
 
 ### Two-sample *t* -test or a binary predictor

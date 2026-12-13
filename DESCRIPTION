@@ -22,9 +22,7 @@ Description: Miscellaneous data and functions used in psychological research and
     (9) conducting a priori power analysis and planning the sample size for one or a set of predictors in 
     regression analysis; 
     (10) conducting post-hoc power analysis for one or a set of predictors in 
-    regression analysis with a known sample size; 
-    (11) randomly picking numbers for Chinese Super Lotto and Double Color Balls; 
-    (12) assessing course objective achievement in Outcome-Based Education.
+    regression analysis with a known sample size.
 License: CC BY 4.0
 Language: en-US
 Encoding: UTF-8

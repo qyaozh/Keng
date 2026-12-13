@@ -1,5 +1,11 @@
 # Keng 2027.0.0
 
+* `depress` datasets has been removed.
+* `well` datasets has been refined.
+* `table()` is a wrapper of `base::table()` using argument `useNA = "ifany"`.
+* `mean()` is a wrapper of `base::mean()` using argument `na.rm = TRUE`.
+* `rowMeanS()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
+
 # Keng 2026.12.1
 
 * `divide()` has been rewritten. It's left to users to determine whether the returned factor is ordered.

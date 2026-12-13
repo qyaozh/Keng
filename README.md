@@ -37,6 +37,11 @@ Before using the `Keng` package, load it using the `library()` function.
 
 ``` r
 library(Keng)
+#> 
+#> Attaching package: 'Keng'
+#> The following objects are masked from 'package:base':
+#> 
+#>     mean, rowMeans, table
 ```
 
 ## List of contents
@@ -45,9 +50,6 @@ Here is a list of the data and functions gathered in the `Keng` package.
 Their usages are detailed in the documentation.
 
 ### Data
-
-Four data sets (i.e., `depress`, `depress1`, `depress2`, `depress3`)
-from the D (depression) research.
 
 Four data sets (i.e., `well`, `well1`, `well2`, `well3`) from the W
 (well-being) research.
@@ -64,6 +66,18 @@ just change its mean.
 
 `divide()` could divide a vector into three groups, using the criterion
 of 1 SD, or proportions like 0.27.
+
+`table()` is a wrapper of `base::table()` using argument
+`useNA = "ifany"`. `table()` is frequently used to check variable
+values. `base::table()` does not report `NA`s and does not give any
+message either, which is dangerous.
+
+`mean()` is a wrapper of `base::mean()` using argument `na.rm = TRUE`.
+`mean()` is frequently used to calculate dimension or scale scores,
+where some items often have `NA`s. Typically, the mean of the remaining
+items is representative to the dimension score or the scale score.
+
+`rowMeanS()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
 
 ### Pearson’s r
 

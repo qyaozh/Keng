@@ -8,6 +8,7 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
+options(scipen = 10)
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -16,78 +17,80 @@ knitr::opts_chunk$set(
 
 ```{r setup}
 library(Keng)
-data(depress)
+data(well1)
 ```
 
-Aiming to help researchers to understand the role of *PRE* in regression, this vignette will present several ways of examining the unique effect of problem-focused coping(`cope_task1`) on depression(`depr1`) controlling for emotion-focused coping(`cope_emo1`) and avoidance coping(`cope_avo1`) using the first-wave data subset in internal data `depress`.
+Aiming to help researchers to understand the role of *PRE* in regression, this vignette will present several ways of examining the unique effect of parental support (`cssp`) on one's flourish (`flourish`) controlling for support from siblings (`csss`), relatives (`cssr`), friends (`cssf`), and teachers (`csst`) using the internal data `well1`.
 
 Four ways will be present in the following: 
 
 - Multiple regression with *t*-test.
 - Hierarchical regression with *F*-test.
-- The *PRE* of the single parameter, the partial regression coefficient of problem-focused coping.
+- The *PRE* of the single parameter, the partial regression coefficient of parental support (`cssp`) .
 - One-predictor regression using the residuals.
 
 ## Multiple regression with *t*-test
 
-Firstly, examine the unique effect of `cope_task1` using *t*-test. Model C (Compact model) regresses `depr1` on `cope_emo1` and `cope_avo1`. Model A(Augmented model) regresses `depr1` on `cope_task1`, `cope_emo1`, and `cope_avo1`. 
+Firstly, examine the unique effect of `cssp` using *t*-test. Model C (Compact model) regresses `flourish` on `csss`, `cssr`, `cssf`, and `csst`. Model A (Augmented model) regresses `flourish` on `csss`, `cssr`, `cssf`, `csst`, and additional `cssp`. 
 
 ```{r}
 # multiple regression
-fitC <- lm(depr1 ~ cope_emo1 + cope_avo1, depress)
-fitA <- lm(depr1 ~ cope_task1 + cope_emo1 + cope_avo1, depress)
+fitC <- lm(flourish ~ csss + cssr + cssf + csst, well1)
+fitA <- lm(flourish ~ csss + cssr + cssf + csst + cssp, well1)
 summary(fitA)
 ```
-As shown, the partial regression coefficient of `cope_task1` is -0.16705, *t*(90) = -3.349, *p* = 0.00119.
+As shown, the partial regression coefficient of `cssp` is 0.40619655, *t*(194) = 3.83174, *p* = 0.00017178.
 
 ## Hierarchical regression with *F*-test
 
-Secondly, examine the unique effect of *cope_task1* using hierarchical regression and its *F*-test. In SPSS, this *F*-test is presented as the *F*-test for *R*^2^ change.
+Secondly, examine the unique effect of *cssp* using hierarchical regression and its *F*-test. In SPSS, this *F*-test is presented as the *F*-test for *R*^2^ change.
 
 ```{r}
 anova(fitC, fitA)
 ```
-As shown, *F* (1, 90) = 11.217, *p* = 0.001185. This *F*-test is equivalent to the *t*-test above, since they both examine the unique effect of *cope_task1*. In the case that the *df* of *F*'s numerator is 1, *F* = *t*^2^, and *t*'s *df* equals to the *df* of *F*'s denominator.
+As shown, *F* (1, 194) = 14.68226, *p* = 0.0001718. This *F*-test is equivalent to the *t*-test above, since they both examine the unique effect of *cssp*. In the case that the *df* of *F*'s numerator is 1, *F* = *t*^2^, and *t*'s *df* equals to the *df* of *F*'s denominator.
 
 ## The *PRE* of the single parameter
 
-Thirdly, examine the unique effect of *cope_task1* using *PRE*.
+Thirdly, examine the unique effect of *cssp* using *PRE*.
 
 ```{r}
 print(compare_lm(fitC, fitA), digits = 3)
 ```
-As shown, *F* (1, 90) = 11.217, *p* = 0.00119. The *F*-test of *PRE* is equivalent to the *F*-test of anova above.
+As shown, *F* (1, 194) = 14.682265, *p* = 0.000172. The *F*-test of *PRE* is equivalent to the *F*-test of anova above.
 
 ## One-predictor regression using the residuals
 
-Fourthly, examine the unique effect of `cope_task1` using residuals. Regress `depr1` on `cope_emo1` and `cope_avo1`, and attain the residuals of `depr1`, `dm_res`, which partials out the effect of `cope_emo1` and `cope_avo1` on `depr1`. 
+Fourthly, examine the unique effect of `cssp` using residuals. Regress `flourish` on `csss`, `cssr`, `cssf`, and `csst`, and attain the residuals of `flourish`, `r_flourish`, which partials out the effects of `csss`, `cssr`, `cssf`, and `csst` on `flourish`. 
 
-Regress `cope_task1` on `cope_emo1` and `cope_avo1`, and attain the residuals of `cope_task1`, `pm_res`, which partials out the effect of `cope_emo1` and `cope_avo1` on `cope_task1`. 
+Regress `cssp` on `csss`, `cssr`, `cssf`, and `csst`, and attain the residuals of `cssp`, `r_cssp`, which partials out the effect of `csss`, `cssr`, `cssf`, and `csst` on `cssp`. 
 
-Correlate `dm_res` with `pm_res`, we attain the partial correlation of `depr1` and `cope_task1`.
-
-```{r}
-dm_res <- lm(depr1 ~ cope_emo1 + cope_avo1, depress)$residuals
-pm_res <- lm(cope_task1 ~ cope_emo1 + cope_avo1, depress)$residuals
-resDat <- data.frame(dm_res, pm_res)
-cor(dm_res, pm_res)
-```
-As shown, the partial correlation of `depr1` and `cope_task1` is -0.3329009.
-
-Regress `dm_res` on `pm_res`, and we attain the unique effect of `cope_task1` on `depr1`.
+Correlate `r_flourish` with `r_cssp`, we attain the partial correlation of `flourish` and `cssp`.
 
 ```{r}
-summary(lm(dm_res ~ pm_res, data.frame(dm_res, pm_res)))
+r_flourish <- lm(flourish ~ csss + cssr + cssf + csst, well1)$residuals
+r_cssp <- lm(cssp ~ csss + cssr + cssf + csst, well1)$residuals
+dat_resid <- data.frame(r_flourish, r_cssp)
+cor(dat_resid)
 ```
+As shown, the partial correlation of `flourish` and `cssp` is 0.2652489994.
 
-As shown, the regression coefficient of `pm_res` equals the partial regression coefficients of `cope_task1` in `fitA`. However, their *t*s, as well as *p*s, are different. Why? Let's examine the unique effect of `pm_res` using *PRE*. Note that the *F*-test of one parameter's *PRE* is equivalent to the *t*-test of this parameter. In addition, Model A is relative to Model C. With your statistical purpose changing, the referents of Model C and Model A change.
+Regress `r_flourish` on `r_cssp`, and we attain the **unique** effect of `cssp` on `flourish`.
 
 ```{r}
-fitC <- lm(dm_res ~ 1, resDat)
-fitA <- lm(dm_res ~ pm_res, resDat)
-print(compare_lm(fitC, fitA), digits = 3)
+summary(lm(r_flourish ~ r_cssp, dat_resid))
 ```
 
-Compare the *PRE* of `pm_res` with the *PRE* of `cope_task1`. It's shown that two *PRE*s are equivalent. However, *df2*s are different, which make *F*s, as well as *p*s, different. In other words, though the unique effect of `cope_task1` is constant, the compact models and augmented models used to evaluate its significance are different, which lead to different comparison conclusions (i.e., *F*-test and *t*-test results). Rethinking the *F*-test formula of *PRE*, we reach the following conclusion: With *PRE* being equal, the significance of *PRE* is determined by the *df* of Model C and the df-change of Model A against Model C. 
+As shown, the regression coefficient of `r_cssp` equals to the partial regression coefficient of `cssp` in regression `flourish ~ csss + cssr + cssf + csst + cssp`. 
+
+However, their *t*s, as well as *p*s, are different. Why? Let's examine the unique effect of `r_cssp`` using *PRE*. Note that the *F*-test of one parameter's *PRE* is equivalent to the *t*-test of this parameter. In addition, Model A is relative to Model C. With the statistical purpose changing, the referents of Model C and Model A change.
+
+```{r}
+fitC <- lm(r_flourish ~ 1, dat_resid)
+fitA <- lm(r_flourish ~ r_cssp, dat_resid)
+compare_lm(fitC, fitA)
+```
+
+Compare the *PRE* of `r_cssp` with the *PRE* of `cssp`, and  it's shown that two *PRE*s are equivalent. However, *df2*s are different, which make *F*s, as well as *p*s, different. In other words, though the unique effect of `cssp` is constant, the compact models and augmented models used to evaluate its significance are different, which lead to different comparison conclusions (i.e., *F*-test and *t*-test results). Rethinking the *F*-test formula of *PRE*, we reach the following conclusion: With *PRE* being equal, the significance of *PRE* is determined by the *df*s of Model C and Model A. 
 
 Therefore, given the *PRE* of a specific set of predictor(s), the power of this specific set of predictor(s) are determined by the sample size *n* and the number of parameters [and hence the total number of predictor(s)] in the regression model. Similarly, given the *PRE* of a specific set of predictor(s), the required power for this specific set of predictor(s), and the number of parameters [and hence the total number of predictor(s)] in the regression model, we could compute the required sample size *n*.
