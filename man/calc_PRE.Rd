@@ -10,7 +10,7 @@ calc_PRE(f = NULL, f_squared = NULL, r_p = NULL)
 \item{f}{Cohen's f. Cohen (1988) suggested >=0.1, >=0.25, and >=0.40 as cut-off values of f for small,
 medium, and large effect sizes, respectively.}
 
-\item{f_squared}{Cohen's f_squared. Cohen (1988) suggested >=0.02, >=0.15, and >=0.35 as cut-off values of f for small,
+\item{f_squared}{Cohen's f_squared. Cohen (1988) suggested >=0.02, >=0.15, and >=0.35 as cut-off values of f^2^ for small,
 medium, and large effect sizes, respectively.}
 
 \item{r_p}{Partial correlation.}

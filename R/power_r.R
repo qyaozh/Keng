@@ -1,6 +1,6 @@
 #' Conduct a priori power analysis, and plan the sample size for r.
 #'
-#' @param r Pearson's correlation. Cohen(1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
+#' @param r Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
 #' @param sig_level Expected significance level.
 #' @param power Expected statistical power.
@@ -8,7 +8,7 @@
 #' Non-integer `n_ul` would be converted to be an integer using `as.integer()`.
 #' `n_ul` should be at least `3L`.
 #'
-#' @details `Power_r()` follows Aberson (2019) approach to conduct power analysis.
+#' @details `power_r()` follows Aberson (2019) approach to conduct power analysis.
 #' `n_ul` determines the upper limit of the interval below which `power_r()` searches
 #' for the minimum required sample size, hence the number of rows of the returned
 #' power table `priori` and the right limit of the horizontal axis of the returned power plot.
@@ -32,13 +32,7 @@
 #' `t_i` (the t-test of `r`),
 #' `p_i` (the p-value of `t_i`),
 #' `delta_i` (the non-centrality parameter of the t-distribution for the alternative hypothesis, given `r` and `n_i`),
-#' `power_i` (the actual power of `r` at the sample size `n_i`);.
-#'
-#' If sample size `n` is given, the following results would also be returned:
-#' Integer `n`, the t_test of `r` at the sample size `n` with
-#' `df`, `SE` of `r`, `p` (the p-value of t-test), and the post-hoc power analysis with
-#' `delta_post` (the non-centrality parameter of the t-distribution for the alternative hypothesis),
-#' and `power_post` (the post-hoc power of `r` at the sample size `n`).
+#' `power_i` (the actual power of `r` at the sample size `n_i`).
 #'
 #' By default, `print()` prints the primary but not all contents of the `Keng_power` class.
 #' To inspect more contents, use `print.AsIs()` or list extracting.

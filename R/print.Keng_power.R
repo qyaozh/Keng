@@ -7,9 +7,8 @@
 #' @export
 #'
 #' @examples power_lm()
-#' power_lm(n = 200)
-#' print(power_lm(n = 200))
-#' x <- power_r(0.2, n = 193)
+#' print(power_lm())
+#' x <- power_r(0.2)
 #' x
 print.Keng_power <- function(x, ...) {
 

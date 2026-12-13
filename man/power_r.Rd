@@ -7,7 +7,7 @@
 power_r(r = 0.2, sig_level = 0.05, power = 0.8, n_ul = 1450000000L)
 }
 \arguments{
-\item{r}{Pearson's correlation. Cohen(1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
+\item{r}{Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 of Pearson's correlation r for small, medium, and large effect sizes, respectively.}
 
 \item{sig_level}{Expected significance level.}
@@ -34,13 +34,7 @@ as cut-off values of \code{d} for small, medium, and large effect sizes, respect
 \code{t_i} (the t-test of \code{r}),
 \code{p_i} (the p-value of \code{t_i}),
 \code{delta_i} (the non-centrality parameter of the t-distribution for the alternative hypothesis, given \code{r} and \code{n_i}),
-\code{power_i} (the actual power of \code{r} at the sample size \code{n_i});.
-
-If sample size \code{n} is given, the following results would also be returned:
-Integer \code{n}, the t_test of \code{r} at the sample size \code{n} with
-\code{df}, \code{SE} of \code{r}, \code{p} (the p-value of t-test), and the post-hoc power analysis with
-\code{delta_post} (the non-centrality parameter of the t-distribution for the alternative hypothesis),
-and \code{power_post} (the post-hoc power of \code{r} at the sample size \code{n}).
+\code{power_i} (the actual power of \code{r} at the sample size \code{n_i}).
 
 By default, \code{print()} prints the primary but not all contents of the \code{Keng_power} class.
 To inspect more contents, use \code{print.AsIs()} or list extracting.
@@ -49,7 +43,7 @@ To inspect more contents, use \code{print.AsIs()} or list extracting.
 Conduct a priori power analysis, and plan the sample size for r.
 }
 \details{
-\code{Power_r()} follows Aberson (2019) approach to conduct power analysis.
+\code{power_r()} follows Aberson (2019) approach to conduct power analysis.
 \code{n_ul} determines the upper limit of the interval below which \code{power_r()} searches
 for the minimum required sample size, hence the number of rows of the returned
 power table \code{priori} and the right limit of the horizontal axis of the returned power plot.

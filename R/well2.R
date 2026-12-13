@@ -4,7 +4,7 @@
 #' involving four data sets, `well`, `well1`, `well2`, and `well3`.
 #' `well1` includes data collected at wave 1, `well2` at wave 2, and `well3` at wave 3.
 #' `well` was created by joining these three datasets fully.
-#' `well` has done reverse-coding, whereas `well1`, `well2`, and `well3` has not.
+#' `well` has done reverse-coding, whereas `well1`, `well2`, and `well3` have not.
 #' `well` serves practicing plotting and statistical analyzing.
 #' `well1`, `well2`, and `well3` serve practicing data wrangling.
 #'
@@ -33,7 +33,7 @@
 #'   CSS investigates material (item 01, 02, 03), advice (item 04, 05, 06, 07, 08, 09),
 #'   emotional (item 10, 11, 12, 13), and information (14, 15, 16, 17, 18, 19, 20)
 #'   support from parents, siblings, relatives, friends, and teachers using
-#'   a 5-point scale (1 = almost none, 5 = very much; Hou et al, 2010).}
+#'   a 5-point scale (1 = almost none, 5 = very much; Hou et al., 2010).}
 #'   \item{csss01}{Career Social Support from Siblings, item 01.}
 #'   \item{csst01}{Career Social Support from Teachers, item 01.}
 #'   \item{cssf01}{Career Social Support from Friends, item 01.}
@@ -45,7 +45,7 @@
 #'   passion (item 01, 03, 05, 06). After reverse scoring,
 #'   high scores indicate high perseverance and passion (Wei & Hu, 2017).}
 #'   \item{flourish01}{Flourish scale, item 01.
-#'   Flourish scale (Tong & Wang, 2017) was rated on a 5-point scale
+#'   Flourish scale (Tong & Wang, 2017) was rated on a 7-point scale
 #'   (1 = very disagree, 7 = very agree),
 #'   with high scores indicating high eudaimonic well-being experience.}
 #'   \item{spne01}{SPNE scale, item 01.
@@ -59,8 +59,8 @@
 #'   \item{pos_emo}{Positive Emotions of SPNE scale.}
 #'   \item{neg_emo}{Negative Emotions of SPNE scale.}
 #'   \item{grit}{Grit.}
-#'   \item{effort}{Perseverance of girt scale.}
-#'   \item{passion}{Passion of girt scale.}
+#'   \item{effort}{Perseverance of grit scale.}
+#'   \item{passion}{Passion of grit scale.}
 #'   \item{eudaimonic}{Eudaimonic well-being motivation of HEEMA scale.}
 #'   \item{hedonic}{Hedonic well-being motivation of HEEMA scale.}
 #'   \item{extrinsic}{Extrinsic well-being motivation of HEEMA scale.}

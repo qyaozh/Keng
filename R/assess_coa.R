@@ -29,13 +29,13 @@
 #' session_weights    <- c(0.2, 0.3, 0.5)
 #' objective_weights1 <- c(0.1, 0.4, 0.5)
 #' objective_weights2 <- c(0.2, 0.2, 0.6)
-#' objective_weights2 <- c(0.3,   0, 0.7)
+#' objective_weights3 <- c(0.3,   0, 0.7)
 #' coa <- assess_coa(
 #'   data,
 #'   session_weights,
 #'   objective_weights1,
 #'   objective_weights2,
-#'   objective_weights2
+#'   objective_weights3
 #' )
 #' head(coa)
 #' attr(coa, "weights")

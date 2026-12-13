@@ -1,6 +1,6 @@
 #' Test the significance, analyze the power, and plan the sample size for r.
 #'
-#' @param r Pearson's correlation. Cohen(1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
+#' @param r Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
 #' @param sig_level Expected significance level.
 #' @param power Expected statistical power.
@@ -10,7 +10,7 @@
 #' @details To test the significance of the r using the one-sample t-test,
 #' the SE of `r` is determined by the following formula: `SE = sqrt((1 - r^2)/(n - 2))`.
 #' Another way is transforming `r` to Fisher's z using the following formula:
-#' `fz = atanh(r)` with the SE of `fz` being `sqrt(n - 3)`.
+#' `fz = atanh(r)` with the SE of `fz` being `1/sqrt(n - 3)`.
 #' Fisher's z is commonly used to compare two Pearson's correlations from independent samples.
 #' Fisher's transformation is presented here only to satisfy the curiosity of users who are
 #' interested in the difference between t-test and Fisher's transformation.

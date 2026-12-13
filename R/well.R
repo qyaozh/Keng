@@ -4,7 +4,7 @@
 #' involving four data sets, `well`, `well1`, `well2`, and `well3`.
 #' `well1` includes data collected at wave 1, `well2` at wave 2, and `well3` at wave 3.
 #' `well` was created by joining these three datasets fully.
-#' `well` has done reverse-coding, whereas `well1`, `well2`, and `well3` has not.
+#' `well` has done reverse-coding, whereas `well1`, `well2`, and `well3` have not.
 #' `well` serves practicing plotting and statistical analyzing.
 #' `well1`, `well2`, and `well3` serve practicing data wrangling.
 #'
@@ -18,7 +18,7 @@
 #'   \item{loan3}{National student loan in the past year. 0 = Not received, 1 = Received.
 #'   The variable name ends with only one digit,
 #'   which indicates the wave this variable was investigated.
-#'   Variables ends with only one digit also follow this variable naming rule.}
+#'   Variables ending with only one digit also follow this variable naming rule.}
 #'   \item{income1}{Monthly income (RMB) of the family, wave1.}
 #'   \item{cost1}{Monthly cost of the participant, wave1. "1" = "<500RMB", "2" = "500-1000RMB",
 #'   "3" = "1000-1500RMB","4" = "1500-2000RMB","5" = "2000-2500RMB", "6" = ">2500RMB".}
@@ -37,7 +37,7 @@
 #'   CSS investigates material (item 01, 02, 03), advice (item 04, 05, 06, 07, 08, 09),
 #'   emotional (item 10, 11, 12, 13), and information (14, 15, 16, 17, 18, 19, 20)
 #'   support from parents, siblings, relatives, friends, and teachers using
-#'   a 5-point scale (1 = almost none, 5 = very much; Hou et al, 2010).}
+#'   a 5-point scale (1 = almost none, 5 = very much; Hou et al., 2010).}
 #'   \item{csss101}{Career Social Support from Siblings, wave 1, item 01.}
 #'   \item{csst101}{Career Social Support from Teachers, wave 1, item 01.}
 #'   \item{cssf101}{Career Social Support from Friends, wave 1, item 01.}
@@ -49,7 +49,7 @@
 #'   passion (item 01, 03, 05, 06). After reverse scoring,
 #'   high scores indicate high perseverance and passion (Wei & Hu, 2017).}
 #'   \item{flourish101}{Flourish scale, wave 1, item 01.
-#'   Flourish scale (Tong & Wang, 2017) was rated on a 5-point scale
+#'   Flourish scale (Tong & Wang, 2017) was rated on a 7-point scale
 #'   (1 = very disagree, 7 = very agree),
 #'   with high scores indicating high eudaimonic well-being experience.}
 #'   \item{spne101}{SPNE scale, wave 1, item 01.
@@ -72,8 +72,8 @@
 #'   \item{pos_emo1}{Positive Emotions of SPNE scale, wave 1.}
 #'   \item{neg_emo1}{Negative Emotions of SPNE scale, wave 1.}
 #'   \item{grit1}{Grit, wave 1.}
-#'   \item{effort1}{Perseverance of girt scale, wave 1.}
-#'   \item{passion1}{Passion of girt scale, wave 1.}
+#'   \item{effort1}{Perseverance of grit scale, wave 1.}
+#'   \item{passion1}{Passion of grit scale, wave 1.}
 #'   \item{eudaimonic1}{Eudaimonic well-being motivation of HEEMA scale, wave 1.}
 #'   \item{hedonic1}{Hedonic well-being motivation of HEEMA scale, wave 1.}
 #'   \item{extrinsic1}{Extrinsic well-being motivation of HEEMA scale, wave 1.}

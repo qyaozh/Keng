@@ -16,7 +16,7 @@
 #' balls <- list(c(front = rep(NA, 5),
 #'                 back = rep(NA, 2))
 #' )
-#  specify the lucky numbers
+#  # specify the lucky numbers
 #' luck <- list(c(front = c(10L, 13L, 14L, 19L, 27L),
 #'                back = c(6L, 10L)))
 #' # limit the max number of draws
@@ -24,7 +24,7 @@
 #' # try
 #' # count the number of draws
 #' i <- 0
-#' while (!identical(balls, luck, max)) {
+#' while (!identical(balls, luck) && i < max) {
 #'   i = i + 1
 #'   balls = pick_sl(verbose = FALSE)
 #'   if (identical(balls, luck)) {

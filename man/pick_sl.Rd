@@ -35,7 +35,7 @@ max <- 9999
 # try
 # count the number of draws
 i <- 0
-while (!identical(balls, luck, max)) {
+while (!identical(balls, luck) && i < max) {
   i = i + 1
   balls = pick_sl(verbose = FALSE)
   if (identical(balls, luck)) {

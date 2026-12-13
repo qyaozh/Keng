@@ -7,7 +7,7 @@
 powered_r(r = 0.2, n = 200L, sig_level = 0.05)
 }
 \arguments{
-\item{r}{Pearson's correlation. Cohen(1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
+\item{r}{Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 of Pearson's correlation r for small, medium, and large effect sizes, respectively.}
 
 \item{n}{The current sample size. Non-integer \code{n} would be converted to be an integer using \code{as.integer()}.

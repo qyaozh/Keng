@@ -19,8 +19,7 @@ Print primary but not all contents of the Keng_power class
 }
 \examples{
 power_lm()
-power_lm(n = 200)
-print(power_lm(n = 200))
-x <- power_r(0.2, n = 193)
+print(power_lm())
+x <- power_r(0.2)
 x
 }

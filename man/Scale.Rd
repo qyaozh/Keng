@@ -25,8 +25,8 @@ The missing values of \code{x} are removed if any.
 
 If \code{m} = 0 (default), and \code{sd} = \code{NULL}(default), \code{x} would be mean-centered (default).
 
-If \code{m} = \code{NULL}, the mean of \code{x} would not changed.
-If \code{m} is not \code{NULL}, the mean of \code{x} would be transformed to \code{sd}.
+If \code{m} = \code{NULL}, the mean of \code{x} would not change.
+If \code{m} is not \code{NULL}, the mean of \code{x} would be transformed to \code{m}.
 
 If \code{m} = \code{NULL} or 0, and \code{sd} = 1, \code{x} would be standardized to be its z-score with m = 0 and sd = 1.
 The mean and standardized score are not necessarily 0 and 1.

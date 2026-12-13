@@ -7,7 +7,7 @@
 #' @export
 #'
 #' @examples plot(power_lm())
-#' out <- power_r(0.2, n = 193)
+#' out <- power_r(0.2)
 #' plot(out)
 plot.Keng_power <- function(x, ...) {
   stopifnot("Keng_power" %in% class(x))
