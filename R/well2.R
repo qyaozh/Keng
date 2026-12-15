@@ -45,8 +45,8 @@
 #'   passion (item 01, 03, 05, 06). After reverse scoring,
 #'   high scores indicate high perseverance and passion (Wei & Hu, 2017).}
 #'   \item{flourish01}{Flourish scale, item 01.
-#'   Flourish scale (Tong & Wang, 2017) was rated on a 7-point scale
-#'   (1 = very disagree, 7 = very agree),
+#'   Flourish scale (Tong & Wang, 2017) use 8 items to evaluate eudaimonic
+#'   well-being experience on a 7-point scale (1 = very disagree, 7 = very agree),
 #'   with high scores indicating high eudaimonic well-being experience.}
 #'   \item{spne01}{SPNE scale, item 01.
 #'   SPNE = Scale of Positive and Negative Experience (Tong & Wang, 2017).
