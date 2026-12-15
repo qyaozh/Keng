@@ -22,12 +22,12 @@
 #'   \item{heema01}{HEEMA scale, item 01.
 #'   HEEMA = The Hedonic, Eudaimonic, and Extrinsic Motivations for Activities (Lefebvre & Huta, 2021).
 #'   The variable name ends with two digits, which indicates the item number.
-#'   HEEMA measures hedonic (item 01, 04, 06, 07, 09, 16),
-#'   eudaimonic (item 02, 03, 05, 08, 10), and extrinsic (item 11, 12, 13, 14, 15)
+#'   HEEMA measures hedonic (items 01, 04, 06, 07, 09, 16),
+#'   eudaimonic (items 02, 03, 05, 08, 10), and extrinsic (items 11, 12, 13, 14, 15)
 #'   well-being motivations on a 7-point scale (1 = not at all, 7 = very much).}
 #'   \item{cssp01}{Career Social Support from Parents, item 01.
-#'   CSS investigates material (item 01, 02, 03), advice (item 04, 05, 06, 07, 08, 09),
-#'   emotional (item 10, 11, 12, 13), and information (14, 15, 16, 17, 18, 19, 20)
+#'   CSS investigates material (items 01, 02, 03), advice (items 04, 05, 06, 07, 08, 09),
+#'   emotional (items 10, 11, 12, 13), and information (items 14, 15, 16, 17, 18, 19, 20)
 #'   support from parents, siblings, relatives, friends, and teachers using
 #'   a 5-point scale (1 = almost none, 5 = very much; Hou et al., 2010).}
 #'   \item{csss01}{Career Social Support from Siblings, item 01.}
@@ -37,8 +37,8 @@
 #'   \item{grit01}{Grit scale, item 01. Grit is rated on a 5-point scale
 #'   (1 = not at all like me, 5 = very much like me).
 #'   Item 1, 3, 5, and 6 should be reverse-scored.
-#'   Grit has two dimensions: perseverance (item 02, 04,  07, 08) and
-#'   passion (item 01, 03, 05, 06). After reverse scoring,
+#'   Grit has two dimensions: perseverance (items 02, 04,  07, 08) and
+#'   passion (items 01, 03, 05, 06). After reverse scoring,
 #'   high scores indicate high perseverance and passion (Wei & Hu, 2017).}
 #'   \item{flourish01}{Flourish scale, item 01.
 #'   Flourish scale (Tong & Wang, 2017) uses 8 items to evaluate eudaimonic
@@ -46,8 +46,8 @@
 #'   with high scores indicating high eudaimonic well-being experience.}
 #'   \item{spne01}{SPNE scale, item 01.
 #'   SPNE = Scale of Positive and Negative Experience (Tong & Wang, 2017).
-#'   SPNE measures positive (item 01, 03, 05, 07, 10, 12) and
-#'   negative (item 02, 04, 06, 08, 9, 11) emotions on a 5-point scale
+#'   SPNE measures positive (items 01, 03, 05, 07, 10, 12) and
+#'   negative (items 02, 04, 06, 08, 9, 11) emotions on a 5-point scale
 #'   (1 = very rarely or never, 5 = very often or always).
 #'   High positive emotion and low negative emotion indicate high hedonic well-being.}
 #'   \item{flourish}{Flourish. All scale and dimension scores are
