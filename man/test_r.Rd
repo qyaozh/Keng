@@ -10,7 +10,7 @@ test_r(r = NULL, n = NULL, sig_level = 0.05, power = 0.8)
 \item{r}{Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 of Pearson's correlation r for small, medium, and large effect sizes, respectively.}
 
-\item{n}{Sample size of r. Non-integer \code{n} would be converted to be an integer using \code{as.integer()}.
+\item{n}{Sample size of r. Non-integer \code{n} is coerced to integer via \code{as.integer()}.
 \code{n} should be at least 3.}
 
 \item{sig_level}{Expected significance level.}

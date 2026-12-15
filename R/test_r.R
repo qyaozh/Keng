@@ -4,7 +4,7 @@
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
 #' @param sig_level Expected significance level.
 #' @param power Expected statistical power.
-#' @param n Sample size of r. Non-integer `n` would be converted to be an integer using `as.integer()`.
+#' @param n Sample size of r. Non-integer `n` is coerced to integer via `as.integer()`.
 #' `n` should be at least 3.
 #'
 #' @details To test the significance of the r using the one-sample t-test,

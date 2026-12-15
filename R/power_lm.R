@@ -5,14 +5,14 @@
 #' Cohen (1988) suggested >=0.02, >=0.13, and >=0.26 as cut-off values of PRE for small,
 #' medium, and large effect sizes, respectively.
 #' @param PC Number of parameters of model C (compact model) without focal predictors of interest.
-#' Non-integer `PC` would be converted to be an integer using `as.integer()`.
+#' Non-integer `PC` is coerced to integer via `as.integer()`.
 #' @param PA Number of parameters of model A (augmented model) with focal predictors of interest.
-#' Non-integer `PA` would be converted to be an integer using `as.integer()`.
+#' Non-integer `PA` is coerced to integer via `as.integer()`.
 #' `as.integer(PA)` should be larger than `as.integer(PC)`.
 #' @param sig_level Expected significance level for effects of focal predictors.
 #' @param power Expected statistical power for effects of focal predictors.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
-#' Non-integer `n_ul` would be converted to be an integer using `as.integer()`.
+#' Non-integer `n_ul` is coerced to integer via `as.integer()`.
 #' `as.integer(n_ul)` should be at least `as.integer(PA) + 1`.
 #'
 #' @details `n_ul` determines the upper limit of the interval below which power_lm() searches for the minimum required sample size,

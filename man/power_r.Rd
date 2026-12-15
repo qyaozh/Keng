@@ -15,7 +15,7 @@ of Pearson's correlation r for small, medium, and large effect sizes, respective
 \item{power}{Expected statistical power.}
 
 \item{n_ul}{The upper limit of the sample size below which the minimum required sample size is searched for.
-Non-integer \code{n_ul} would be converted to be an integer using \code{as.integer()}.
+Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.
 \code{n_ul} should be at least \code{3L}.}
 }
 \value{

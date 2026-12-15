@@ -5,7 +5,7 @@
 #' @param sig_level Expected significance level.
 #' @param power Expected statistical power.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
-#' Non-integer `n_ul` would be converted to be an integer using `as.integer()`.
+#' Non-integer `n_ul` is coerced to integer via `as.integer()`.
 #' `n_ul` should be at least `3L`.
 #'
 #' @details `power_r()` follows Aberson (2019) approach to conduct power analysis.

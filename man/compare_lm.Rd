@@ -21,13 +21,13 @@ compare_lm(
 
 \item{n}{Sample size of the model C or model A.
 Model C and model A must use the same sample, and hence have the same sample size.
-Non-integer \code{n} would be converted to be an integer using \code{as.integer()}.}
+Non-integer \code{n} is coerced to integer via \code{as.integer()}.}
 
 \item{PC}{The number of parameters in model C.
-Non-integer \code{PC} would be converted to be an integer using \code{as.integer()}.}
+Non-integer \code{PC} is coerced to integer via \code{as.integer()}.}
 
 \item{PA}{The number of parameters in model A.
-Non-integer \code{PA} would be converted to be an integer using \code{as.integer()}.
+Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
 \code{as.integer(PA)} should be larger than \code{as.integer(PC)}.}
 
 \item{SSEC}{The Sum of Squared Errors (SSE) of model C.}
@@ -46,7 +46,7 @@ If fitC and fitA are not inferior to the intercept-only model,
 R-squared, Adjusted R-squared, PRE, PRE_adjusted, and f_squared for the full model
 (compared with the baseline model) are reported for model C and model A.
 If model C or model A has at least one predictor, F-test with p,
-and post-hoc power would be computed for the corresponding full model.
+and post-hoc power is computed for the corresponding full model.
 }
 \description{
 Compare lm()'s fitted outputs using PRE and R-squared.
