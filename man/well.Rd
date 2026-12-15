@@ -47,8 +47,8 @@ Grit has two dimensions: perseverance (item 02, 04,  07, 08) and
 passion (item 01, 03, 05, 06). After reverse scoring,
 high scores indicate high perseverance and passion (Wei & Hu, 2017).}
 \item{flourish101}{Flourish scale, wave 1, item 01.
-Flourish scale (Tong & Wang, 2017) was rated on a 7-point scale
-(1 = very disagree, 7 = very agree),
+Flourish scale (Tong & Wang, 2017) use 8 items to evaluate eudaimonic
+well-being experience on a 7-point scale (1 = very disagree, 7 = very agree),
 with high scores indicating high eudaimonic well-being experience.}
 \item{spne101}{SPNE scale, wave 1, item 01.
 SPNE = Scale of Positive and Negative Experience (Tong & Wang, 2017).
@@ -57,12 +57,12 @@ negative (item 02, 04, 06, 08, 9, 11) emotions on a 5-point scale
 (1 = very rarely or never, 5 = very often or always).
 High positive emotion and low negative emotion indicate high hedonic well-being.}
 \item{ae301}{Academic Engagement scale, wave 3, item 1.
-This scale (Fang et al., 2008) rates academic engagement on a 7-point scale
+This scale (Fang et al., 2008) use 17 items to rate academic engagement on a 7-point scale
 (1 = never, 2 = 1-2 times/year, 3 = 1 time/month or less, 4 = about 2-4 times/month,
 5 = about 1 time/week, 6 = about 2-5 times/week, 7 = about 1 time/day),
 with high scores indicating high academic engagement.}
 \item{ab301}{Academic Burnout scale, wave 3, item 1.
-This scale (Lian, et al., 2005) rates academic burnout on a 5-point scale,
+This scale (Lian, et al., 2005) use 20 items to rate academic burnout on a 5-point scale,
 (1 = completely disagree, 5 = completely agree)
 with high scores indicating high academic burnout.}
 \item{flourish1}{Flourish, wave 1. All scale and dimension scores are
