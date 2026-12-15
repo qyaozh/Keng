@@ -19,7 +19,7 @@ Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.
 \code{n_ul} should be at least \code{3L}.}
 }
 \value{
-A Keng_power class, also a list. If \code{n} is not given, the following results would be returned:
+A Keng_power class, also a list. If \code{n} is not given, the following results are returned:
 \verb{[[1]]} \code{r}, the given r;
 \verb{[[2]]} \code{d}, Cohen's d derived from \code{r};  Cohen (1988) suggested >=0.2, >=0.5, and >=0.8
 as cut-off values of \code{d} for small, medium, and large effect sizes, respectively;

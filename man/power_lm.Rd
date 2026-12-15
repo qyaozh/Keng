@@ -35,7 +35,7 @@ Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.
 \code{as.integer(n_ul)} should be at least \code{as.integer(PA) + 1}.}
 }
 \value{
-A Keng_power class, also a list. If sample size \code{n} is not given, the following results would be returned:
+A Keng_power class, also a list. If sample size \code{n} is not given, the following results are returned:
 \verb{[[1]]} \code{PRE};
 \verb{[[2]]} \code{f_squared}, Cohen's f_squared derived from PRE;
 \verb{[[3]]} \code{PC};

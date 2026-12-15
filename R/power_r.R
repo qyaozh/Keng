@@ -17,7 +17,7 @@
 #' which is cost-ineffective. To make `power_r()` omit unnecessary searching,
 #' you could set `n_ul` to be a value less than 1.45e+09 (e.g., 10000).
 #'
-#' @return A Keng_power class, also a list. If `n` is not given, the following results would be returned:
+#' @return A Keng_power class, also a list. If `n` is not given, the following results are returned:
 #' `[[1]]` `r`, the given r;
 #' `[[2]]` `d`, Cohen's d derived from `r`;  Cohen (1988) suggested >=0.2, >=0.5, and >=0.8
 #' as cut-off values of `d` for small, medium, and large effect sizes, respectively;

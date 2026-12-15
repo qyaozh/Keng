@@ -27,8 +27,8 @@
 #' Judd, C. M., McClelland, G. H., & Ryan, C. S. (2017). *Data analysis: A model Comparison approach to regression, ANOVA, and beyond*. Routledge.
 #'
 #' @return A matrix with 12 rows and 4 columns.
-#' The 1st column reports information for the baseline model (intercept-only model).
-#' the 2nd for model C, the third for model A, and the fourth for the change (model A vs. model C).
+#' The 1st column reports information for the baseline model (intercept-only model),
+#' the 2nd for model C, the 3rd for model A, and the 4th for the change (model A vs. model C).
 #' SSE (Sum of Squared Errors), sample size n, df of SSE, and the number of parameters for baseline model, model C,
 #' model A, and change (model A vs. model C) are reported in rows 1-3.
 #' The information in the 4th column is all for the change; put differently,

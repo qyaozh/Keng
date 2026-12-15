@@ -13,10 +13,10 @@ Cohen (1988) suggested >=0.02, >=0.13, and >=0.26 as cut-off values of PRE for s
 medium, and large effect sizes, respectively.}
 
 \item{PC}{Number of parameters of model C (compact model) without focal predictors of interest.
-Non-integer \code{PC} would be converted to be an integer using \code{as.integer()}.}
+Non-integer \code{PC} is coerced to integer via \code{as.integer()}.}
 
 \item{PA}{Number of parameters of model A (augmented model) with focal predictors of interest.
-Non-integer \code{PA} would be converted to be an integer using \code{as.integer()}.
+Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
 \code{as.integer(PA)} should be larger than \code{as.integer(PC)}.}
 
 \item{n}{The current sample size. Integer \code{n} should be at least \code{PA + 1L}.}

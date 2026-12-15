@@ -20,20 +20,20 @@
 #' luck <- list(c(front = c(10L, 13L, 14L, 19L, 27L),
 #'                back = c(6L, 10L)))
 #' # limit the max number of draws
-#' max <- 9999
+#' times <- 9999
 #' # try
 #' # count the number of draws
 #' i <- 0
-#' while (!identical(balls, luck) && i < max) {
-#'   i = i + 1
+#' while (!identical(balls, luck) && i < times) {
+#'   i <- i + 1
 #'   balls = pick_sl(verbose = FALSE)
 #'   if (identical(balls, luck)) {
 #'     print(i)
 #'     print(balls)
 #'   }
 #'   else
-#'     if (i == max) {
-#'       cat(i, "failed\n")
+#'     if (i == times) {
+#'       cat(i, "failed to draw the lucky numbers\n")
 #'       break}
 #' }
 pick_sl <- function(size = 1L, verbose = TRUE) {
