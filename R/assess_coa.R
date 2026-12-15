@@ -4,7 +4,7 @@
 #' @param data A wide-format data.frame that only contains student's grades of each session.
 #' `assess_coa` assumes the highest score for each session and the final grade is 100,
 #' given that weights are assigned by users.
-#' @param session_weights A vector that Weights sessions for the final grade.
+#' @param session_weights A vector that weights sessions for the final grade.
 #' The length of `session_weights` is the number of sessions. Typically,
 #' the final grade is based on the regular grade and final exam grade,
 #' in which condition the length of `session_weights` is 2. The range of each weight should be 0-1.
@@ -13,7 +13,7 @@
 #' The length of objective_weights1 is the number of course objectives.
 #' The range of each weight should be 0-1. The sum of `objective_weights1` should be 1.
 #' @param ... objective_weights2, objective_weights3, ...
-#' Other vectors that Weight course objectives for session1, session2, ...
+#' Other vectors that weight course objectives for session1, session2, ...
 #' The number of objective_weights* arguments should be equal to the length of `session_weights`.
 #'
 #' @returns A data.frame containing grades of each session, final grades, and achievements of each

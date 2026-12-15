@@ -35,7 +35,7 @@ Grit has two dimensions: perseverance (item 02, 04,  07, 08) and
 passion (item 01, 03, 05, 06). After reverse scoring,
 high scores indicate high perseverance and passion (Wei & Hu, 2017).}
 \item{flourish01}{Flourish scale, item 01.
-Flourish scale (Tong & Wang, 2017) use 8 items to evaluate eudaimonic
+Flourish scale (Tong & Wang, 2017) uses 8 items to evaluate eudaimonic
 well-being experience on a 7-point scale (1 = very disagree, 7 = very agree),
 with high scores indicating high eudaimonic well-being experience.}
 \item{spne01}{SPNE scale, item 01.
@@ -77,11 +77,7 @@ well3
 \description{
 W refers to well-being. The W research is a three-wave longitudinal survey study,
 involving four data sets, \code{well}, \code{well1}, \code{well2}, and \code{well3}.
-\code{well1} includes data collected at wave 1, \code{well2} at wave 2, and \code{well3} at wave 3.
-\code{well} was created by joining these three datasets fully.
-\code{well} has done reverse-coding, whereas \code{well1}, \code{well2}, and \code{well3} have not.
-\code{well} serves practicing plotting and statistical analyzing.
-\code{well1}, \code{well2}, and \code{well3} serve practicing data wrangling.
+\code{well3} includes data collected at wave 3.
 }
 \references{
 Fang, L., Shi, K., & Zhang, F. (2008). Research on reliability and validity of Utrecht work engagement scale-student.
@@ -94,7 +90,7 @@ Lian, R., Yang, L., & Wu, L. (2005). Relationship between professional commitmen
 \emph{Acta Psychologica Sinica}, \emph{37}(5), 632-636.
 
 Tong, K. K. & Wang, Y. Y. (2017). Validation of the flourishing scale and scale of positive and negative experience in a Chinese community sample.
-\emph{PLUS ONE}, \emph{12}(8), e0181616.
+\emph{PLOS ONE}, \emph{12}(8), e0181616.
 
 Wei, Y., & Hu, J. (2017). Grit: Concept, structure, influencing factors, and consequences.
 \emph{Psychology: Techniques and Applications}, \emph{5}(1), 52-61.

@@ -17,7 +17,7 @@ dtukey(q, nmeans, df, nranges = 1L)
 Should be equal to or greater than 1. Default is 1. Internally coerced to integer.}
 }
 \value{
-Density of the studentized range distribution.
+Density of the Studentized range distribution.
 }
 \description{
 Density of the Studentized Range Distribution

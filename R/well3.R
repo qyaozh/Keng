@@ -2,11 +2,7 @@
 #'
 #' W refers to well-being. The W research is a three-wave longitudinal survey study,
 #' involving four data sets, `well`, `well1`, `well2`, and `well3`.
-#' `well1` includes data collected at wave 1, `well2` at wave 2, and `well3` at wave 3.
-#' `well` was created by joining these three datasets fully.
-#' `well` has done reverse-coding, whereas `well1`, `well2`, and `well3` have not.
-#' `well` serves practicing plotting and statistical analyzing.
-#' `well1`, `well2`, and `well3` serve practicing data wrangling.
+#' `well3` includes data collected at wave 3.
 #'
 #' @format ## `well3`
 #' A data frame with 200 rows and 101 columns:
@@ -37,7 +33,7 @@
 #'   passion (item 01, 03, 05, 06). After reverse scoring,
 #'   high scores indicate high perseverance and passion (Wei & Hu, 2017).}
 #'   \item{flourish01}{Flourish scale, item 01.
-#'   Flourish scale (Tong & Wang, 2017) use 8 items to evaluate eudaimonic
+#'   Flourish scale (Tong & Wang, 2017) uses 8 items to evaluate eudaimonic
 #'   well-being experience on a 7-point scale (1 = very disagree, 7 = very agree),
 #'   with high scores indicating high eudaimonic well-being experience.}
 #'   \item{spne01}{SPNE scale, item 01.
@@ -81,7 +77,7 @@
 #' *Acta Psychologica Sinica*, *37*(5), 632-636.
 #'
 #' Tong, K. K. & Wang, Y. Y. (2017). Validation of the flourishing scale and scale of positive and negative experience in a Chinese community sample.
-#' *PLUS ONE*, *12*(8), e0181616.
+#' *PLOS ONE*, *12*(8), e0181616.
 #'
 #' Wei, Y., & Hu, J. (2017). Grit: Concept, structure, influencing factors, and consequences.
 #' *Psychology: Techniques and Applications*, *5*(1), 52-61.

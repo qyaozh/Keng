@@ -6,7 +6,7 @@
 #' @param nranges Number of independent ranges (for simultaneous coverage).
 #' Should be equal to or greater than 1. Default is 1. Internally coerced to integer.
 #'
-#' @return Density of the studentized range distribution.
+#' @return Density of the Studentized range distribution.
 #'
 #' @references Copenhaver, M.D., & Holland, B. (1988).
 #' Computation of the distribution of the maximum studentized range statistic

@@ -11,7 +11,7 @@ assess_coa(data, session_weights, objective_weights1, ...)
 \code{assess_coa} assumes the highest score for each session and the final grade is 100,
 given that weights are assigned by users.}
 
-\item{session_weights}{A vector that Weights sessions for the final grade.
+\item{session_weights}{A vector that weights sessions for the final grade.
 The length of \code{session_weights} is the number of sessions. Typically,
 the final grade is based on the regular grade and final exam grade,
 in which condition the length of \code{session_weights} is 2. The range of each weight should be 0-1.
@@ -22,7 +22,7 @@ The length of objective_weights1 is the number of course objectives.
 The range of each weight should be 0-1. The sum of \code{objective_weights1} should be 1.}
 
 \item{...}{objective_weights2, objective_weights3, ...
-Other vectors that Weight course objectives for session1, session2, ...
+Other vectors that weight course objectives for session1, session2, ...
 The number of objective_weights* arguments should be equal to the length of \code{session_weights}.}
 }
 \value{
