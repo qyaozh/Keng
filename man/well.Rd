@@ -42,7 +42,7 @@ a 5-point scale (1 = almost none, 5 = very much; Hou et al., 2010).}
 \item{cssr101}{Career Social Support from Relatives, wave 1, item 01.}
 \item{grit101}{Grit scale, wave 1, item 01. Grit is rated on a 5-point scale
 (1 = not at all like me, 5 = very much like me).
-Item 1, 3, 5, and 6 should be reverse-scored.
+Items 1, 3, 5, and 6 should be reverse-scored.
 Grit has two dimensions: perseverance (items 02, 04,  07, 08) and
 passion (items 01, 03, 05, 06). After reverse scoring,
 high scores indicate high perseverance and passion (Wei & Hu, 2017).}
@@ -62,7 +62,7 @@ This scale (Fang et al., 2008) use 17 items to rate academic engagement on a 7-p
 5 = about 1 time/week, 6 = about 2-5 times/week, 7 = about 1 time/day),
 with high scores indicating high academic engagement.}
 \item{ab301}{Academic Burnout scale, wave 3, item 1.
-This scale (Lian, et al., 2005) uses 20 items to rate academic burnout on a 5-point scale,
+This scale (Lian, et al., 2005) uses 20 items to rate academic burnout on a 5-point scale
 (1 = completely disagree, 5 = completely agree) with high scores
 indicating high academic burnout. Items 09, 10, 15, 16, 17, 18, 19, 20
 should be reverse coded.}
@@ -102,8 +102,8 @@ W refers to well-being. The W research is a three-wave longitudinal survey study
 involving four data sets, \code{well}, \code{well1}, \code{well2}, and \code{well3}.
 \code{well1} includes data collected at wave 1, \code{well2} at wave 2, and \code{well3} at wave 3.
 \code{well} was created by joining these three datasets fully.
-\code{well} has done reverse-coding on item 01, 03, 05, 06 of grit scale,
-and item 09, 10, 15, 16, 17, 18, 19, 20 of academic burnout scale,
+\code{well} has done reverse-coding on items 01, 03, 05, 06 of grit scale,
+and items 09, 10, 15, 16, 17, 18, 19, 20 of academic burnout scale,
 whereas \code{well1}, \code{well2}, and \code{well3} have not.
 \code{well} serves practicing plotting and statistical analyzing.
 \code{well1}, \code{well2}, and \code{well3} serve practicing data wrangling.

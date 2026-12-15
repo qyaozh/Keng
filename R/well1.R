@@ -36,7 +36,7 @@
 #'   \item{cssr01}{Career Social Support from Relatives, item 01.}
 #'   \item{grit01}{Grit scale, item 01. Grit is rated on a 5-point scale
 #'   (1 = not at all like me, 5 = very much like me).
-#'   Item 1, 3, 5, and 6 should be reverse-scored.
+#'   Items 1, 3, 5, and 6 should be reverse-scored.
 #'   Grit has two dimensions: perseverance (items 02, 04,  07, 08) and
 #'   passion (items 01, 03, 05, 06). After reverse scoring,
 #'   high scores indicate high perseverance and passion (Wei & Hu, 2017).}

@@ -30,7 +30,7 @@ eudaimonic (items 02, 03, 05, 08, 10), and extrinsic (items 11, 12, 13, 14, 15)
 well-being motivations on a 7-point scale (1 = not at all, 7 = very much).}
 \item{grit01}{Grit scale, item 01. Grit is rated on a 5-point scale
 (1 = not at all like me, 5 = very much like me).
-Item 1, 3, 5, and 6 should be reverse-scored.
+Items 1, 3, 5, and 6 should be reverse-scored.
 Grit has two dimensions: perseverance (items 02, 04,  07, 08) and
 passion (items 01, 03, 05, 06). After reverse scoring,
 high scores indicate high perseverance and passion (Wei & Hu, 2017).}
@@ -50,7 +50,7 @@ This scale (Fang et al., 2008) use 17 items to rate academic engagement on a 7-p
 5 = about 1 time/week, 6 = about 2-5 times/week, 7 = about 1 time/day),
 with high scores indicating high academic engagement.}
 \item{ab01}{Academic Burnout scale, item 1.
-This scale (Lian, et al., 2005) uses 20 items to rate academic burnout on a 5-point scale,
+This scale (Lian, et al., 2005) uses 20 items to rate academic burnout on a 5-point scale
 (1 = completely disagree, 5 = completely agree) with high scores
 indicating high academic burnout. Items 09, 10, 15, 16, 17, 18, 19, 20
 should be reverse coded.}
