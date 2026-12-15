@@ -20,7 +20,7 @@ table <- function(...,
   dots <- list(...)
 
   if (any(vapply(dots, function(z) anyNA(z, recursive = TRUE), logical(1))) & useNA != "no") {
-    message("useNA != `no`")
+    message("useNA != 'no'")
   } else if (any(vapply(dots, function(z) anyNA(z, recursive = TRUE), logical(1))) & useNA == "no"){
     message("NA exists, but useNA = 'no'")
   }
