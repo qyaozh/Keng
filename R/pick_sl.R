@@ -1,6 +1,7 @@
 #' Pick Super Lotto numbers
 #'
 #' @param size An integer. The size of sets of Super Lotto numbers to pick.
+#' Non-integer `size` is coerced to integer via `as.integer()`.
 #' @param verbose A logical value. Print the numbers picked or not.
 #'
 #' @returns Print the numbers picked, and return the invisible `balls` list that stored these numbers.
@@ -37,10 +38,16 @@
 #'       break}
 #' }
 pick_sl <- function(size = 1L, verbose = TRUE) {
+  size <- as.integer(size)
+
   stopifnot(
-    is.numeric(size) && size == round(size),
-    is.logical(suppressWarnings(as.logical(verbose))) &&
-      !is.na(suppressWarnings(as.logical(verbose)))
+    length(size) == 1L,
+    is.finite(size),
+    size >= 1L,
+    size <= .Machine$integer.max,
+    is.logical(verbose),
+    length(verbose) == 1L,
+    !is.na(verbose)
   )
   set.seed(NULL)
   balls <- list()

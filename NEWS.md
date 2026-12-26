@@ -2,7 +2,8 @@
 
 * `depress` datasets has been removed.
 * `well` datasets has been refined.
-* `Scale` has been renamed as `scalek` to reduce typing.
+* `Scale()` has been renamed as `scalek()` to reduce typing.
+* `calc_PRE()` has been renamed as `calc_pre()` to reduce typing.
 * `tablek()` is a wrapper of `base::table()` using argument `useNA = "ifany"`.
 * `meank()` is a wrapper of `base::mean()` using argument `na.rm = TRUE`.
 * `rmean()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.

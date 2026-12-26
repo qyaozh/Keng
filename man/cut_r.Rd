@@ -8,7 +8,7 @@ cut_r(n)
 }
 \arguments{
 \item{n}{Sample size of Pearson's correlation r. n could be a vector.
-All elements of n should be larger than 3.}
+All elements of n should be at least 3.}
 }
 \value{
 A data.frame including the cut-off values of r at the significance levels of p = 0.1, 0.05, 0.01, 0.001.

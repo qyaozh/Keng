@@ -7,7 +7,8 @@
 pick_sl(size = 1L, verbose = TRUE)
 }
 \arguments{
-\item{size}{An integer. The size of sets of Super Lotto numbers to pick.}
+\item{size}{An integer. The size of sets of Super Lotto numbers to pick.
+Non-integer \code{size} is coerced to integer via \code{as.integer()}.}
 
 \item{verbose}{A logical value. Print the numbers picked or not.}
 }

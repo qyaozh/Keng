@@ -9,7 +9,7 @@
 #' the final grade is based on the regular grade and final exam grade,
 #' in which condition the length of `session_weights` is 2. The range of each weight should be 0-1.
 #' The sum of `session_weights` should be 1.
-#' @param objective_weights1 A vector that Weights course objectives for session 1.
+#' @param objective_weights1 A vector that weights course objectives for session 1.
 #' The length of objective_weights1 is the number of course objectives.
 #' The range of each weight should be 0-1. The sum of `objective_weights1` should be 1.
 #' @param ... objective_weights2, objective_weights3, ...
@@ -23,19 +23,16 @@
 #'
 #' @examples data <- data.frame(
 #'   session1 = 60 + sample.int(40, 100, 1),
-#'   session2 = 60 + sample.int(40, 100, 1),
-#'   session3 = 60 + sample.int(40, 100, 1)
+#'   session2 = 60 + sample.int(40, 100, 1)
 #' )
-#' session_weights    <- c(0.2, 0.3, 0.5)
+#' session_weights    <- c(0.4, 0.6)
 #' objective_weights1 <- c(0.1, 0.4, 0.5)
 #' objective_weights2 <- c(0.2, 0.2, 0.6)
-#' objective_weights3 <- c(0.3,   0, 0.7)
 #' coa <- assess_coa(
 #'   data,
 #'   session_weights,
 #'   objective_weights1,
-#'   objective_weights2,
-#'   objective_weights3
+#'   objective_weights2
 #' )
 #' head(coa)
 #' attr(coa, "weights")
@@ -45,6 +42,14 @@ assess_coa <- function(data,
                        session_weights,
                        objective_weights1,
                        ...) {
+  dots <- list(...)
+  objective_weights <- c(list(objective_weights1), dots)
+  all_weights <- c(session_weights, unlist(objective_weights, use.names = FALSE))
+
+  # type
+  if (!is.numeric(all_weights) || anyNA(all_weights) || !all(is.finite(all_weights)))
+    stop("All weights must be finite numeric vectors without NA.")
+
   # vector
   if (!is.data.frame(data))
     stop("`data` is not a data.frame.")
@@ -54,8 +59,8 @@ assess_coa <- function(data,
     stop(
       "`objective_weights1` is not a vector."
     )
-  for (i in 1:...length()) {
-    if (!is.vector(...elt(i)))
+  for (i in seq_along(objective_weights)) {
+    if (!is.vector(objective_weights[[i]]))
       stop("Not all objective_weights* are vectors.")
   }
   # at least 2
@@ -65,14 +70,14 @@ assess_coa <- function(data,
     )
   if (ncol(data) <=  1)
     stop(
-      "The number of columnes in `data` should be at least 2."
+      "The number of columns in `data` should be at least 2."
     )
   if (length(objective_weights1) <=  1)
     stop(
       "The length of each objective_weights* should be at least 2."
     )
-  for (i in 1:...length()) {
-    if (length(...elt(i)) <= 1)
+  for (i in seq_along(objective_weights)) {
+    if (length(objective_weights[[i]]) <= 1)
       stop("The length of each objective_weights* should be at least 2.")
   }
   # equal length
@@ -80,30 +85,31 @@ assess_coa <- function(data,
     stop(
       "The length of `session_weights` is not equal to the number of columns in data."
     )
-  if (length(session_weights) !=  (...length() + 1))
+  if (length(session_weights) !=  length(objective_weights))
     stop(
-      "The length of `session_weights` is not equal to the number of objective_weights* arguments."
+      "The length of `session_weights` and the number of objective_weights* arguments
+      should be equal to the number of sessions."
     )
-  for (i in 1:...length()) {
-    if (length(objective_weights1) != length(...elt(i)))
+  for (i in seq_along(dots)) {
+    if (length(objective_weights1) != length(dots[[i]]))
       stop("Not all the lengths of objective_weights* are the same.")
   }
+
   # sum to 1
   if (abs(sum(session_weights) - 1) > 1e-8)
     stop("The sum of `session_weights` is not 1")
-  if (abs(sum(objective_weights1) - 1) > 1e-8)
-    stop("The sum of `objective_weights1` is not 1")
-  if (any(abs(colSums(cbind(...)) - 1) > 1e-8))
+  if (any(abs(sapply(objective_weights, sum) - 1) > 1e-8))
     stop("Not all objective_weights sum to 1.")
+
   # range
-  if (any(c(session_weights, objective_weights1, ...) < 0))
+  if (any(all_weights < 0))
     stop("Not all weights are equal to or larger than 0")
-  if (any(c(session_weights, objective_weights1, ...) > 1))
+  if (any(all_weights > 1))
     stop("Not all weights are equal to or smaller than 1")
 
   # objective_weights_matrix
   objective_weights_matrix <- matrix(
-    c(objective_weights1, ...),
+    unlist(objective_weights, use.names = FALSE),
     ncol = length(session_weights),
     dimnames = (list(
       paste0("objective", 1:length(objective_weights1)),

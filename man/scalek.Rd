@@ -21,7 +21,7 @@ Scale a vector
 }
 \details{
 To scale \code{x}, its mean, or standard deviation (unit), or both, could be changed.
-The missing values of \code{x} are removed if any.
+Raw means and sds are computed internally, for which the missing values of \code{x} are removed if any.
 
 If \code{m} = 0 (default), and \code{sd} = \code{NULL}(default), \code{x} would be mean-centered (default).
 

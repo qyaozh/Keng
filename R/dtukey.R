@@ -21,7 +21,7 @@ dtukey <- function(q, nmeans, df, nranges = 1L) {
     is.numeric(q), length(q) > 0L, all(is.finite(q)),
     is.numeric(nmeans), length(nmeans) == 1L, is.finite(nmeans),
     nmeans > 1,
-    is.numeric(df), length(df) == 1L, is.finite(df), df > 0,
+    is.numeric(df), length(df) == 1L, is.finite(df), df >= 2,
     is.numeric(nranges), length(nranges) == 1L, is.finite(nranges),
     nranges >= 1
   )

@@ -8,7 +8,7 @@
 #'
 #' @details
 #' To scale `x`, its mean, or standard deviation (unit), or both, could be changed.
-#' The missing values of `x` are removed if any.
+#' Raw means and sds are computed internally, for which the missing values of `x` are removed if any.
 #'
 #' If `m` = 0 (default), and `sd` = `NULL`(default), `x` would be mean-centered (default).
 #'
