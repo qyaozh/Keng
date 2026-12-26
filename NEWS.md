@@ -2,9 +2,9 @@
 
 * `depress` datasets has been removed.
 * `well` datasets has been refined.
-* `table()` is a wrapper of `base::table()` using argument `useNA = "ifany"`.
-* `mean()` is a wrapper of `base::mean()` using argument `na.rm = TRUE`.
-* `rowMeanS()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
+* `tablek()` is a wrapper of `base::table()` using argument `useNA = "ifany"`.
+* `meank()` is a wrapper of `base::mean()` using argument `na.rm = TRUE`.
+* `rowMeansk()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
 
 # Keng 2026.12.1
 

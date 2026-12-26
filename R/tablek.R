@@ -5,24 +5,27 @@
 #' @param useNA See base::table()
 #' @param dnn See base::table()
 #' @param deparse.level See base::table()
+#' @param verbose Logical, print message of NA or not.
 #'
 #' @returns See base::table()
 #' @export
 #'
-#' @examples table(c(1, 2, 1, NA, 5, NA))
-#' base::table(c(1, 2, 3, NA, 5, NA))
-table <- function(...,
+#' @examples base::table(c(1, 2, 3, NA, 5, NA))
+#' tablek(c(1, 2, 1, NA, 5, NA))
+tablek <- function(...,
                   exclude = if (useNA == "no")
                     c(NA, NaN),
                   useNA = "ifany",
                   dnn = NULL,
-                  deparse.level = 1) {
+                  deparse.level = 1,
+                  verbose = TRUE) {
   dots <- list(...)
-
-  if (any(vapply(dots, function(z) anyNA(z, recursive = TRUE), logical(1))) & useNA != "no") {
-    message("useNA != 'no'")
-  } else if (any(vapply(dots, function(z) anyNA(z, recursive = TRUE), logical(1))) & useNA == "no"){
-    message("NA exists, but useNA = 'no'")
+  if (verbose) {
+    if (any(vapply(dots, function(z) anyNA(z, recursive = TRUE), logical(1))) & useNA != "no") {
+      message("useNA != 'no'")
+    } else if (any(vapply(dots, function(z) anyNA(z, recursive = TRUE), logical(1))) & useNA == "no"){
+      message("NA exists, but useNA = 'no'")
+    }
   }
 
   if (missing(dnn)) {

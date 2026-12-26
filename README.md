@@ -37,11 +37,6 @@ Before using the `Keng` package, load it using the `library()` function.
 
 ``` r
 library(Keng)
-#> 
-#> Attaching package: 'Keng'
-#> The following objects are masked from 'package:base':
-#> 
-#>     mean, rowMeans, table
 ```
 
 ## List of contents
@@ -72,12 +67,12 @@ of 1 SD, or proportions like 0.27.
 values. `base::table()` does not report `NA`s and does not give any
 message either, which is dangerous.
 
-`mean()` is a wrapper of `base::mean()` using argument `na.rm = TRUE`.
+`meank()` is a wrapper of `base::mean()` using argument `na.rm = TRUE`.
 `mean()` is frequently used to calculate dimension or scale scores,
 where some items often have `NA`s. Typically, the mean of the remaining
 items is representative to the dimension score or the scale score.
 
-`rowMeanS()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
+`rowMeansk()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
 
 ### Pearson’s r
 
