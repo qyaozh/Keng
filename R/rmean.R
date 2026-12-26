@@ -12,8 +12,8 @@
 #' x = 1:6,
 #' y = c(1, 2, 1, NA, 5, NA))
 #' rowMeans(dat)
-#' rowMeansk(dat)
-rowMeansk <- function(x, na.rm = TRUE, dims = 1, verbose = TRUE) {
+#' rmean(dat)
+rmean <- function(x, na.rm = TRUE, dims = 1, verbose = TRUE) {
   if (verbose) {
     if (anyNA(x, recursive = TRUE) & na.rm == TRUE) {
       message("na.rm = TRUE")

@@ -55,7 +55,7 @@ Four data sets (i.e., `well`, `well1`, `well2`, `well3`) from the W
 
 ### Variable transformation
 
-`Scale()` could standardize the mean and standard deviation of `x`
+`scalek()` could standardize the mean and standard deviation of `x`
 (including transforming it to its z-score). To change the origin of `x`,
 just change its mean.
 
@@ -72,7 +72,7 @@ message either, which is dangerous.
 where some items often have `NA`s. Typically, the mean of the remaining
 items is representative to the dimension score or the scale score.
 
-`rowMeansk()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
+`rmean()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
 
 `sdk()` is a wrapper of `stats::sd()` with `na.rm = TRUE`.
 

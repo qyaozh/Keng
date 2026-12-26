@@ -15,7 +15,7 @@
 #' @examples calc_PRE(f = 0.1)
 #' calc_PRE(f_squared = 0.02)
 #' calc_PRE(r_p = 0.2)
-calc_PRE <- function(f = NULL, f_squared = NULL, r_p = NULL) {
+calc_pre <- function(f = NULL, f_squared = NULL, r_p = NULL) {
 
   stopifnot(
     sum(sapply(list(f, f_squared, r_p), is.null)) == 2,

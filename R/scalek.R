@@ -23,16 +23,16 @@
 #' @examples
 #' (x <- rnorm(10, 5, 2))
 #' # Mean-center x.
-#' Scale(x)
-#' Scale(x, m = 0)
+#' scalek(x)
+#' scalek(x, m = 0)
 #' # Transform the mean of x to 3.
-#' Scale(x, m = 3)
+#' scalek(x, m = 3)
 #' # Transform x to its z-score.
-#' Scale(x, sd = 1)
+#' scalek(x, sd = 1)
 #' # Standardize x with m = 100 and sd = 15.
-#' Scale(x, m = 100, sd = 15)
+#' scalek(x, m = 100, sd = 15)
 
-Scale <- function(x, m = 0, sd = NULL) {
+scalek <- function(x, m = 0, sd = NULL) {
   stopifnot(is.numeric(x), is.vector(x))
   if (is.null(m))
     m <- mean(x, na.rm = TRUE)
