@@ -32,8 +32,7 @@ Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
 
 \item{n_ul}{The upper limit of the sample size below which the minimum required sample size is searched for.
 Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.
-\code{as.integer(n_ul)} should be at least \code{as.integer(PA) + 1}.
-The default n_ul is 10000L.}
+\code{as.integer(n_ul)} should be at least \code{as.integer(PA) + 1}. The default is 10000L.}
 }
 \value{
 A Keng_power class, also a list. If sample size \code{n} is not given, the following results are returned:

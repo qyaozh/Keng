@@ -16,7 +16,7 @@ of Pearson's correlation r for small, medium, and large effect sizes, respective
 
 \item{n_ul}{The upper limit of the sample size below which the minimum required sample size is searched for.
 Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.
-\code{n_ul} should be at least \code{3L}. The default n_ul is 10000L.}
+\code{n_ul} should be at least \code{3L}. The default is 10000L.}
 }
 \value{
 A Keng_power class, also a list. If \code{n} is not given, the following results are returned:
