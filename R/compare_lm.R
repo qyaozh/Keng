@@ -207,6 +207,12 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
       is.finite(n),
       is.finite(PC),
       is.finite(PA),
+      length(n) == 1L,
+      length(PC) == 1L,
+      length(PA) == 1L,
+      n <= .Machine$integer.max,
+      PC <= .Machine$integer.max,
+      PA <= .Machine$integer.max
     )
 
     # convert n to integer
