@@ -5,16 +5,15 @@
 #' @param n Sample size of the model C or model A.
 #' Model C and model A must use the same sample, and hence have the same sample size.
 #' Non-integer `n` is coerced to integer via `as.integer()`.
-#' @param PC The number of parameters in model C.
+#' @param PC The number of parameters in model C. 0 <= `PC`.
 #' Non-integer `PC` is coerced to integer via `as.integer()`.
-#' @param PA The number of parameters in model A.
+#' @param PA The number of parameters in model A. `PC` < `PA` < `n`.
 #' Non-integer `PA` is coerced to integer via `as.integer()`.
-#' `as.integer(PA)` should be larger than `as.integer(PC)`.
-#' @param SSEC The Sum of Squared Errors (SSE) of model C.
-#' @param SSEA The Sum of Squared Errors of model A.
-#' @param sig_level Significance level, the default value is 0.05.
+#' @param SSEC The Sum of Squared Errors (SSE) of model C. `SSEC` > `SSEA`.
+#' @param SSEA The Sum of Squared Errors of model A. `SSEA` > 0.
+#' @param sig_level Significance level. 0 < `sig_level` < 1. The default value is 0.05.
 #'
-#' @details `compare_lm()` compares model A with model C using PRE (Proportional Reduction in Error) , R-squared, f_squared, and post-hoc power.
+#' @details `compare_lm()` compares model A with model C using PRE (Proportional Reduction in Error), R-squared, f_squared, and post-hoc power.
 #' PRE is partial R-squared (called partial Eta-squared in Anova).
 #' There are two ways of using `compare_lm()`.
 #' The 1st is giving `compare_lm()` `fitC` and `fitA`.
@@ -72,13 +71,13 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
             length(sig_level) == 1L,
             is.finite(sig_level),
             sig_level > 0,
-            sig_level <= 1)
+            sig_level < 1)
 
   if (!(
     (sum(sapply(list(fitC, fitA), is.null)) == 0) & (sum(sapply(list(n, PC, PA, SSEC, SSEA), is.null)) == 5) |
     (sum(sapply(list(fitC, fitA), is.null)) == 2) & (sum(sapply(list(n, PC, PA, SSEC, SSEA), is.null)) == 0)
     ))
-    stop("Provide fitc and fitA, or provide n, PC, PA, SSEC, and SSEA instead.")
+    stop("Provide fitC and fitA, or provide n, PC, PA, SSEC, and SSEA instead.")
 
   else if ((sum(sapply(list(fitC, fitA), is.null)) == 0) & (sum(sapply(list(n, PC, PA, SSEC, SSEA), is.null)) == 5)) {
 
@@ -97,7 +96,7 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
            df_A  <- n - PA
 
            if (PC >= PA)
-             stop("model C must has less parameters than model A.")
+             stop("model C must has fewer parameters than model A.")
 
            SSEC = sum(stats::resid(fitC)^2)
            SSEA = sum(stats::resid(fitA)^2)
@@ -207,12 +206,16 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
 
     # check the validity of arguments
     stopifnot(
-      n >= 1,
+      is.finite(n),
+      is.finite(PC),
+      is.finite(PA),
+      is.finite(SSEC),
+      is.finite(SSEA),
       PC >= 0,
       PC < PA,
       n > PA,
       SSEC > SSEA,
-      SSEA > 0)
+      SSEA > 1e-12 * SSEC)
   }
 
   # PRE for two sets of arguments

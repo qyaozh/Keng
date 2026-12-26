@@ -24,18 +24,17 @@ compare_lm(
 Model C and model A must use the same sample, and hence have the same sample size.
 Non-integer \code{n} is coerced to integer via \code{as.integer()}.}
 
-\item{PC}{The number of parameters in model C.
+\item{PC}{The number of parameters in model C. 0 <= \code{PC}.
 Non-integer \code{PC} is coerced to integer via \code{as.integer()}.}
 
-\item{PA}{The number of parameters in model A.
-Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
-\code{as.integer(PA)} should be larger than \code{as.integer(PC)}.}
+\item{PA}{The number of parameters in model A. \code{PC} < \code{PA} < \code{n}.
+Non-integer \code{PA} is coerced to integer via \code{as.integer()}.}
 
-\item{SSEC}{The Sum of Squared Errors (SSE) of model C.}
+\item{SSEC}{The Sum of Squared Errors (SSE) of model C. \code{SSEC} > \code{SSEA}.}
 
-\item{SSEA}{The Sum of Squared Errors of model A.}
+\item{SSEA}{The Sum of Squared Errors of model A. \code{SSEA} > 0.}
 
-\item{sig_level}{Significance level, the default value is 0.05.}
+\item{sig_level}{Significance level. 0 < \code{sig_level} < 1. The default value is 0.05.}
 }
 \value{
 A matrix with 12 rows and 4 columns.
@@ -55,7 +54,7 @@ and post-hoc power is computed for the corresponding full model.
 Compare lm()'s fitted outputs using PRE and R-squared.
 }
 \details{
-\code{compare_lm()} compares model A with model C using PRE (Proportional Reduction in Error) , R-squared, f_squared, and post-hoc power.
+\code{compare_lm()} compares model A with model C using PRE (Proportional Reduction in Error), R-squared, f_squared, and post-hoc power.
 PRE is partial R-squared (called partial Eta-squared in Anova).
 There are two ways of using \code{compare_lm()}.
 The 1st is giving \code{compare_lm()} \code{fitC} and \code{fitA}.
