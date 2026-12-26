@@ -3,7 +3,7 @@
 #' @param r Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
 #' @param sig_level Expected significance level.
-#' @param power Expected statistical power.
+#' @param power Expected statistical power, 0 <= `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
 #' `n_ul` should be at least `3L`.
@@ -58,7 +58,7 @@ power_r <- function(r = 0.2,
     r < 1,
     r != 0,
     power >= 0,
-    power <= 1,
+    power < 1,
     sig_level > 0,
     sig_level <= 1,
     n_ul >= 3L
@@ -71,14 +71,13 @@ power_r <- function(r = 0.2,
     # code may return error
     stats::uniroot(
       function(n) powered_r(r = r, n = n, sig_level = sig_level)$power - power,
-      interval = c(3, n_ul),
-      tol = .Machine$double.eps
+      interval = c(3, n_ul)
     )$root
   }, error = function(e) {
     # deal with error
     message(
       paste0(
-             "The minimum required sample size does not exist within the range of 3-",
+             "The minimum required sample size does not exist within the range of `PA+1` -",
              n_ul,"."))
     # minimum <- n_ul
     return(NA)

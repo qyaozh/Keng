@@ -10,7 +10,7 @@
 #' Non-integer `PA` is coerced to integer via `as.integer()`.
 #' `as.integer(PA)` should be larger than `as.integer(PC)`.
 #' @param sig_level Expected significance level for effects of focal predictors.
-#' @param power Expected statistical power for effects of focal predictors.
+#' @param power Expected statistical power for effects of focal predictors, 0 <= `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
 #' `as.integer(n_ul)` should be at least `as.integer(PA) + 1`.
@@ -75,7 +75,7 @@ power_lm <- function(PRE = 0.02,
     power >= 0,
     # power could be 1.
     # If PRE is very very small, n_i will grow towards Inf. Limit the maximum n_i to be 100,000.
-    power <= 1,
+    power < 1,
     sig_level > 0,
     # if sig_level = 0, the computation would be endless.
     sig_level <= 1,
@@ -90,13 +90,12 @@ power_lm <- function(PRE = 0.02,
     # code may return error
     stats::uniroot(
       function(n) powered_lm(PRE = PRE, PC = PC, PA = PA, n = n, sig_level = sig_level)$power - power,
-      interval = c(PA + 1L, n_ul),
-      tol = .Machine$double.eps
+      interval = c(PA + 1L, n_ul)
     )$root
   }, error = function(e) {
     # deal with error
     message(
-      paste0("The minimum required sample size does not exist within the range of 3-",n_ul,"."))
+      paste0("The minimum required sample size does not exist within the range of `PA+1` -",n_ul,"."))
     # minimum <- NA
     return(NA)
   })

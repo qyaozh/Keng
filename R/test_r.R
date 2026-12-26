@@ -1,16 +1,18 @@
-#' Test the significance, analyze the power, and plan the sample size for r.
+#' Test the significance and analyze the power for r
 #'
 #' @param r Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
 #' @param sig_level Expected significance level.
-#' @param power Expected statistical power.
 #' @param n Sample size of r. Non-integer `n` is coerced to integer via `as.integer()`.
-#' `n` should be at least 3.
+#' `n` should be at least 4.
 #'
 #' @details To test the significance of the r using the one-sample t-test,
-#' the SE of `r` is determined by the following formula: `SE = sqrt((1 - r^2)/(n - 2))`.
+#' the SE of `r` is determined by the following formula:
+#' \deqn{SE = \sqrt{\frac{1 - r^2}{n - 2}}}{SE = sqrt((1 - r^2)/(n - 2))}
 #' Another way is transforming `r` to Fisher's z using the following formula:
-#' `fz = atanh(r)` with the SE of `fz` being `1/sqrt(n - 3)`.
+#' \deqn{fz = \operatorname{atanh}(r)}{fz = atanh(r)}
+#' with the SE of `fz` being
+#' \deqn{\frac{1}{\sqrt{n - 3}}}{SE_fz = 1/sqrt(n - 3)}
 #' Fisher's z is commonly used to compare two Pearson's correlations from independent samples.
 #' Fisher's transformation is presented here only to satisfy the curiosity of users who are
 #' interested in the difference between t-test and Fisher's transformation.
@@ -26,10 +28,10 @@
 #' as cut-off values of `d` for small, medium, and large effect sizes, respectively.
 #' `[[3]]` Integer `n`;
 #' `[[4]]` t-test of `r` (incl., `r`, `df` of r, `SE_r`, `t`, `p_r`),
-#' 95% CI of `r` based on t -test (`LLCI_r_t`, `ULCI_r_t`),
+#' CI  of `r` at level `1 - sig_level` based on t -test (`LLCI_r_t`, `ULCI_r_t`),
 #' and post-hoc power of `r` (incl., `delta_post`, `power_post`);
-#' `[[5]]` Fisher's z transformation (incl., `fz` of `r`, z-test of `fz` \[`SE_fz`, `z`, `p_fz`\],
-#' and 95% CI of `r` derived from `fz`.
+#' `[[5]]` Fisher's z transformation (incl., `fz` of `r`, z-test of `fz` \[`SE_fz`, `z`, `p_fz`\]),
+#' and CI  of `r` at level `1 - sig_level` derived from `fz`.
 #'
 #' Note that the returned CI of `r` may be out of r's valid range \[-1, 1\].
 #' This "error" is deliberately left to users, who should correct the CI manually in reports.
@@ -55,20 +57,16 @@
 
 test_r <- function(r = NULL,
                    n = NULL,
-                   sig_level = 0.05,
-                   power = 0.80){
+                   sig_level = 0.05){
   n <- as.integer(n)
 
   stopifnot(length(r) == 1L,
-            is.double(r),
+            is.numeric(r),
             abs(r) < 1,
             length(n) == 1L,
             n >= 4,
-            power > 0,
-            power <= 1,
             sig_level > 0,
-            sig_level <= 1,
-            !identical(n, integer(0)))
+            sig_level <= 1)
 
   d <- 2 * r / sqrt(1 - r ^ 2) # approximate estimate of d
 
@@ -86,7 +84,7 @@ test_r <- function(r = NULL,
   power_post <- stats::pt(stats::qt(1 - sig_level / 2, df), df, abs(delta_post), lower.tail = FALSE)
 
   # CI_z, CI based on Fisher's z
-  fz <- atanh(r) + r / (2 * (n - 1))# Adjustment (r/(2*(n - 1))) is ignored to simplify the computation.
+  fz <- atanh(r) # Adjustment is not used
   SE_fz <- 1 / sqrt(n - 3)
   z <- fz / SE_fz
   p_fz <- stats::pnorm(abs(z), lower.tail = FALSE) * 2

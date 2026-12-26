@@ -12,6 +12,7 @@
 #' `as.integer(PA)` should be larger than `as.integer(PC)`.
 #' @param SSEC The Sum of Squared Errors (SSE) of model C.
 #' @param SSEA The Sum of Squared Errors of model A.
+#' @param sig_level Significance level, the default value is 0.05.
 #'
 #' @details `compare_lm()` compares model A with model C using PRE (Proportional Reduction in Error) , R-squared, f_squared, and post-hoc power.
 #' PRE is partial R-squared (called partial Eta-squared in Anova).
@@ -66,7 +67,13 @@
 #' fit6 <- lm(y ~ x1 + offset(0.05*x2), dat)
 #' compare_lm(fit6, fit5)
 
-compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL, SSEA=NULL) {
+compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL, SSEA=NULL, sig_level = 0.05) {
+  stopifnot(is.numeric(sig_level),
+            length(sig_level) == 1L,
+            is.finite(sig_level),
+            sig_level > 0,
+            sig_level <= 1)
+
   if (!(
     (sum(sapply(list(fitC, fitA), is.null)) == 0) & (sum(sapply(list(n, PC, PA, SSEC, SSEA), is.null)) == 5) |
     (sum(sapply(list(fitC, fitA), is.null)) == 2) & (sum(sapply(list(n, PC, PA, SSEC, SSEA), is.null)) == 0)
@@ -78,10 +85,10 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
            # Given fitC and fitA, compute SSEC and SSEA
            n = length(stats::resid(fitC))
            if (n != length(stats::resid(fitA)))
-             stop("sample size of model C must be equal to model A.")
+             stop("Sample size of model C must be equal to model A.")
 
-           PC <- length(stats::coef(fitC))
-           PA <- length(stats::coef(fitA))
+           PC <- fitC$rank
+           PA <- fitA$rank
 
            df_M  <- n - 1
            df_C_M <- PC - 1
@@ -115,7 +122,7 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
                F_C <- ((SSEM - SSEC)/df_C_M)/(SSEC/df_C)
                p_C <- stats::pf(F_C, df_C_M, df_C, lower.tail = FALSE)
 
-               power_post_C <- stats::pf(stats::qf(0.95, df_C_M, df_C), df_C_M, df_C, lambda_C, lower.tail = FALSE)
+               power_post_C <- stats::pf(stats::qf(1-sig_level, df_C_M, df_C), df_C_M, df_C, lambda_C, lower.tail = FALSE)
              }
              else {
                F_C <- NA
@@ -149,7 +156,7 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
              if (PA - 1 > 0) {
                F_A <- ((SSEM - SSEA)/df_A_M)/(SSEA/df_A)
                p_A <- stats::pf(F_A, df_A_M, df_A, lower.tail = FALSE)
-               power_post_A <- stats::pf(stats::qf(0.95, df_A_M, df_A), df_A_M, df_A, lambda_A, lower.tail = FALSE)
+               power_post_A <- stats::pf(stats::qf(1-sig_level, df_A_M, df_A), df_A_M, df_A, lambda_A, lower.tail = FALSE)
              }
              else {
                F_A <- NA
@@ -203,7 +210,9 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
       n >= 1,
       PC >= 0,
       PC < PA,
-      SSEC > SSEA)
+      n > PA,
+      SSEC > SSEA,
+      SSEA > 0)
   }
 
   # PRE for two sets of arguments
@@ -217,7 +226,7 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
   lambda <- f_squared*df_A
   F <- ((SSEC - SSEA)/df_A_C )/(SSEA/df_A)
   p <- stats::pf(F, df_A_C , df_A, lower.tail = FALSE)
-  power_post <- stats::pf(stats::qf(0.95, df_A_C , df_A), df_A_C, df_A, lambda, lower.tail = FALSE)
+  power_post <- stats::pf(stats::qf(1-sig_level, df_A_C , df_A), df_A_C, df_A, lambda, lower.tail = FALSE)
   PRE_adj <- 1 - (1 - PRE)*(df_C/df_A)
 
   # Return

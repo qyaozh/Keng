@@ -11,7 +11,8 @@ compare_lm(
   PC = NULL,
   PA = NULL,
   SSEC = NULL,
-  SSEA = NULL
+  SSEA = NULL,
+  sig_level = 0.05
 )
 }
 \arguments{
@@ -33,6 +34,8 @@ Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
 \item{SSEC}{The Sum of Squared Errors (SSE) of model C.}
 
 \item{SSEA}{The Sum of Squared Errors of model A.}
+
+\item{sig_level}{Significance level, the default value is 0.05.}
 }
 \value{
 A matrix with 12 rows and 4 columns.

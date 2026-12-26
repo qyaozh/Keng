@@ -12,7 +12,7 @@ of Pearson's correlation r for small, medium, and large effect sizes, respective
 
 \item{sig_level}{Expected significance level.}
 
-\item{power}{Expected statistical power.}
+\item{power}{Expected statistical power, 0 <= \code{power} < 1.}
 
 \item{n_ul}{The upper limit of the sample size below which the minimum required sample size is searched for.
 Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.
