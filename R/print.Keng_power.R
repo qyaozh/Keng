@@ -1,7 +1,6 @@
 #' Print primary but not all contents of the Keng_power class
 #'
 #' @param x The output object of `power_r()` or `power_lm()`.
-#' @param ... Further arguments passed to or from other methods.
 #'
 #' @return None (invisible NULL).
 #' @export
@@ -10,7 +9,7 @@
 #' print(power_lm())
 #' x <- power_r(0.2)
 #' x
-print.Keng_power <- function(x, ...) {
+print.Keng_power <- function(x) {
 
   stopifnot("Keng_power" %in% class(x))
 

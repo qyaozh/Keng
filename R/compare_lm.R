@@ -96,7 +96,7 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
            df_A  <- n - PA
 
            if (PC >= PA)
-             stop("model C must has fewer parameters than model A.")
+             stop("model C must have fewer parameters than model A.")
 
            SSEC = sum(stats::resid(fitC)^2)
            SSEA = sum(stats::resid(fitA)^2)

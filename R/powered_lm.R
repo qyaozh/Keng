@@ -32,9 +32,7 @@ powered_lm <- function(PRE = 0.04,
   PC <- as.integer(PC)
   PA <- as.integer(PA)
 
-  # theoretically n should be a integer
-  # to work with uniroot, n could be decimal here
-  # n <- as.integer(n)
+  n <- as.integer(n)
 
   stopifnot(
     sum(sapply(list(
@@ -46,8 +44,6 @@ powered_lm <- function(PRE = 0.04,
     # PRE would be subjected to the F-test, hence should be smaller than 1.
     PC >= 0,
     PC < PA,
-    # power is only used to filter the minimum sample size, and it does not influence the loop.
-    # Actually, power coule be set be negative.
     sig_level > 0,
     # if sig_level = 0, the computation would be endless.
     sig_level < 1,

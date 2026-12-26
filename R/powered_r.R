@@ -22,9 +22,7 @@ powered_r <- function(r = 0.2,
                       n = 200L,
                       sig_level = 0.05) {
 
-  # theoretically n should be a integer
-  # to work with uniroot, n could be decimal here
-  # n <- as.integer(n)
+  n <- as.integer(n)
 
   # check arguments
   stopifnot(r > -1,

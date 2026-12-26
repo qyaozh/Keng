@@ -4,12 +4,10 @@
 \alias{print.Keng_power}
 \title{Print primary but not all contents of the Keng_power class}
 \usage{
-\method{print}{Keng_power}(x, ...)
+\method{print}{Keng_power}(x)
 }
 \arguments{
 \item{x}{The output object of \code{power_r()} or \code{power_lm()}.}
-
-\item{...}{Further arguments passed to or from other methods.}
 }
 \value{
 None (invisible NULL).

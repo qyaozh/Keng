@@ -21,7 +21,7 @@
 #' a huge increase in sample size only brings about a trivial increase in power, which is cost-ineffective.
 #' To make `power_lm()` omit unnecessary searching, you could set `n_ul` to be a small value.
 #'
-#' @return A Keng_power class, also a list. If sample size `n` is not given, the following results are returned:
+#' @return A Keng_power class, also a list, is returned:
 #' `[[1]]` `PRE`;
 #' `[[2]]` `f_squared`, Cohen's f_squared derived from PRE;
 #' `[[3]]` `PC`;

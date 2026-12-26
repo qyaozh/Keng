@@ -1,7 +1,6 @@
 #' Plot the power against the sample size for the Keng_power class
 #'
 #' @param x The output object of `power_r()` or `power_lm()`.
-#' @param ... Further arguments passed to or from other methods.
 #'
 #' @return A plot of power against sample size.
 #' @export
@@ -9,7 +8,7 @@
 #' @examples plot(power_lm())
 #' out <- power_r(0.2)
 #' plot(out)
-plot.Keng_power <- function(x, ...) {
+plot.Keng_power <- function(x) {
   stopifnot("Keng_power" %in% class(x))
 
   # select 100 rows
