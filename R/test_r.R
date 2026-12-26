@@ -75,7 +75,7 @@ test_r <- function(r = NULL,
   SE_r <- sqrt((1 - r ^ 2) / df)
   t <- r / SE_r
   p_r <- stats::pt(abs(t), df, lower.tail = FALSE) * 2
-  CI_t_half <- stats::pt(q = 1 - sig_level / 2, df = df) * SE_r
+  CI_t_half <- stats::qt(q = 1 - sig_level / 2, df = df) * SE_r
   LLCI_r_t <- r - CI_t_half
   ULCI_r_t <- r + CI_t_half
 
