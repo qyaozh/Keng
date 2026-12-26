@@ -3,7 +3,7 @@ test_that("scalek", {
   expect_equal(scalek(x), (x - mean(x))) # mean-centering
   expect_equal(scalek(x, sd = 1), (x - mean(x))/sd(x)) # z-score
   expect_equal(scalek(x), as.vector(scale(x, scale = FALSE))) # mean-centering
-  expect_equal(scalek(x, sd = 1), as.vector(scalek(x))) # z-score
+  expect_equal(scalek(x, sd = 1), as.vector(scale(x))) # z-score
   expect_equal(mean(scalek(x, m = 100, sd = 15)), 100) # M of standardized score
   expect_equal(sd(scalek(x, m = 100, sd = 15)), 15) # SD of standardized score
   expect_equal(scalek(x), scalek(x, m = 0))
