@@ -12,9 +12,9 @@
 #'
 #' @export
 #'
-#' @examples calc_PRE(f = 0.1)
-#' calc_PRE(f_squared = 0.02)
-#' calc_PRE(r_p = 0.2)
+#' @examples calc_pre(f = 0.1)
+#' calc_pre(f_squared = 0.02)
+#' calc_pre(r_p = 0.2)
 calc_pre <- function(f = NULL, f_squared = NULL, r_p = NULL) {
 
   stopifnot(
