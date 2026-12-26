@@ -4,10 +4,12 @@
 \alias{plot.Keng_power}
 \title{Plot the power against the sample size for the Keng_power class}
 \usage{
-\method{plot}{Keng_power}(x)
+\method{plot}{Keng_power}(x, ...)
 }
 \arguments{
 \item{x}{The output object of \code{power_r()} or \code{power_lm()}.}
+
+\item{...}{Further arguments passed to or from other methods. Currently ignored.}
 }
 \value{
 A plot of power against sample size.
