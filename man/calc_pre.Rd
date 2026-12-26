@@ -22,9 +22,9 @@ A list including PRE, the absolute value of r_p (partial correlation), Cohen's f
 Calculate PRE from Cohen's f, f_squared, or partial correlation
 }
 \examples{
-calc_PRE(f = 0.1)
-calc_PRE(f_squared = 0.02)
-calc_PRE(r_p = 0.2)
+calc_pre(f = 0.1)
+calc_pre(f_squared = 0.02)
+calc_pre(r_p = 0.2)
 }
 \references{
 Cohen, J. (1988). \emph{Statistical power analysis for the behavioral sciences} (2nd ed.). Routledge.
