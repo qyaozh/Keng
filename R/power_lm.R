@@ -9,7 +9,7 @@
 #' @param PA Number of parameters of model A (augmented model) with focal predictors of interest.
 #' Non-integer `PA` is coerced to integer via `as.integer()`.
 #' `as.integer(PA)` should be larger than `as.integer(PC)`.
-#' @param sig_level Expected significance level for effects of focal predictors.
+#' @param sig_level Expected significance level for effects of focal predictors. 0 < `sig_level` < 1.
 #' @param power Expected statistical power for effects of focal predictors, 0 <= `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.

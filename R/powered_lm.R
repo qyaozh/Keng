@@ -10,7 +10,7 @@
 #' Non-integer `PA` is coerced to integer via `as.integer()`.
 #' `as.integer(PA)` should be larger than `as.integer(PC)`.
 #' @param n The current sample size. Integer `n` should be at least `PA + 1L`.
-#' @param sig_level Expected significance level for effects of focal predictors.
+#' @param sig_level Expected significance level for effects of focal predictors.  0 < `sig_level` < 1.
 #'
 #' @returns Integer `n`, the F_test of `PRE` at the sample size `n` with
 #' `df_A_C`,
@@ -50,7 +50,7 @@ powered_lm <- function(PRE = 0.04,
     # Actually, power coule be set be negative.
     sig_level > 0,
     # if sig_level = 0, the computation would be endless.
-    sig_level <= 1,
+    sig_level < 1,
     # `n` should be at least `PA + 1L`
     n >= PA + 1L
   )

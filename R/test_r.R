@@ -2,7 +2,7 @@
 #'
 #' @param r Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
-#' @param sig_level Expected significance level.
+#' @param sig_level Expected significance level. 0 < `sig_level` < 1.
 #' @param n Sample size of r. Non-integer `n` is coerced to integer via `as.integer()`.
 #' `n` should be at least 4.
 #'
@@ -66,7 +66,7 @@ test_r <- function(r = NULL,
             length(n) == 1L,
             n >= 4,
             sig_level > 0,
-            sig_level <= 1)
+            sig_level < 1)
 
   d <- 2 * r / sqrt(1 - r ^ 2) # approximate estimate of d
 
