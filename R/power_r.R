@@ -6,7 +6,7 @@
 #' @param power Expected statistical power, 0 <= `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
-#' `n_ul` should be at least `3L`. The default n_ul is 10000L.
+#' `n_ul` should be at least `3L`. The default is 10000L.
 #'
 #' @details `power_r()` follows Aberson (2019) approach to conduct power analysis.
 #' `n_ul` determines the upper limit of the interval below which `power_r()` searches

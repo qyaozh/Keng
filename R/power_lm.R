@@ -13,8 +13,7 @@
 #' @param power Expected statistical power for effects of focal predictors, 0 <= `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
-#' `as.integer(n_ul)` should be at least `as.integer(PA) + 1`.
-#' The default n_ul is 10000L.
+#' `as.integer(n_ul)` should be at least `as.integer(PA) + 1`. The default is 10000L.
 #'
 #' @details `n_ul` determines the upper limit of the interval below which power_lm() searches for the minimum required sample size,
 #' hence the number of rows of the returned power table `priori` and the right limit of the horizontal axis of the returned power plot.
