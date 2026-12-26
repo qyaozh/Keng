@@ -14,7 +14,7 @@ plot.Keng_power <- function(x, ...) {
 
   # select 100 rows
   if (nrow(x$priori) > 100) {
-    x$priori <- x$priori[stats::quantile(0:nrow(x$priori), seq(0, 1, 0.01)), ]
+    x$priori <- x$priori[unique(round(seq(1, n_rows, length.out = 100))), ]
   }
 
   labels <- switch(x$method,
