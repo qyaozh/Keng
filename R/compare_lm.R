@@ -199,6 +199,16 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
     lambda_A <- NA
     power_post_A <- NA
 
+    # check arguments
+    stopifnot(
+      is.numeric(n),
+      is.numeric(PC),
+      is.numeric(PA),
+      is.finite(n),
+      is.finite(PC),
+      is.finite(PA),
+    )
+
     # convert n to integer
     n <- as.integer(n)
     PC <- as.integer(PC)
@@ -206,9 +216,6 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
 
     # check the validity of arguments
     stopifnot(
-      is.finite(n),
-      is.finite(PC),
-      is.finite(PA),
       is.finite(SSEC),
       is.finite(SSEA),
       PC >= 0,
