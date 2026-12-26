@@ -4,7 +4,7 @@
 \alias{meank}
 \title{A wrapper of base::mean() with na.rm = TRUE}
 \usage{
-meank(x, trim = 0, na.rm = TRUE, verrbose = TRUE, ...)
+meank(x, trim = 0, na.rm = TRUE, verbose = TRUE, ...)
 }
 \arguments{
 \item{x}{See base::mean().}
@@ -13,9 +13,9 @@ meank(x, trim = 0, na.rm = TRUE, verrbose = TRUE, ...)
 
 \item{na.rm}{See base::mean().}
 
-\item{...}{See base::mean().}
-
 \item{verbose}{Logical, print message of NA or not.}
+
+\item{...}{See base::mean().}
 }
 \value{
 See base::mean().
