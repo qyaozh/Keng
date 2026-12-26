@@ -2,7 +2,7 @@
 % Please edit documentation in R/compare_lm.R
 \name{compare_lm}
 \alias{compare_lm}
-\title{Compare lm()'s fitted outputs using PRE and R-squared.}
+\title{Compare lm()'s fitted outputs using PRE and R-squared}
 \usage{
 compare_lm(
   fitC = NULL,
@@ -51,7 +51,7 @@ If model C or model A has at least one predictor, F-test with p,
 and post-hoc power is computed for the corresponding full model.
 }
 \description{
-Compare lm()'s fitted outputs using PRE and R-squared.
+Compare lm()'s fitted outputs using PRE and R-squared
 }
 \details{
 \code{compare_lm()} compares model A with model C using PRE (Proportional Reduction in Error), R-squared, f_squared, and post-hoc power.

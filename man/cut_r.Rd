@@ -2,7 +2,7 @@
 % Please edit documentation in R/cut_r.R
 \name{cut_r}
 \alias{cut_r}
-\title{Cut-off values of Pearson's correlation r with known sample size n.}
+\title{Cut-off values of Pearson's correlation r with known sample size n}
 \usage{
 cut_r(n)
 }
@@ -15,7 +15,7 @@ A data.frame including the cut-off values of r at the significance levels of p =
 r with the absolute value larger than the cut-off value is significant at the corresponding significance level.
 }
 \description{
-Cut-off values of Pearson's correlation r with known sample size n.
+Cut-off values of Pearson's correlation r with known sample size n
 }
 \details{
 Given n and p, t and then r could be determined. The formula used could be found in \code{test_r()}'s documentation.

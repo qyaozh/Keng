@@ -1,4 +1,4 @@
-#' Conduct a priori power analysis, and plan the sample size for r.
+#' Conduct a priori power analysis, and plan the sample size for r
 #'
 #' @param r Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
@@ -50,7 +50,7 @@
 power_r <- function(r = 0.2,
                     sig_level = 0.05,
                     power = 0.80,
-                    n_ul = 1.45e+09L) {
+                    n_ul = 10000L) {
   n_ul <- as.integer(n_ul)
 
   stopifnot(

@@ -13,8 +13,8 @@ plot.Keng_power <- function(x, ...) {
   stopifnot("Keng_power" %in% class(x))
 
   # select 100 rows
-  if (nrow(x$prior) > 100) {
-    x$prior <- x$prior[stats::quantile(0:nrow(x$prior), seq(0, 1, 0.01)), ]
+  if (nrow(x$priori) > 100) {
+    x$priori <- x$priori[stats::quantile(0:nrow(x$priori), seq(0, 1, 0.01)), ]
   }
 
   labels <- switch(x$method,
@@ -30,7 +30,7 @@ plot.Keng_power <- function(x, ...) {
   plot_power_n <-
     graphics::plot(
       formula = power_i ~ n_i,
-      data = x$prior,
+      data = x$priori,
       pch = 20,
       col = "#1661AB",
       xlab = "Sample Size",

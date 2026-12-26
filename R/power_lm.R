@@ -55,7 +55,7 @@ power_lm <- function(PRE = 0.02,
                      PA = 2L,
                      sig_level = 0.05,
                      power = 0.8,
-                     n_ul = 1.45e+09L) {
+                     n_ul = 10000L) {
   PC <- as.integer(PC)
   PA <- as.integer(PA)
   n_ul <- as.integer(n_ul)

@@ -1,4 +1,4 @@
-#' Cut-off values of Pearson's correlation r with known sample size n.
+#' Cut-off values of Pearson's correlation r with known sample size n
 #'
 #' @param n Sample size of Pearson's correlation r. n could be a vector.
 #' All elements of n should be at least 3.

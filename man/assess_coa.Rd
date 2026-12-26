@@ -17,7 +17,7 @@ the final grade is based on the regular grade and final exam grade,
 in which condition the length of \code{session_weights} is 2. The range of each weight should be 0-1.
 The sum of \code{session_weights} should be 1.}
 
-\item{objective_weights1}{A vector that Weights course objectives for session 1.
+\item{objective_weights1}{A vector that weights course objectives for session 1.
 The length of objective_weights1 is the number of course objectives.
 The range of each weight should be 0-1. The sum of \code{objective_weights1} should be 1.}
 
@@ -36,19 +36,16 @@ Assess course objective achievement
 \examples{
 data <- data.frame(
   session1 = 60 + sample.int(40, 100, 1),
-  session2 = 60 + sample.int(40, 100, 1),
-  session3 = 60 + sample.int(40, 100, 1)
+  session2 = 60 + sample.int(40, 100, 1)
 )
-session_weights    <- c(0.2, 0.3, 0.5)
+session_weights    <- c(0.4, 0.6)
 objective_weights1 <- c(0.1, 0.4, 0.5)
 objective_weights2 <- c(0.2, 0.2, 0.6)
-objective_weights3 <- c(0.3,   0, 0.7)
 coa <- assess_coa(
   data,
   session_weights,
   objective_weights1,
-  objective_weights2,
-  objective_weights3
+  objective_weights2
 )
 head(coa)
 attr(coa, "weights")
