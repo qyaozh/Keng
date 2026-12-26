@@ -68,6 +68,8 @@ Four data sets (i.e., `well`, `well1`, `well2`, `well3`) from the W (well-being)
 
 `rowMeansk()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
 
+`sdk()` is a wrapper of `stats::sd()` with `na.rm = TRUE`.
+
 ### Pearson's r
 
 `cut_r()` gives you the cut-off values of Pearson's r at the significance levels of p = 0.1, 0.05, 0.01, and 0.001 with known sample size n.

@@ -74,6 +74,8 @@ items is representative to the dimension score or the scale score.
 
 `rowMeansk()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
 
+`sdk()` is a wrapper of `stats::sd()` with `na.rm = TRUE`.
+
 ### Pearson’s r
 
 `cut_r()` gives you the cut-off values of Pearson’s r at the
