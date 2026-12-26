@@ -10,7 +10,7 @@ power_r(r = 0.2, sig_level = 0.05, power = 0.8, n_ul = 100000L)
 \item{r}{Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 of Pearson's correlation r for small, medium, and large effect sizes, respectively.}
 
-\item{sig_level}{Expected significance level.}
+\item{sig_level}{Expected significance level. 0 < \code{sig_level} < 1.}
 
 \item{power}{Expected statistical power, 0 <= \code{power} < 1.}
 

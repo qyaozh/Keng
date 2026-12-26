@@ -13,7 +13,7 @@ of Pearson's correlation r for small, medium, and large effect sizes, respective
 \item{n}{The current sample size. Non-integer \code{n} is coerced to integer via \code{as.integer()}.
 \code{n} should be at least 3.}
 
-\item{sig_level}{Expected significance level.}
+\item{sig_level}{Expected significance level. 0 < \code{sig_level} < 1.}
 }
 \value{
 Integer \code{n}, the t_test of \code{r} at the sample size \code{n} with \code{df}, \code{SE} of \code{r},

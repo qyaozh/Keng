@@ -26,7 +26,7 @@ Non-integer \code{PC} is coerced to integer via \code{as.integer()}.}
 Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
 \code{as.integer(PA)} should be larger than \code{as.integer(PC)}.}
 
-\item{sig_level}{Expected significance level for effects of focal predictors.}
+\item{sig_level}{Expected significance level for effects of focal predictors. 0 < \code{sig_level} < 1.}
 
 \item{power}{Expected statistical power for effects of focal predictors, 0 <= \code{power} < 1.}
 

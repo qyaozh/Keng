@@ -13,7 +13,7 @@ of Pearson's correlation r for small, medium, and large effect sizes, respective
 \item{n}{Sample size of r. Non-integer \code{n} is coerced to integer via \code{as.integer()}.
 \code{n} should be at least 4.}
 
-\item{sig_level}{Expected significance level.}
+\item{sig_level}{Expected significance level. 0 < \code{sig_level} < 1.}
 }
 \value{
 A list with the following results:
