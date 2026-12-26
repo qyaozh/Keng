@@ -17,7 +17,6 @@ pick_dcb <- function(size = 1L, verbose = TRUE) {
     length(size) == 1L,
     is.finite(size),
     size >= 1L,
-    size <= .Machine$integer.max,
     is.logical(verbose),
     length(verbose) == 1L,
     !is.na(verbose)

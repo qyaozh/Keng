@@ -27,28 +27,20 @@ plot.Keng_power <- function(x, ...) {
                                      "PC = ", x$PC, ", ", "PA = ", x$PA, ", ",
                                      "sig_level = ", x$sig_level, ", ",
                                      "planned sample size = ", x$minimum, "."))
-  plot_power_n <-
-    graphics::plot(
-      formula = power_i ~ n_i,
-      data = x$priori,
-      pch = 20,
-      col = "#1661AB",
-      xlab = "Sample Size",
-      ylim = c(0, 1),
-      ylab = "Power") +
-    graphics::abline(
-    h = x$power,
-    v = x$minimum,
-    lwd = 2,
-    lty = 3,
-    col = "#FCC307") +
-    graphics::text(
-      x = x$minimum,
-      y = 0.05,
-      labels = x$minimum,
-      col = "#FCC307") +
-    graphics::title(
-      main = "Power ~ Sample Size",
-      sub = labels,
-      col.sub = "#A7535A")
+  graphics::plot(
+    formula = power_i ~ n_i,
+    data = x$priori,
+    pch = 20,
+    col = "#1661AB",
+    xlab = "Sample Size",
+    ylim = c(0, 1),
+    ylab = "Power"
+  )
+  graphics::abline(h = x$power, v = x$minimum,
+                   lwd = 2, lty = 3, col = "#FCC307")
+  graphics::text(x = x$minimum, y = 0.05,
+                 labels = x$minimum, col = "#FCC307")
+  graphics::title(main = "Power ~ Sample Size", sub = labels,
+                  col.sub = "#A7535A")
+  invisible(NULL)
 }

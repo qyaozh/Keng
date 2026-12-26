@@ -21,9 +21,9 @@ test_that("power_lm", {
   # test 4, error if PC > PA
   expect_error(power_lm(PC = 2, PA = 1))
 
-  # test 5, error, power and power.ul
+  # test 5, error, power
   expect_error(power_lm(power = -0.1))
-  expect_error(power_lm(power = 1.1)) # power.ul >= power is not TRUE
+  expect_error(power_lm(power = 1.1))
 
   # test 6, error of PRE
   expect_error(power_lm(PRE = 0))
