@@ -11,7 +11,7 @@
 #' @references Copenhaver, M.D., & Holland, B. (1988).
 #' Computation of the distribution of the maximum studentized range statistic
 #' with application to multiple significance testing of simple effects.
-#' *Journal of Statistical Computation and Simulation*, *30*(1), 1–15.
+#' *Journal of Statistical Computation and Simulation*, *30*(1), 1-15.
 #'
 #' @export
 #'

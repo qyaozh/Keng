@@ -6,7 +6,7 @@
 #' @param power Expected statistical power, 0 <= `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
-#' `n_ul` should be at least `3L`. The default is 10000L.
+#' `n_ul` should be at least `3L`. The default is 100000L.
 #'
 #' @details `power_r()` follows Aberson (2019) approach to conduct power analysis.
 #' `n_ul` determines the upper limit of the interval below which `power_r()` searches
@@ -15,7 +15,7 @@
 #' When `r` is very small and `power` is larger than 0.8, a huge increase of
 #' sample size only brings about a trivial increase in power,
 #' which is cost-ineffective. To make `power_r()` omit unnecessary searching,
-#' you could set `n_ul` to be a value less than 1.45e+09 (e.g., 10000).
+#' you could set `n_ul` to be a small value.
 #'
 #' @return A Keng_power class, also a list. If `n` is not given, the following results are returned:
 #' `[[1]]` `r`, the given r;
@@ -50,7 +50,7 @@
 power_r <- function(r = 0.2,
                     sig_level = 0.05,
                     power = 0.80,
-                    n_ul = 10000L) {
+                    n_ul = 100000L) {
   n_ul <- as.integer(n_ul)
 
   stopifnot(
@@ -77,7 +77,7 @@ power_r <- function(r = 0.2,
     # deal with error
     message(
       paste0(
-             "The minimum required sample size does not exist within the range of `PA+1` -",
+             "The minimum required sample size does not exist within the range of 3 -",
              n_ul,"."))
     # minimum <- n_ul
     return(NA)

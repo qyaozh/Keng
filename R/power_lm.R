@@ -13,13 +13,13 @@
 #' @param power Expected statistical power for effects of focal predictors, 0 <= `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
-#' `as.integer(n_ul)` should be at least `as.integer(PA) + 1`. The default is 10000L.
+#' `as.integer(n_ul)` should be at least `as.integer(PA) + 1`. The default is 100000L.
 #'
 #' @details `n_ul` determines the upper limit of the interval below which power_lm() searches for the minimum required sample size,
 #' hence the number of rows of the returned power table `priori` and the right limit of the horizontal axis of the returned power plot.
 #' When PRE is very small (e.g., less than 0.001) and power is larger than 0.8,
 #' a huge increase in sample size only brings about a trivial increase in power, which is cost-ineffective.
-#' To make `power_lm()` omit unnecessary searching, you could set `n_ul` to be a value less than 1.45e+09 (e.g., 10000).
+#' To make `power_lm()` omit unnecessary searching, you could set `n_ul` to be a small value.
 #'
 #' @return A Keng_power class, also a list. If sample size `n` is not given, the following results are returned:
 #' `[[1]]` `PRE`;
@@ -55,7 +55,7 @@ power_lm <- function(PRE = 0.02,
                      PA = 2L,
                      sig_level = 0.05,
                      power = 0.8,
-                     n_ul = 10000L) {
+                     n_ul = 100000L) {
   PC <- as.integer(PC)
   PA <- as.integer(PA)
   n_ul <- as.integer(n_ul)

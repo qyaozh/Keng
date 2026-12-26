@@ -10,7 +10,7 @@ power_lm(
   PA = 2L,
   sig_level = 0.05,
   power = 0.8,
-  n_ul = 10000L
+  n_ul = 100000L
 )
 }
 \arguments{
@@ -32,7 +32,7 @@ Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
 
 \item{n_ul}{The upper limit of the sample size below which the minimum required sample size is searched for.
 Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.
-\code{as.integer(n_ul)} should be at least \code{as.integer(PA) + 1}. The default is 10000L.}
+\code{as.integer(n_ul)} should be at least \code{as.integer(PA) + 1}. The default is 100000L.}
 }
 \value{
 A Keng_power class, also a list. If sample size \code{n} is not given, the following results are returned:
@@ -65,7 +65,7 @@ Conduct a priori power analysis, and plan the sample size for regression analysi
 hence the number of rows of the returned power table \code{priori} and the right limit of the horizontal axis of the returned power plot.
 When PRE is very small (e.g., less than 0.001) and power is larger than 0.8,
 a huge increase in sample size only brings about a trivial increase in power, which is cost-ineffective.
-To make \code{power_lm()} omit unnecessary searching, you could set \code{n_ul} to be a value less than 1.45e+09 (e.g., 10000).
+To make \code{power_lm()} omit unnecessary searching, you could set \code{n_ul} to be a small value.
 }
 \examples{
 power_lm()

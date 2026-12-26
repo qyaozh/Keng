@@ -13,7 +13,7 @@
 #' The length of objective_weights1 is the number of course objectives.
 #' The range of each weight should be 0-1. The sum of `objective_weights1` should be 1.
 #' @param ... objective_weights2, objective_weights3, ...
-#' Other vectors that weight course objectives for session1, session2, ...
+#' Other vectors that weight course objectives for session2, session3, ...
 #' The number of objective_weights* arguments should be equal to the length of `session_weights`.
 #'
 #' @returns A data.frame containing grades of each session, final grades, and achievements of each
@@ -50,19 +50,10 @@ assess_coa <- function(data,
   if (!is.numeric(all_weights) || anyNA(all_weights) || !all(is.finite(all_weights)))
     stop("All weights must be finite numeric vectors without NA.")
 
-  # vector
+  # data.frame
   if (!is.data.frame(data))
     stop("`data` is not a data.frame.")
-  if (!is.vector(session_weights))
-    stop("`session_weights` is not a vector.")
-  if (!is.vector(objective_weights1))
-    stop(
-      "`objective_weights1` is not a vector."
-    )
-  for (i in seq_along(objective_weights)) {
-    if (!is.vector(objective_weights[[i]]))
-      stop("Not all objective_weights* are vectors.")
-  }
+
   # at least 2
   if (length(session_weights) <=  1)
     stop(
@@ -87,8 +78,7 @@ assess_coa <- function(data,
     )
   if (length(session_weights) !=  length(objective_weights))
     stop(
-      "The length of `session_weights` and the number of objective_weights* arguments
-      should be equal to the number of sessions."
+      "The length of `session_weights` and the number of objective_weights* arguments should be equal to the number of sessions."
     )
   for (i in seq_along(dots)) {
     if (length(objective_weights1) != length(dots[[i]]))

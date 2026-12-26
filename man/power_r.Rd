@@ -4,7 +4,7 @@
 \alias{power_r}
 \title{Conduct a priori power analysis, and plan the sample size for r}
 \usage{
-power_r(r = 0.2, sig_level = 0.05, power = 0.8, n_ul = 10000L)
+power_r(r = 0.2, sig_level = 0.05, power = 0.8, n_ul = 100000L)
 }
 \arguments{
 \item{r}{Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
@@ -16,7 +16,7 @@ of Pearson's correlation r for small, medium, and large effect sizes, respective
 
 \item{n_ul}{The upper limit of the sample size below which the minimum required sample size is searched for.
 Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.
-\code{n_ul} should be at least \code{3L}. The default is 10000L.}
+\code{n_ul} should be at least \code{3L}. The default is 100000L.}
 }
 \value{
 A Keng_power class, also a list. If \code{n} is not given, the following results are returned:
@@ -50,7 +50,7 @@ power table \code{priori} and the right limit of the horizontal axis of the retu
 When \code{r} is very small and \code{power} is larger than 0.8, a huge increase of
 sample size only brings about a trivial increase in power,
 which is cost-ineffective. To make \code{power_r()} omit unnecessary searching,
-you could set \code{n_ul} to be a value less than 1.45e+09 (e.g., 10000).
+you could set \code{n_ul} to be a small value.
 }
 \examples{
 power_r(0.2)
