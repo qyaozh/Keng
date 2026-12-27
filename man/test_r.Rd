@@ -22,10 +22,10 @@ A list with the following results:
 as cut-off values of \code{d} for small, medium, and large effect sizes, respectively.
 \verb{[[3]]} Integer \code{n};
 \verb{[[4]]} t-test of \code{r} (incl., \code{r}, \code{df} of r, \code{SE_r}, \code{t}, \code{p_r}),
-CI  of \code{r} at level \code{1 - sig_level} based on t -test (\code{LLCI_r_t}, \code{ULCI_r_t}),
+CI of \code{r} at level \code{1 - sig_level} based on t-test (\code{LLCI_r_t}, \code{ULCI_r_t}),
 and post-hoc power of \code{r} (incl., \code{delta_post}, \code{power_post});
 \verb{[[5]]} Fisher's z transformation (incl., \code{fz} of \code{r}, z-test of \code{fz} [\code{SE_fz}, \code{z}, \code{p_fz}]),
-and CI  of \code{r} at level \code{1 - sig_level} derived from \code{fz}.
+and CI (\code{LLCI_r_fz}, \code{ULCI_r_fz})  of \code{r} at level \code{1 - sig_level} derived from \code{fz}.
 
 Note that the returned CI of \code{r} may be out of r's valid range [-1, 1].
 This "error" is deliberately left to users, who should correct the CI manually in reports.
