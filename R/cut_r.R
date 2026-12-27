@@ -16,7 +16,7 @@ cut_r <- function(n) {
   stopifnot(
     is.numeric(n),
     is.finite(n),
-    length(n) == 1L,
+    length(n) == 1L
   )
   n <- as.integer(n)
   stopifnot(all(n >= 3))

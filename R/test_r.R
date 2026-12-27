@@ -64,7 +64,7 @@ test_r <- function(r = NULL,
   stopifnot(length(r) == 1L,
             is.numeric(r),
             abs(r) < 1,
-            abs(r) > 1e+8,
+            r != 0,
 
             length(n) == 1L,
             is.numeric(n),

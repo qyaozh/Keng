@@ -36,9 +36,9 @@ scalek <- function(x, m = 0, sd = NULL) {
   stopifnot(is.numeric(x),
             is.vector(x),
             length(m) == 1L,
-            is.null(m) || (is.numeric(m) & is.finite(m)),
+            is.null(m) || (length(m) == 1L & is.numeric(m) & is.finite(m)),
             length(sd) == 1L,
-            is.null(sd) || (is.numeric(sd) & is.finite(sd)))
+            is.null(sd) || (length(sd) == 1L & is.numeric(sd) & is.finite(sd) & sd >= 1e-8))
 
   if (is.null(m))
     m <- mean(x, na.rm = TRUE)
