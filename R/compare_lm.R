@@ -68,7 +68,7 @@
 
 compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL, SSEA=NULL, sig_level = 0.05) {
   stopifnot(is.numeric(sig_level),
-            len(sig_level),
+            len1(sig_level),
             is.finite(sig_level),
             sig_level > 0,
             sig_level < 1)
@@ -83,10 +83,7 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
   fit_absent  <- all(fit_null)
   SSE_absent  <- all(SSE_null)
 
-  if (!((fit_given &&
-         SSE_absent) ||
-        (fit_absent &&
-         SSE_given)))
+  if (!((fit_given && SSE_absent) || (fit_absent && SSE_given)))
     stop("Provide fitC and fitA, or provide n, PC, PA, SSEC, and SSEA instead.")
   else if (fit_given && SSE_absent) {
     # Given fitC and fitA, compute SSEC and SSEA
