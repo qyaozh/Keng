@@ -76,6 +76,10 @@ items is representative to the dimension score or the scale score.
 
 `sdk()` is a wrapper of `stats::sd()` with `na.rm = TRUE`.
 
+`s()` computes the biased standard deviation.
+
+`len1()` has been aded to evaluate whether the length of x is 1.
+
 ### Pearson’s r
 
 `cut_r()` gives you the cut-off values of Pearson’s r at the

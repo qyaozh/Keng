@@ -73,13 +73,16 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
             sig_level > 0,
             sig_level < 1)
 
+  fit_args <- list(fitC, fitA)
+  SSE_args <- list(n, PC, PA, SSEC, SSEA)
+
   if (!(
-    (sum(sapply(list(fitC, fitA), is.null)) == 0) & (sum(sapply(list(n, PC, PA, SSEC, SSEA), is.null)) == 5) |
-    (sum(sapply(list(fitC, fitA), is.null)) == 2) & (sum(sapply(list(n, PC, PA, SSEC, SSEA), is.null)) == 0)
+    (all(!vapply(fit_args, is.null, logical(1))) & all(vapply(SSE_args, is.null, logical(1)))) |
+    (all(vapply(fit_args, is.null, logical(1))) & all(!vapply(SSE_args, is.null, logical(1))))
     ))
     stop("Provide fitC and fitA, or provide n, PC, PA, SSEC, and SSEA instead.")
 
-  else if ((sum(sapply(list(fitC, fitA), is.null)) == 0) & (sum(sapply(list(n, PC, PA, SSEC, SSEA), is.null)) == 5)) {
+  else if (all(!vapply(fit_args, is.null, logical(1))) & all(vapply(SSE_args, is.null, logical(1)))) {
 
            # Given fitC and fitA, compute SSEC and SSEA
            n = length(stats::resid(fitC))
@@ -201,18 +204,13 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
 
     # check arguments
     stopifnot(
-      is.numeric(n),
-      is.numeric(PC),
-      is.numeric(PA),
-      is.finite(n),
-      is.finite(PC),
-      is.finite(PA),
-      length(n) == 1L,
-      length(PC) == 1L,
-      length(PA) == 1L,
-      n <= .Machine$integer.max,
-      PC <= .Machine$integer.max,
-      PA <= .Machine$integer.max
+      all(vapply(SSE_args, function(x) length(x) == 1L, logical(1))),
+      all(vapply(SSE_args, is.numeric, logical(1))),
+      all(vapply(SSE_args, is.finite, logical(1))),
+
+      # range
+      SSEC > SSEA,
+      SSEA > 1e-12 * SSEC
     )
 
     # convert n to integer
@@ -222,13 +220,9 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
 
     # check the validity of arguments
     stopifnot(
-      is.finite(SSEC),
-      is.finite(SSEA),
       PC >= 0,
       PC < PA,
-      n > PA,
-      SSEC > SSEA,
-      SSEA > 1e-12 * SSEC)
+      n > PA)
   }
 
   # PRE for two sets of arguments

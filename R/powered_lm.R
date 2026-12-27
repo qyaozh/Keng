@@ -36,11 +36,13 @@ powered_lm <- function(pre = 0.04,
     length(pa) == 1L,
     length(sig_level) == 1L,
 
+    is.numeric(pre),
     is.numeric(pc),
     is.numeric(pa),
     is.numeric(n),
     is.numeric(sig_level),
 
+    is.finite(pre),
     is.finite(pc),
     is.finite(pa),
     is.finite(n),

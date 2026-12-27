@@ -52,11 +52,13 @@ power_r <- function(r = 0.2,
                     power = 0.80,
                     n_ul = 100000L) {
 
+  arguments <- list(r, sig_level, power, n_ul)
+
   stopifnot(
-    length(r) == 1L,
-    length(sig_level) == 1L,
-    length(power) == 1L,
-    length(n_ul) == 1L,
+    all(vapply(arguments, len1, logical(1))),
+    all(vapply(arguments, is.numeric, logical(1))),
+    all(vapply(arguments, is.finite, logical(1))),
+
     r > -1,
     r < 1,
     r != 0,

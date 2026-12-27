@@ -1,5 +1,7 @@
 # Keng 2027.0.0
 
+* `s()` has been added to compute the biased standard deviation.
+* `len1()` has been added to evaluate whether the length of x is 1.
 * `depress` datasets have been removed.
 * `well` datasets have been refined.
 * `Scale()` has been renamed as `scalek()` to reduce typing.

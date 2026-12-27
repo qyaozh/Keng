@@ -56,37 +56,30 @@ power_lm <- function(pre = 0.02,
                      sig_level = 0.05,
                      power = 0.8,
                      n_ul = 100000L) {
+  arguments <- list(pre, pc, pa, sig_level, power, n_ul)
+  stopifnot(
+    all(sapply(arguments, function(x) length(x) == 1L)),
+    all(sapply(arguments, is.numeric)),
+    all(sapply(arguments, is.finite)),
+    # If pre = 0, the computation would be endless.
+    pre > 0,
+    # pre would be subjected to the F-test, hence should be smaller than 1.
+    pre < 1,
+    # Actually, power could be set be negative.
+    power >= 0,
+    power < 1,
+    sig_level > 0,
+    # if sig_level = 0, the computation would be endless.
+    sig_level < 1
+  )
 
   pc <- as.integer(pc)
   pa <- as.integer(pa)
   n_ul <- as.integer(n_ul)
 
   stopifnot(
-    length(pre) == 1L,
-    length(pc) == 1L,
-    length(pa) == 1L,
-    length(sig_level) == 1L,
-    length(power) == 1L,
-    length(n_ul) == 1L,
-
-    sum(sapply(
-      list(pre, pc, pa, sig_level, power, n_ul), is.null
-    )) == 0,
-    pre > 0,
-    # If pre = 0, the computation would be endless.
-    pre < 1,
-    # pre would be subjected to the F-test, hence should be smaller than 1.
     pc >= 0,
     pc < pa,
-    # power is only used to filter the minimum sample size, and it does not influence the loop.
-    # Actually, power coule be set be negative.
-    power >= 0,
-    # power could be 1.
-    # If pre is very very small, n_i will grow towards Inf. Limit the maximum n_i to be 100,000.
-    power < 1,
-    sig_level > 0,
-    # if sig_level = 0, the computation would be endless.
-    sig_level < 1,
     n_ul >= pa + 1 # uniroot search begin from n_i = pa + 1
   )
 

@@ -40,16 +40,20 @@
 #'       break}
 #' }
 pick_sl <- function(size = 1L, verbose = TRUE) {
-  size <- as.integer(size)
 
   stopifnot(
     length(size) == 1L,
+    is.numeric(size),
     is.finite(size),
-    size >= 1L,
-    is.logical(verbose),
+
     length(verbose) == 1L,
+    is.logical(verbose),
     !is.na(verbose)
   )
+
+  size <- as.integer(size)
+
+  stopifnot(size >= 1L)
 
   # recover seed when exit
   if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {

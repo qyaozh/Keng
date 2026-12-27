@@ -16,13 +16,12 @@
 #' divide(x, 0.27)
 divide <- function(x, criterion = "1sd", ordered = TRUE) {
   stopifnot(is.numeric(x),
-            is.vector(x),
-            is.logical(ordered),
-            length(ordered) == 1L)
+            len1(ordered) && is.logical(ordered) && !is.na(ordered))
 
   stopifnot(length(criterion) == 1L,
             identical(criterion, "1sd") ||
               (is.numeric(criterion) && criterion > 0 && criterion < 0.5))
+
   if (criterion == "1sd") {
     ll <- mean(x, na.rm = TRUE) - stats::sd(x, na.rm = TRUE)
     ul <- mean(x, na.rm = TRUE) + stats::sd(x, na.rm = TRUE)

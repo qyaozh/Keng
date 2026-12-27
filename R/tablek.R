@@ -13,13 +13,18 @@
 #' @examples base::table(c(1, 2, 3, NA, 5, NA))
 #' tablek(c(1, 2, 1, NA, 5, NA))
 tablek <- function(...,
-                  exclude = if (useNA == "no")
-                    c(NA, NaN),
+                  exclude = if (useNA == "no") c(NA, NaN),
                   useNA = "ifany",
                   dnn = NULL,
                   deparse.level = 1,
                   verbose = TRUE) {
   dots <- list(...)
+
+  stopifnot(
+    useNA %in% c("no", "ifany", "always"),
+    len1(verbose) && is.logical(verbose) && !is.na(verbose)
+  )
+
   if (verbose) {
     if (any(vapply(dots, function(z) anyNA(z, recursive = TRUE), logical(1))) & useNA != "no") {
       message("useNA != 'no'")

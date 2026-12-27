@@ -17,17 +17,31 @@
 #'
 #' @examples dtukey(1, 3, 196)
 dtukey <- function(q, nmeans, df, nranges = 1L) {
+
+  stopifnot(
+    length(nmeans) == 1L,
+    is.numeric(nmeans),
+    is.finite(nmeans),
+
+    length(nranges) == 1L,
+    is.numeric(nranges),
+    is.finite(nranges),
+
+    length(df) == 1L,
+    is.numeric(df),
+    is.finite(df),
+    df >= 2,
+
+    length(q) > 0L,
+    is.numeric(q),
+    all(is.finite(q))
+  )
+
   nmeans <- as.integer(nmeans)
   nranges <- as.integer(nranges)
 
-  stopifnot(
-    is.numeric(q), length(q) > 0L, all(is.finite(q)),
-    is.numeric(nmeans), length(nmeans) == 1L, is.finite(nmeans),
-    nmeans > 1,
-    is.numeric(df), length(df) == 1L, is.finite(df), df >= 2,
-    is.numeric(nranges), length(nranges) == 1L, is.finite(nranges),
-    nranges >= 1
-  )
+  stopifnot(nmeans > 1,
+            nranges >= 1)
 
   vapply(as.numeric(q), function(qi) {
     if (qi < 0) return(0)
