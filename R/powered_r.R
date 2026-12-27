@@ -3,10 +3,10 @@
 #' @param r Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
 #' @param sig_level Expected significance level. 0 < `sig_level` < 1.
-#' @param n The current sample size. Non-integer `n` is coerced to integer via `as.integer()`.
-#' `n` should be at least 3. `n` could be a vector.
+#' @param n The current sample size, should be an integer. `n` could be a vector.
+#' Each `n` should be at least 3.
 #'
-#' @returns Integer `n`, the t_test of `r` at the sample size `n` with `df`, `SE` of `r`,
+#' @returns `n`, the t_test of `r` at the sample size `n` with `df`, `SE` of `r`,
 #' `p` (the p-value of t-test), and the post-hoc power analysis with `delta`
 #' (the non-centrality parameter of the t-distribution for the alternative hypothesis),
 #' and `power` (the post-hoc power of `r` at the sample size `n`).
@@ -34,8 +34,6 @@ powered_r <- function(r = 0.2,
     sig_level < 1,
     n >= 3L
   )
-
-  n <- as.integer(n)
 
   # computation
   df <- n - 2L

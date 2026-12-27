@@ -9,10 +9,11 @@
 #' @param pa Number of parameters of model A (augmented model) with focal predictors of interest.
 #' Non-integer `pa` is coerced to integer via `as.integer()`.
 #' `as.integer(pa)` should be larger than `as.integer(pc)`.
-#' @param n The current sample size. Integer `n` should be at least `pa + 1L`. `n` could be a vector.
+#' @param n The current sample size, should be an integer. `n` could be a vector.
+#' Each `n` should be at least `pa + 1L`.
 #' @param sig_level Expected significance level for effects of focal predictors.  0 < `sig_level` < 1.
 #'
-#' @returns Integer `n`, the F_test of `PRE` at the sample size `n` with
+#' @returns `n`, the F_test of `PRE` at the sample size `n` with
 #' `df_A_C`,
 #' `df_A` (the df of the model A at the sample size `n`),
 #' `F` (the F-test of `PRE` at the sample size `n`),
@@ -31,7 +32,6 @@ powered_lm <- function(pre = 0.04,
 
   pc <- as.integer(pc)
   pa <- as.integer(pa)
-  n <- as.integer(n)
 
   stopifnot(
     length(pre) == 1L,

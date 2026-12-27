@@ -42,6 +42,7 @@ assess_coa <- function(data,
                        sw,
                        ow1,
                        ...) {
+  data_matrix <- as.matrix(data)
   dots <- list(...)
   ows <- c(list(ow1), dots)
   all_weights <- c(sw, unlist(ows, use.names = FALSE))
@@ -53,9 +54,9 @@ assess_coa <- function(data,
   # data.frame
   if (!is.data.frame(data))
     stop("`data` is not a data.frame.")
-  if (!is.numeric(as.matrix(data)))
+  if (!is.numeric(data_matrix))
     stop("`data` must contain only numeric grades.")
-  if (anyNA(as.matrix(data)))
+  if (anyNA(data_matrix))
     stop("`data` contains NA; remove NAs explicitly before calling assess_coa().")
 
 
@@ -109,6 +110,15 @@ assess_coa <- function(data,
     ))
   )
 
+  # check col names
+  names_conflicted <- intersect(names(data), c("final", rownames(objective_weights_by_session)))
+  if (length(names_conflicted) > 0L)
+    stop("`data` columns must not use the following names",
+         paste(sQuote(names_conflicted), collapse = ", "),
+         "; these names are reserved for assess_coa()'s results.")
+  if (anyDuplicated(names(data)) > 0L)
+    stop("`data` columns must not use duplicated names.")
+
   # objective (row) weights weighted by session (column) weights
   objective_weights_weighted_by_session <- t(apply(
     objective_weights_by_session,
@@ -127,7 +137,7 @@ assess_coa <- function(data,
 
   # objective achievement
   oa <- apply(
-    objective_weights_weighted_by_session %*% t(as.matrix(data)),
+    objective_weights_weighted_by_session %*% t(data_matrix),
     2,
     FUN = function(x)
       x / (rowsum_weighted_objective_weights * 100)
@@ -136,7 +146,7 @@ assess_coa <- function(data,
   # cbind
   coa <- cbind(
     data,
-    final = as.matrix(data) %*% matrix(sw, ncol = 1)[, 1],
+    final = data_matrix %*% matrix(sw, ncol = 1)[, 1],
     t(oa)
   )
   attr(coa, "weights") <- list(session_weights = sw,
