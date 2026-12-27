@@ -1,6 +1,6 @@
 #' Pick Double Color Balls
 #'
-#' @param size The size of sets of Super Lotto numbers to pick.
+#' @param size The size of sets of double color balls to pick.
 #' Non-integer `size` is coerced to integer via `as.integer()`.
 #' @param verbose A logical value. Print the numbers picked or not.
 #'
