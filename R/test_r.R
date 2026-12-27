@@ -91,7 +91,7 @@ test_r <- function(r = NULL,
 
   # power of r based on delta
   delta_post <- d * sqrt(df) / 2
-  # t右尾临界值
+  # right cut-off values of t
   cutoff_right <- stats::qt(1 - sig_level / 2, df)
   power_post <-
     # power = 1-beta

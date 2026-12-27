@@ -44,10 +44,12 @@ powered_r <- function(r = 0.2,
   p <- stats::pt(abs(t), df, lower.tail = FALSE) * 2
   d <- 2 * r / sqrt(1 - r^2) #approximate estimate of d
   delta <- d * sqrt(df) / 2
-  power <- stats::pt(stats::qt(1 - sig_level / 2, df),
-                          df,
-                          abs(delta),
-                          lower.tail = FALSE)
+  # right cut-off values of t
+  cutoff_right <- stats::qt(1 - sig_level / 2, df)
+  power <-
+    # power = 1-beta
+    1 - ((stats::pt(cutoff_right, df, abs(delta), lower.tail = TRUE) -
+            stats::pt(-cutoff_right, df, abs(delta), lower.tail = TRUE)))
   # return
   t_test <- list(
     n = n,
