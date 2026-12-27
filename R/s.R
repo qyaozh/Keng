@@ -6,7 +6,7 @@
 #' @returns A numeric value. The biased standard deviation of x.
 #' @details
 #' The biased standard deviation is computed useing the following formula:
-#' \deqn{s=\sqrt{\frac{\sum{(x-\hat{x})^2}}{n}}}{sqrt(sum((x-mean(x))^2)/length(x))}
+#' \deqn{s=\sqrt{\frac{\sum{(x-\bar{x})^2}}{n}}}{sqrt(sum((x-mean(x))^2)/length(x))}
 #'
 #' @export
 #'

@@ -20,7 +20,7 @@ divide <- function(x, criterion = "1sd", ordered = TRUE) {
 
   stopifnot(length(criterion) == 1L,
             identical(criterion, "1sd") ||
-              (is.numeric(criterion) && criterion > 0 && criterion < 0.5))
+              (is.numeric(criterion) && is.finite(criterion) && criterion > 0 && criterion < 0.5))
 
   if (criterion == "1sd") {
     ll <- mean(x, na.rm = TRUE) - stats::sd(x, na.rm = TRUE)

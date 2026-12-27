@@ -21,7 +21,7 @@ tablek <- function(...,
   dots <- list(...)
 
   stopifnot(
-    useNA %in% c("no", "ifany", "always"),
+    useNA %in% c("no", "ifany", "always") && len1(useNA),
     len1(verbose) && is.logical(verbose) && !is.na(verbose)
   )
 
