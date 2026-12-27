@@ -23,7 +23,7 @@ The range of each weight should be 0-1. The sum of \code{ow1} should be 1.}
 
 \item{...}{ow2, ow3, ...
 Other vectors that weight course objectives for session2, session3, ...
-The number of objective_weights_session* arguments should be equal to the length of \code{sw}.}
+The number of ow* arguments should be equal to the length of \code{sw}.}
 }
 \value{
 A data.frame containing grades of each session, final grades, and achievements of each
