@@ -59,9 +59,12 @@ test_r <- function(r = NULL,
                    n = NULL,
                    sig_level = 0.05){
 
+  n <- as.integer(n)
+
   stopifnot(length(r) == 1L,
             is.numeric(r),
             abs(r) < 1,
+            abs(r) > 1e+8,
 
             length(n) == 1L,
             is.numeric(n),
@@ -72,8 +75,6 @@ test_r <- function(r = NULL,
             is.finite(sig_level),
             sig_level > 0,
             sig_level < 1)
-
-  n <- as.integer(n)
 
   d <- 2 * r / sqrt(1 - r ^ 2) # approximate estimate of d
 

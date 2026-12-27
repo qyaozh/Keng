@@ -83,7 +83,7 @@ summary(lm(r_flourish ~ r_cssp, dat_resid))
 
 As shown, the regression coefficient of `r_cssp` equals to the partial regression coefficient of `cssp` in regression `flourish ~ csss + cssr + cssf + csst + cssp`. 
 
-However, their *t*s, as well as *p*s, are different. Why? Let's examine the unique effect of `r_cssp`` using *PRE*. Note that the *F*-test of one parameter's *PRE* is equivalent to the *t*-test of this parameter. In addition, Model A is relative to Model C. With the statistical purpose changing, the referents of Model C and Model A change.
+However, their *t*s, as well as *p*s, are different. Why? Let's examine the unique effect of `r_cssp` using *PRE*. Note that the *F*-test of one parameter's *PRE* is equivalent to the *t*-test of this parameter. In addition, Model A is relative to Model C. With the statistical purpose changing, the referents of Model C and Model A change.
 
 ```{r}
 fitC <- lm(r_flourish ~ 1, dat_resid)

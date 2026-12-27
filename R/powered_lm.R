@@ -29,6 +29,10 @@ powered_lm <- function(pre = 0.04,
          n = 200L,
          sig_level = 0.05) {
 
+  pc <- as.integer(pc)
+  pa <- as.integer(pa)
+  n <- as.integer(n)
+
   stopifnot(
     length(pre) == 1L,
     length(pc) == 1L,
@@ -50,10 +54,6 @@ powered_lm <- function(pre = 0.04,
     # `n` should be at least `pa + 1L`
     n >= pa + 1L
   )
-
-  pc <- as.integer(pc)
-  pa <- as.integer(pa)
-  n <- as.integer(n)
 
   f_squared <- pre / (1 - pre)
   df_A_C <- pa - pc

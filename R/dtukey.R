@@ -17,6 +17,9 @@
 #'
 #' @examples dtukey(1, 3, 196)
 dtukey <- function(q, nmeans, df, nranges = 1L) {
+  nmeans <- as.integer(nmeans)
+  nranges <- as.integer(nranges)
+
   stopifnot(
     is.numeric(q), length(q) > 0L, all(is.finite(q)),
     is.numeric(nmeans), length(nmeans) == 1L, is.finite(nmeans),
@@ -25,9 +28,6 @@ dtukey <- function(q, nmeans, df, nranges = 1L) {
     is.numeric(nranges), length(nranges) == 1L, is.finite(nranges),
     nranges >= 1
   )
-
-  nmeans <- as.integer(nmeans)
-  nranges <- as.integer(nranges)
 
   vapply(as.numeric(q), function(qi) {
     if (qi < 0) return(0)

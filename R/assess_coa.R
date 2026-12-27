@@ -53,6 +53,11 @@ assess_coa <- function(data,
   # data.frame
   if (!is.data.frame(data))
     stop("`data` is not a data.frame.")
+  if (!is.numeric(as.matrix(data)))
+    stop("`data` must contain only numeric grades.")
+  if (anyNA(as.matrix(data)))
+    stop("`data` contains NA; remove NAs explicitly before calling assess_coa().")
+
 
   # at least 2
   if (length(sw) <=  1)
@@ -115,12 +120,17 @@ assess_coa <- function(data,
   if (abs(sum(weighted_objective_weights_matrix) - 1) > 1e-8)
     stop("The sum of objective (row) weights weighted by session (column) weights is not 1")
 
+  rowsum_weighted_objective_weights <- rowSums(weighted_objective_weights_matrix)
+
+  if (any(rowsum_weighted_objective_weights <= 1e-8))
+    stop("Each objective must have at least one none-zero weight.")
+
   # objective achievement
   oa <- apply(
     weighted_objective_weights_matrix %*% t(as.matrix(data)),
     2,
     FUN = function(x)
-      x / (rowSums(weighted_objective_weights_matrix) * 100)
+      x / (rowsum_weighted_objective_weights * 100)
   )
 
   # cbind

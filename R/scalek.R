@@ -33,7 +33,13 @@
 #' scalek(x, m = 100, sd = 15)
 
 scalek <- function(x, m = 0, sd = NULL) {
-  stopifnot(is.numeric(x), is.vector(x))
+  stopifnot(is.numeric(x),
+            is.vector(x),
+            length(m) == 1L,
+            is.null(m) || (is.numeric(m) & is.finite(m)),
+            length(sd) == 1L,
+            is.null(sd) || (is.numeric(sd) & is.finite(sd)))
+
   if (is.null(m))
     m <- mean(x, na.rm = TRUE)
   else

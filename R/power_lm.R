@@ -57,6 +57,10 @@ power_lm <- function(pre = 0.02,
                      power = 0.8,
                      n_ul = 100000L) {
 
+  pc <- as.integer(pc)
+  pa <- as.integer(pa)
+  n_ul <- as.integer(n_ul)
+
   stopifnot(
     length(pre) == 1L,
     length(pc) == 1L,
@@ -85,10 +89,6 @@ power_lm <- function(pre = 0.02,
     sig_level < 1,
     n_ul >= pa + 1 # uniroot search begin from n_i = pa + 1
   )
-
-  pc <- as.integer(pc)
-  pa <- as.integer(pa)
-  n_ul <- as.integer(n_ul)
 
   f_squared <- pre / (1 - pre)
   df_A_C <- pa - pc

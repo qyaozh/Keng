@@ -3,7 +3,7 @@ test_that("compare_lm", {
   x1 <- rnorm(193)
   x2 <- rnorm(193)
   y <- 0.3 + 0.2*x1 + 0.1*x2 + rnorm(193)
-  dat <- data.frame(y, x1 + x2)
+  dat <- data.frame(y, x1, x2)
   fit1 <- lm(y ~ 1, dat)
   fit2 <- lm(y ~ x1, dat)
 

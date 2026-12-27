@@ -31,9 +31,9 @@ divide <- function(x, criterion = "1sd", ordered = TRUE) {
     ll <- stats::quantile(x, criterion, na.rm = TRUE)
     ul <- stats::quantile(x, 1 - criterion, na.rm = TRUE)
   }
-  c <- as.character(x)
-  c[x <= ll] <- "Low"
-  c[x >= ul] <- "High"
-  c[x > ll & x < ul] <- "Medium"
-  factor(c, levels = c("Low", "Medium", "High"), ordered = ordered)
+  xcharacter <- as.character(x)
+  xcharacter[x <= ll] <- "Low"
+  xcharacter[x >= ul] <- "High"
+  xcharacter[x > ll & x < ul] <- "Medium"
+  factor(xcharacter, levels = c("Low", "Medium", "High"), ordered = ordered)
 }

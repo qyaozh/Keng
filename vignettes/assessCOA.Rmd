@@ -37,7 +37,7 @@ session2 = 60 + sample.int(40, 100, 1))
 The full score of each session is implicitly assumed to be 100, since the weights of each session within the final grade is assigned through `session_weights` by users. `session_weights` is a vector of sessions' weights, which determine the weights of corresponding sessions in determining the final grade. Obviously, the sum of all session weights should be 1. The order of elements in `session_weights` should strictly correspond to the order of columns in data. The data above has two sessions, hence the length of `session_weights` is 2. We specify the following `session_weights`, in which 0.4 is the weight of column 1 in data:
 
 ```{r}
-session_weights <- c(0.4, 0.6)
+sw <- c(0.4, 0.6)
 ```
 
 To assess course objective achievement, the most troublesome work is to tackle the weights of course objectives, and `assess_coa()` simplifies this work. what we need to do is assigning weights to objectives within each session using `objective_weights*` arguments, one `objective_weights*` vector for one session. The element of `objective_weights*` is the weight of corresponding objective in determining the grade of corresponding session, and obviously, the sum of all objective weights within each session should be 1. The length of `objective_weights*` should be the number of the objectives. You may have as many course objectives as you need, and here we simulate 3 objectives. Importantly, the order of elements in `objective_weights*` should strictly corresponds to the order of objectives. Here, we have two sessions, and we need to assign weights using `objective_weights1` and `objective_weights2`. If you has 10 sessions, then you should assign `objective_weights1` to `objective_weights10`.
@@ -53,14 +53,14 @@ Before we assign `objective_weights*`, it's helpful to write the objective weigh
 Then we specify:
 
 ```{r}
-objective_weights1 <- c(0.5, 0.3, 0.2)
-objective_weights2 <- c(0.1, 0.3, 0.6)
+ow1 <- c(0.5, 0.3, 0.2)
+ow2 <- c(0.1, 0.3, 0.6)
 ```
 
 It's time for `assess_coa()` to play its role. Pass arguments to it, assign it's return, a data.frame, to `coa`.
 
 ```{r}
-coa <- assess_coa(data, session_weights, objective_weights1, objective_weights2)
+coa <- assess_coa(data, sw, ow1, ow2)
 ```
 
 Now, let's see the data in `coa`:

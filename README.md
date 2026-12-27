@@ -62,7 +62,7 @@ just change its mean.
 `divide()` could divide a vector into three groups, using the criterion
 of 1 SD, or proportions like 0.27.
 
-`table()` is a wrapper of `base::table()` using argument
+`tablek()` is a wrapper of `base::table()` using argument
 `useNA = "ifany"`. `table()` is frequently used to check variable
 values. `base::table()` does not report `NA`s and does not give any
 message either, which is dangerous.
