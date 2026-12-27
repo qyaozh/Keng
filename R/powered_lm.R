@@ -53,11 +53,7 @@ powered_lm <- function(pre = 0.04,
     pc >= 0,
     pc < pa,
     # `n` should be at least `pa + 1L`
-    n >= pa + 1L,
-
-    sum(sapply(list(
-      pre, pc, pa, n, sig_level
-    ), is.null)) == 0
+    n >= pa + 1L
   )
 
   f_squared <- pre / (1 - pre)
