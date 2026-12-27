@@ -28,7 +28,7 @@ powered_r <- function(r = 0.2,
   stopifnot(
     # in power_lm(), n is a vector, here the length of n is not checked
     # and n can not be checked in vapply().
-    length(n) >= 1,
+    length(n) >= 1L,
     all(unlist(lapply(list(r, sig_level), len1))),
     all(unlist(lapply(arguments, is.numeric))),
     all(unlist(lapply(arguments, is.finite))),
