@@ -33,7 +33,7 @@ powered_lm <- function(pre = 0.04,
   arguments <- list(pre, pc, pa, n, sig_level)
 
   stopifnot(
-    length(n) >= 1,
+    length(n) >= 1L,
     all(unlist(lapply(list(pre, pc, pa, sig_level), len1))),
     all(unlist(lapply(arguments, is.numeric))),
     all(unlist(lapply(arguments, is.finite))),
