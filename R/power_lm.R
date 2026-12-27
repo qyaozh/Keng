@@ -78,7 +78,7 @@ power_lm <- function(PRE = 0.02,
     power < 1,
     sig_level > 0,
     # if sig_level = 0, the computation would be endless.
-    sig_level <= 1,
+    sig_level < 1,
     n_ul >= PA + 1 # uniroot search begin from n_i = PA + 1
   )
 
