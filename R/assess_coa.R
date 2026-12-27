@@ -88,9 +88,9 @@ assess_coa <- function(data,
   }
 
   # sum to 1
-  if (abs(sum(sw) - 1) > 1e-8)
+  if (abs(sum(sw) - 1) > sqrt(.Machine$double.eps))
     stop("The sum of `sw` is not 1")
-  if (any(abs(sapply(ows, sum) - 1) > 1e-8))
+  if (any(abs(sapply(ows, sum) - 1) > sqrt(.Machine$double.eps)))
     stop("Not all objective_weights sum to 1.")
 
   # range
@@ -117,13 +117,13 @@ assess_coa <- function(data,
       x * sw
   ))
 
-  if (abs(sum(weighted_objective_weights_matrix) - 1) > 1e-8)
+  if (abs(sum(weighted_objective_weights_matrix) - 1) > sqrt(.Machine$double.eps))
     stop("The sum of objective (row) weights weighted by session (column) weights is not 1")
 
   rowsum_weighted_objective_weights <- rowSums(weighted_objective_weights_matrix)
 
-  if (any(rowsum_weighted_objective_weights <= 1e-8))
-    stop("Each objective must have at least one none-zero weight.")
+  if (any(rowsum_weighted_objective_weights <= 0))
+    stop("Each objective must have at least one non-zero weight.")
 
   # objective achievement
   oa <- apply(
