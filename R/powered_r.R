@@ -23,17 +23,14 @@ powered_r <- function(r = 0.2,
                       sig_level = 0.05) {
 
   # check arguments
+  arguments <- list(r, n, sig_level)
+
   stopifnot(
-    length(r) == 1L,
-    length(sig_level) == 1L,
-
-    is.numeric(r),
-    is.numeric(n),
-    is.numeric(sig_level),
-
-    is.finite(r),
-    is.finite(n),
-    is.finite(sig_level),
+    # in power_lm(), n is a vector, here the length of n is not checked
+    # and n can not be checked in vapply().
+    all(unlist(lapply(list(r, sig_level), len1))),
+    all(unlist(lapply(arguments, is.numeric))),
+    all(unlist(lapply(arguments, is.finite))),
 
     r > -1,
     r < 1,

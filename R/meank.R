@@ -14,10 +14,10 @@
 meank <- function(x, trim = 0, na.rm = TRUE, verbose = TRUE, ...) {
   stopifnot(
     is.logical(na.rm),
-    length(na.rm) == 1L,
+    len1(na.rm),
     !is.na(na.rm),
     is.logical(verbose),
-    length(verbose) == 1L,
+    len1(verbose),
     !is.na(verbose)
   )
   if (verbose) {
