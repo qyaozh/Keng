@@ -18,18 +18,14 @@
 #' @examples dtukey(1, 3, 196)
 dtukey <- function(q, nmeans, df, nranges = 1L) {
 
+  arguments <- list(nmeans, nranges, df)
+
   stopifnot(
-    length(nmeans) == 1L,
-    is.numeric(nmeans),
-    is.finite(nmeans),
 
-    length(nranges) == 1L,
-    is.numeric(nranges),
-    is.finite(nranges),
+    all(vapply(arguments, len1, logical(1))),
+    all(vapply(arguments, is.numeric, logical(1))),
+    all(vapply(arguments, is.finite, logical(1))),
 
-    length(df) == 1L,
-    is.numeric(df),
-    is.finite(df),
     df >= 2,
 
     length(q) > 0L,

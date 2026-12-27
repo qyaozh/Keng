@@ -9,14 +9,15 @@
 #' @examples stats::sd(c(1, 1, 1, NA, 1))
 #' sdk(c(1, 1, 1, NA, 1))
 sdk <- function(x, na.rm = TRUE, verbose = TRUE) {
+
+  arguments <- list(na.rm, verbose)
+
   stopifnot(
-    is.logical(na.rm),
-    length(na.rm) == 1L,
-    !is.na(na.rm),
-    is.logical(verbose),
-    length(verbose) == 1L,
-    !is.na(verbose)
+    all(vapply(arguments, is.logical, logical(1))),
+    all(vapply(arguments, len1, logical(1))),
+    all(!vapply(arguments, is.na, logical(1)))
   )
+
   if (verbose) {
     if (any(is.na(x)) && na.rm == TRUE)
       message("na.rm = TRUE")

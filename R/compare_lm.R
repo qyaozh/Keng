@@ -204,7 +204,7 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
 
     # check arguments
     stopifnot(
-      all(vapply(SSE_args, function(x) length(x) == 1L, logical(1))),
+      all(vapply(SSE_args, len1, logical(1))),
       all(vapply(SSE_args, is.numeric, logical(1))),
       all(vapply(SSE_args, is.finite, logical(1))),
 

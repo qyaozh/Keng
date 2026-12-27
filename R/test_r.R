@@ -59,22 +59,18 @@ test_r <- function(r = NULL,
                    n = NULL,
                    sig_level = 0.05){
 
-  stopifnot(length(r) == 1L,
-            is.numeric(r),
-            is.finite(r),
-            abs(r) < 1,
-            r != 0,
+  arguments <- list(r, n, sig_level)
 
-            length(n) == 1L,
-            is.numeric(n),
-            is.finite(n),
-            n >= 4,
-            length(sig_level) == 1L,
-
-            is.numeric(sig_level),
-            is.finite(sig_level),
-            sig_level > 0,
-            sig_level < 1)
+  stopifnot(
+    all(vapply(arguments, len1, logical(1))),
+    all(vapply(arguments, is.numeric, logical(1))),
+    all(vapply(arguments, is.finite, logical(1))),
+    abs(r) < 1,
+    r != 0,
+    n >= 4,
+    sig_level > 0,
+    sig_level < 1
+  )
 
   n <- as.integer(n)
 

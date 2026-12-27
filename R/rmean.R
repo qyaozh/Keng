@@ -14,14 +14,14 @@
 #' rowMeans(dat)
 #' rmean(dat)
 rmean <- function(x, na.rm = TRUE, dims = 1, verbose = TRUE) {
+  arguments <- list(na.rm, verbose)
+
   stopifnot(
-    is.logical(na.rm),
-    length(na.rm) == 1L,
-    !is.na(na.rm),
-    is.logical(verbose),
-    length(verbose) == 1L,
-    !is.na(verbose)
+    all(vapply(arguments, is.logical, logical(1))),
+    all(vapply(arguments, len1, logical(1))),
+    all(!vapply(arguments, is.na, logical(1)))
   )
+
   if (verbose) {
     if (anyNA(x, recursive = TRUE) && na.rm == TRUE) {
       message("na.rm = TRUE")

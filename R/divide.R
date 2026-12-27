@@ -18,7 +18,7 @@ divide <- function(x, criterion = "1sd", ordered = TRUE) {
   stopifnot(is.numeric(x),
             len1(ordered) && is.logical(ordered) && !is.na(ordered))
 
-  stopifnot(length(criterion) == 1L,
+  stopifnot(len1(criterion),
             identical(criterion, "1sd") ||
               (is.numeric(criterion) && is.finite(criterion) && criterion > 0 && criterion < 0.5))
 

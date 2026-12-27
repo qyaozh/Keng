@@ -13,12 +13,12 @@
 pick_dcb <- function(size = 1L, verbose = TRUE) {
 
   stopifnot(
-    length(size) == 1L,
+    len1(size),
     is.numeric(size),
     is.finite(size),
     size >= 1L,
 
-    length(verbose) == 1L,
+    len1(verbose),
     is.logical(verbose),
     !is.na(verbose)
   )

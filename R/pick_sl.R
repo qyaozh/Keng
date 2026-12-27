@@ -42,11 +42,11 @@
 pick_sl <- function(size = 1L, verbose = TRUE) {
 
   stopifnot(
-    length(size) == 1L,
+    len1(size),
     is.numeric(size),
     is.finite(size),
 
-    length(verbose) == 1L,
+    len1(verbose),
     is.logical(verbose),
     !is.na(verbose)
   )
