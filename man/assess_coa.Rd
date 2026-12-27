@@ -28,7 +28,7 @@ The number of objective_weights_session* arguments should be equal to the length
 \value{
 A data.frame containing grades of each session, final grades, and achievements of each
 objective. This data.frame also has an attribute named "weights" that contains a list of
-session_weights, objective_weights_matrix, and weighted_objective_weights_matrix
+session_weights, objective_weights_by_session, and objective_weights_weighted_by_session
 }
 \description{
 Assess course objective achievement

@@ -18,7 +18,7 @@
 #'
 #' @returns A data.frame containing grades of each session, final grades, and achievements of each
 #' objective. This data.frame also has an attribute named "weights" that contains a list of
-#' session_weights, objective_weights_matrix, and weighted_objective_weights_matrix
+#' session_weights, objective_weights_by_session, and objective_weights_weighted_by_session
 #' @export
 #'
 #' @examples data <- data.frame(
@@ -100,7 +100,7 @@ assess_coa <- function(data,
     stop("Not all weights are equal to or smaller than 1")
 
   # objective (row) weights by session (column) matrix
-  objective_weights_matrix <- matrix(
+  objective_weights_by_session <- matrix(
     unlist(ows, use.names = FALSE),
     ncol = length(sw),
     dimnames = (list(
@@ -110,24 +110,24 @@ assess_coa <- function(data,
   )
 
   # objective (row) weights weighted by session (column) weights
-  weighted_objective_weights_matrix <- t(apply(
-    objective_weights_matrix,
+  objective_weights_weighted_by_session <- t(apply(
+    objective_weights_by_session,
     1,
     FUN = function(x)
       x * sw
   ))
 
-  if (abs(sum(weighted_objective_weights_matrix) - 1) > sqrt(.Machine$double.eps))
+  if (abs(sum(objective_weights_weighted_by_session) - 1) > sqrt(.Machine$double.eps))
     stop("The sum of objective (row) weights weighted by session (column) weights is not 1")
 
-  rowsum_weighted_objective_weights <- rowSums(weighted_objective_weights_matrix)
+  rowsum_weighted_objective_weights <- rowSums(objective_weights_weighted_by_session)
 
   if (any(rowsum_weighted_objective_weights <= 0))
     stop("Each objective must have at least one non-zero weight.")
 
   # objective achievement
   oa <- apply(
-    weighted_objective_weights_matrix %*% t(as.matrix(data)),
+    objective_weights_weighted_by_session %*% t(as.matrix(data)),
     2,
     FUN = function(x)
       x / (rowsum_weighted_objective_weights * 100)
@@ -139,8 +139,8 @@ assess_coa <- function(data,
     final = as.matrix(data) %*% matrix(sw, ncol = 1)[, 1],
     t(oa)
   )
-  attr(coa, "weights") <- list(sw = sw,
-                               objective_weights_matrix = objective_weights_matrix,
-                               weighted_objective_weights_matrix = weighted_objective_weights_matrix)
+  attr(coa, "weights") <- list(session_weights = sw,
+                               objective_weights_by_session = objective_weights_by_session,
+                               objective_weights_weighted_by_session = objective_weights_weighted_by_session)
   coa
 }
