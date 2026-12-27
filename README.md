@@ -96,7 +96,7 @@ for r.
 `compare_lm()` compares `lm()`’s fitted outputs using PRE,
 R<sup>2</sup>, f<sup>2</sup>, and post-hoc power.
 
-`calc_PRE()` calculates PRE from partial correlation, Cohen’s f, or
+`calc_pre()` calculates PRE from partial correlation, Cohen’s f, or
 f_squared.
 
 `powered_lm()` conducts post-hoc power analysis with known sample size

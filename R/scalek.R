@@ -33,18 +33,22 @@
 #' scalek(x, m = 100, sd = 15)
 
 scalek <- function(x, m = 0, sd = NULL) {
-  stopifnot(is.numeric(x),
-            is.vector(x),
-            is.null(m) || (length(m) == 1L & is.numeric(m) & is.finite(m)),
-            is.null(sd) || (length(sd) == 1L & is.numeric(sd) & is.finite(sd) & sd >= 1e-8))
+  stopifnot(
+    is.numeric(x),
+    is.vector(x),
+    is.null(m) || (length(m) == 1L && is.numeric(m) && is.finite(m)),
+    is.null(sd) || (length(sd) == 1L && is.numeric(sd) && is.finite(sd) && sd > 0)
+  )
 
-  if (is.null(m))
-    m <- mean(x, na.rm = TRUE)
-  else
-    stopifnot(is.numeric(m))
-  if (is.null(sd))
-    sd <- stats::sd(x, na.rm = TRUE)
-  else
-    stopifnot(is.numeric(sd))
-  m + (x - mean(x, na.rm = TRUE)) / stats::sd(x, na.rm = TRUE) * sd
+  x_mean <- mean(x, na.rm = TRUE)
+  x_sd <- stats::sd(x, na.rm = TRUE)
+
+  if (!is.finite(x_mean) || !is.finite(x_sd) || x_sd <= 0)
+    stop("`x` must have a finite mean and a positive standard deviation after removing NAs.")
+
+  if (is.null(m)) m <- x_mean
+  if (is.null(sd)) sd <- x_sd
+
+  m + (x - x_mean) / x_sd * sd
 }
+
