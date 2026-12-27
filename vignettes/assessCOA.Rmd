@@ -7,11 +7,10 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE, eval=FALSE}
+```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "##",
-  fig.width = 7,       # Default width: 8 inches  
+  fig.width = 7,      # Default width: 8 inches  
   fig.height = 5      # Default height: 5 inches 
 )
 ```
@@ -71,7 +70,7 @@ head(coa)
 
 `coa` has grades of each session (i.e., `session1`, `session2`), final grade (i.e., `final`), and achievements of each objectives (i.e., `objective1`, `objective2`, `objective3`).
 
-`coa` also has an attribute named "weights", which contains `sw`, `objective_weights_by_session`, and `objective_weights_weighted_by_session`. `objective_weights_weighted_by_session` is calculated by weighting `objective_weights_by_session` using `sw`, and is used in `assess_coa()` to calculate achievements. Make sure `objective_weights_by_session` is the same as you intended.
+`coa` also has an attribute named "weights", which contains `session_weights`, `objective_weights_by_session`, and `objective_weights_weighted_by_session`. `objective_weights_weighted_by_session` is calculated by weighting `objective_weights_by_session` using `sw`, and is used in `assess_coa()` to calculate achievements. Make sure `objective_weights_by_session` is the same as you intended.
 
 ```{r}
 attr(coa, "weights")
