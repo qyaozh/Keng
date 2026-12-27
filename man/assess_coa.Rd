@@ -4,26 +4,26 @@
 \alias{assess_coa}
 \title{Assess course objective achievement}
 \usage{
-assess_coa(data, session_weights, objective_weights1, ...)
+assess_coa(data, sw, ow1, ...)
 }
 \arguments{
 \item{data}{A wide-format data.frame that only contains student's grades of each session.
 \code{assess_coa} assumes the highest score for each session and the final grade is 100,
 given that weights are assigned by users.}
 
-\item{session_weights}{A vector that weights sessions for the final grade.
-The length of \code{session_weights} is the number of sessions. Typically,
+\item{sw}{A vector that weights sessions for the final grade.
+The length of \code{sw} is the number of sessions. Typically,
 the final grade is based on the regular grade and final exam grade,
-in which condition the length of \code{session_weights} is 2. The range of each weight should be 0-1.
-The sum of \code{session_weights} should be 1.}
+in which condition the length of \code{sw} is 2. The range of each weight should be 0-1.
+The sum of \code{sw} should be 1.}
 
-\item{objective_weights1}{A vector that weights course objectives for session 1.
-The length of objective_weights1 is the number of course objectives.
-The range of each weight should be 0-1. The sum of \code{objective_weights1} should be 1.}
+\item{ow1}{A vector that weights course objectives for session 1.
+The length of \code{ow1} is the number of course objectives.
+The range of each weight should be 0-1. The sum of \code{ow1} should be 1.}
 
-\item{...}{objective_weights2, objective_weights3, ...
+\item{...}{ow2, ow3, ...
 Other vectors that weight course objectives for session2, session3, ...
-The number of objective_weights* arguments should be equal to the length of \code{session_weights}.}
+The number of objective_weights_session* arguments should be equal to the length of \code{sw}.}
 }
 \value{
 A data.frame containing grades of each session, final grades, and achievements of each
@@ -39,13 +39,13 @@ data <- data.frame(
   session2 = 60 + sample.int(40, 100, 1)
 )
 session_weights    <- c(0.4, 0.6)
-objective_weights1 <- c(0.1, 0.4, 0.5)
-objective_weights2 <- c(0.2, 0.2, 0.6)
+ow1 <- c(0.1, 0.4, 0.5)
+ow2 <- c(0.2, 0.2, 0.6)
 coa <- assess_coa(
   data,
   session_weights,
-  objective_weights1,
-  objective_weights2
+  ow1,
+  ow2
 )
 head(coa)
 attr(coa, "weights")

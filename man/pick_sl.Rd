@@ -36,6 +36,8 @@ times <- 9999
 # try
 # count the number of draws
 i <- 0
+balls <- list(c(front = integer(5),
+               back = integer(2)))
 while (!identical(balls, luck) && i < times) {
   i <- i + 1
   balls = pick_sl(verbose = FALSE)

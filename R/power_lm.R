@@ -1,19 +1,19 @@
 #' Conduct a priori power analysis, and plan the sample size for regression analysis
 #'
-#' @param PRE Proportional Reduction in Error.
+#' @param pre Proportional Reduction in Error.
 #' PRE = The square of partial correlation.
 #' Cohen (1988) suggested >=0.02, >=0.13, and >=0.26 as cut-off values of PRE for small,
 #' medium, and large effect sizes, respectively.
-#' @param PC Number of parameters of model C (compact model) without focal predictors of interest.
-#' Non-integer `PC` is coerced to integer via `as.integer()`.
-#' @param PA Number of parameters of model A (augmented model) with focal predictors of interest.
-#' Non-integer `PA` is coerced to integer via `as.integer()`.
-#' `as.integer(PA)` should be larger than `as.integer(PC)`.
+#' @param pc Number of parameters of model C (compact model) without focal predictors of interest.
+#' Non-integer `pc` is coerced to integer via `as.integer()`.
+#' @param pa Number of parameters of model A (augmented model) with focal predictors of interest.
+#' Non-integer `pa` is coerced to integer via `as.integer()`.
+#' `as.integer(pa)` should be larger than `as.integer(pc)`.
 #' @param sig_level Expected significance level for effects of focal predictors. 0 < `sig_level` < 1.
 #' @param power Expected statistical power for effects of focal predictors, 0 <= `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
-#' `as.integer(n_ul)` should be at least `as.integer(PA) + 1`. The default is 100000L.
+#' `as.integer(n_ul)` should be at least `as.integer(pa) + 1`. The default is 100000L.
 #'
 #' @details `n_ul` determines the upper limit of the interval below which power_lm() searches for the minimum required sample size,
 #' hence the number of rows of the returned power table `priori` and the right limit of the horizontal axis of the returned power plot.
@@ -50,52 +50,60 @@
 #' @examples power_lm()
 #' print(power_lm())
 #' plot(power_lm())
-power_lm <- function(PRE = 0.02,
-                     PC = 1L,
-                     PA = 2L,
+power_lm <- function(pre = 0.02,
+                     pc = 1L,
+                     pa = 2L,
                      sig_level = 0.05,
                      power = 0.8,
                      n_ul = 100000L) {
-  PC <- as.integer(PC)
-  PA <- as.integer(PA)
-  n_ul <- as.integer(n_ul)
 
   stopifnot(
+    length(pre) == 1L,
+    length(pc) == 1L,
+    length(pa) == 1L,
+    length(sig_level) == 1L,
+    length(power) == 1L,
+    length(n_ul) == 1L,
+
     sum(sapply(
-      list(PRE, PC, PA, sig_level, power, n_ul), is.null
+      list(pre, pc, pa, sig_level, power, n_ul), is.null
     )) == 0,
-    PRE > 0,
-    # If PRE = 0, the computation would be endless.
-    PRE < 1,
-    # PRE would be subjected to the F-test, hence should be smaller than 1.
-    PC >= 0,
-    PC < PA,
+    pre > 0,
+    # If pre = 0, the computation would be endless.
+    pre < 1,
+    # pre would be subjected to the F-test, hence should be smaller than 1.
+    pc >= 0,
+    pc < pa,
     # power is only used to filter the minimum sample size, and it does not influence the loop.
     # Actually, power coule be set be negative.
     power >= 0,
     # power could be 1.
-    # If PRE is very very small, n_i will grow towards Inf. Limit the maximum n_i to be 100,000.
+    # If pre is very very small, n_i will grow towards Inf. Limit the maximum n_i to be 100,000.
     power < 1,
     sig_level > 0,
     # if sig_level = 0, the computation would be endless.
     sig_level < 1,
-    n_ul >= PA + 1 # uniroot search begin from n_i = PA + 1
+    n_ul >= pa + 1 # uniroot search begin from n_i = pa + 1
   )
 
-  f_squared <- PRE / (1 - PRE)
-  df_A_C <- PA - PC
+  pc <- as.integer(pc)
+  pa <- as.integer(pa)
+  n_ul <- as.integer(n_ul)
+
+  f_squared <- pre / (1 - pre)
+  df_A_C <- pa - pc
 
   # a priori power
   root <- tryCatch({
     # code may return error
     stats::uniroot(
-      function(n) powered_lm(PRE = PRE, PC = PC, PA = PA, n = n, sig_level = sig_level)$power - power,
-      interval = c(PA + 1L, n_ul)
+      function(n) powered_lm(pre = pre, pc = pc, pa = pa, n = n, sig_level = sig_level)$power - power,
+      interval = c(pa + 1L, n_ul)
     )$root
   }, error = function(e) {
     # deal with error
     message(
-      paste0("The minimum required sample size does not exist within the range of `PA+1` -",n_ul,"."))
+      paste0("The minimum required sample size does not exist within the range of `pa+1` -", n_ul, "."))
     # minimum <- NA
     return(NA)
   })
@@ -105,11 +113,11 @@ power_lm <- function(PRE = 0.02,
 
   # power plot data
   if (is.na(root)) {
-    n_i <- seq(PA + 1L, n_ul)
+    n_i <- seq(pa + 1L, n_ul)
   } else {
-    n_i <- seq(PA + 1L, minimum)
+    n_i <- seq(pa + 1L, minimum)
   }
-  priori <- powered_lm(PRE = PRE, PC = PC, PA = PA, n = n_i, sig_level = sig_level)
+  priori <- powered_lm(pre = pre, pc = pc, pa = pa, n = n_i, sig_level = sig_level)
   priori <- data.frame(priori)
   names(priori) <- c("n_i", "df_A_C", "df_A_i", "F_i", "p_i", "lambda_i", "power_i")
 
@@ -117,10 +125,10 @@ power_lm <- function(PRE = 0.02,
 
   out <- structure(
     list(
-      PRE = PRE,
+      PRE = pre,
       f_squared = f_squared,
-      PC = PC,
-      PA = PA,
+      PC = pc,
+      PA = pa,
       sig_level = sig_level,
       power = power,
       n_ul = n_ul,

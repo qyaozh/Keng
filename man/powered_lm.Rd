@@ -4,22 +4,22 @@
 \alias{powered_lm}
 \title{Compute lm's post-hoc power}
 \usage{
-powered_lm(PRE = 0.04, PC = 1L, PA = 2L, n = 200L, sig_level = 0.05)
+powered_lm(pre = 0.04, pc = 1L, pa = 2L, n = 200L, sig_level = 0.05)
 }
 \arguments{
-\item{PRE}{Proportional Reduction in Error.
+\item{pre}{Proportional Reduction in Error.
 PRE = The square of partial correlation.
 Cohen (1988) suggested >=0.02, >=0.13, and >=0.26 as cut-off values of PRE for small,
 medium, and large effect sizes, respectively.}
 
-\item{PC}{Number of parameters of model C (compact model) without focal predictors of interest.
-Non-integer \code{PC} is coerced to integer via \code{as.integer()}.}
+\item{pc}{Number of parameters of model C (compact model) without focal predictors of interest.
+Non-integer \code{pc} is coerced to integer via \code{as.integer()}.}
 
-\item{PA}{Number of parameters of model A (augmented model) with focal predictors of interest.
-Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
-\code{as.integer(PA)} should be larger than \code{as.integer(PC)}.}
+\item{pa}{Number of parameters of model A (augmented model) with focal predictors of interest.
+Non-integer \code{pa} is coerced to integer via \code{as.integer()}.
+\code{as.integer(pa)} should be larger than \code{as.integer(pc)}.}
 
-\item{n}{The current sample size. Integer \code{n} should be at least \code{PA + 1L}.}
+\item{n}{The current sample size. Integer \code{n} should be at least \code{pa + 1L}. \code{n} could be a vector.}
 
 \item{sig_level}{Expected significance level for effects of focal predictors.  0 < \code{sig_level} < 1.}
 }

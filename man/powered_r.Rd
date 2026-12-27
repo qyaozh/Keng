@@ -11,7 +11,7 @@ powered_r(r = 0.2, n = 200L, sig_level = 0.05)
 of Pearson's correlation r for small, medium, and large effect sizes, respectively.}
 
 \item{n}{The current sample size. Non-integer \code{n} is coerced to integer via \code{as.integer()}.
-\code{n} should be at least 3.}
+\code{n} should be at least 3. \code{n} could be a vector.}
 
 \item{sig_level}{Expected significance level. 0 < \code{sig_level} < 1.}
 }

@@ -4,17 +4,17 @@
 #' @param data A wide-format data.frame that only contains student's grades of each session.
 #' `assess_coa` assumes the highest score for each session and the final grade is 100,
 #' given that weights are assigned by users.
-#' @param session_weights A vector that weights sessions for the final grade.
-#' The length of `session_weights` is the number of sessions. Typically,
+#' @param sw A vector that weights sessions for the final grade.
+#' The length of `sw` is the number of sessions. Typically,
 #' the final grade is based on the regular grade and final exam grade,
-#' in which condition the length of `session_weights` is 2. The range of each weight should be 0-1.
-#' The sum of `session_weights` should be 1.
-#' @param objective_weights1 A vector that weights course objectives for session 1.
-#' The length of objective_weights1 is the number of course objectives.
-#' The range of each weight should be 0-1. The sum of `objective_weights1` should be 1.
-#' @param ... objective_weights2, objective_weights3, ...
+#' in which condition the length of `sw` is 2. The range of each weight should be 0-1.
+#' The sum of `sw` should be 1.
+#' @param ow1 A vector that weights course objectives for session 1.
+#' The length of `ow1` is the number of course objectives.
+#' The range of each weight should be 0-1. The sum of `ow1` should be 1.
+#' @param ... ow2, ow3, ...
 #' Other vectors that weight course objectives for session2, session3, ...
-#' The number of objective_weights* arguments should be equal to the length of `session_weights`.
+#' The number of objective_weights_session* arguments should be equal to the length of `sw`.
 #'
 #' @returns A data.frame containing grades of each session, final grades, and achievements of each
 #' objective. This data.frame also has an attribute named "weights" that contains a list of
@@ -26,25 +26,25 @@
 #'   session2 = 60 + sample.int(40, 100, 1)
 #' )
 #' session_weights    <- c(0.4, 0.6)
-#' objective_weights1 <- c(0.1, 0.4, 0.5)
-#' objective_weights2 <- c(0.2, 0.2, 0.6)
+#' ow1 <- c(0.1, 0.4, 0.5)
+#' ow2 <- c(0.2, 0.2, 0.6)
 #' coa <- assess_coa(
 #'   data,
 #'   session_weights,
-#'   objective_weights1,
-#'   objective_weights2
+#'   ow1,
+#'   ow2
 #' )
 #' head(coa)
 #' attr(coa, "weights")
 #' colMeans(coa[row.names(attr(coa, "weights")[[2]])])
 
 assess_coa <- function(data,
-                       session_weights,
-                       objective_weights1,
+                       sw,
+                       ow1,
                        ...) {
   dots <- list(...)
-  objective_weights <- c(list(objective_weights1), dots)
-  all_weights <- c(session_weights, unlist(objective_weights, use.names = FALSE))
+  ows <- c(list(ow1), dots)
+  all_weights <- c(sw, unlist(ows, use.names = FALSE))
 
   # type
   if (!is.numeric(all_weights) || anyNA(all_weights) || !all(is.finite(all_weights)))
@@ -55,40 +55,37 @@ assess_coa <- function(data,
     stop("`data` is not a data.frame.")
 
   # at least 2
-  if (length(session_weights) <=  1)
+  if (length(sw) <=  1)
     stop(
-      "The length of `session_weights` should be at least 2."
+      "The length of `sw` should be at least 2."
     )
   if (ncol(data) <=  1)
     stop(
       "The number of columns in `data` should be at least 2."
     )
-  if (length(objective_weights1) <=  1)
-    stop(
-      "The length of each objective_weights* should be at least 2."
-    )
-  for (i in seq_along(objective_weights)) {
-    if (length(objective_weights[[i]]) <= 1)
-      stop("The length of each objective_weights* should be at least 2.")
+
+  for (i in seq_along(ows)) {
+    if (length(ows[[i]]) <= 1)
+      stop("The length of objective weights of each session should be at least 2.")
   }
   # equal length
-  if (length(session_weights) !=  ncol(data))
+  if (length(sw) !=  ncol(data))
     stop(
-      "The length of `session_weights` is not equal to the number of columns in data."
+      "The length of `sw` is not equal to the number of columns in data."
     )
-  if (length(session_weights) !=  length(objective_weights))
+  if (length(sw) !=  length(ows))
     stop(
-      "The length of `session_weights` and the number of objective_weights* arguments should be equal to the number of sessions."
+      "The length of `sw` should be equal to the number of ow* arguments."
     )
   for (i in seq_along(dots)) {
-    if (length(objective_weights1) != length(dots[[i]]))
-      stop("Not all the lengths of objective_weights* are the same.")
+    if (length(ow1) != length(dots[[i]]))
+      stop("All vectors in ows must have the same length.")
   }
 
   # sum to 1
-  if (abs(sum(session_weights) - 1) > 1e-8)
-    stop("The sum of `session_weights` is not 1")
-  if (any(abs(sapply(objective_weights, sum) - 1) > 1e-8))
+  if (abs(sum(sw) - 1) > 1e-8)
+    stop("The sum of `sw` is not 1")
+  if (any(abs(sapply(ows, sum) - 1) > 1e-8))
     stop("Not all objective_weights sum to 1.")
 
   # range
@@ -97,26 +94,26 @@ assess_coa <- function(data,
   if (any(all_weights > 1))
     stop("Not all weights are equal to or smaller than 1")
 
-  # objective_weights_matrix
+  # objective (row) weights by session (column) matrix
   objective_weights_matrix <- matrix(
-    unlist(objective_weights, use.names = FALSE),
-    ncol = length(session_weights),
+    unlist(ows, use.names = FALSE),
+    ncol = length(sw),
     dimnames = (list(
-      paste0("objective", 1:length(objective_weights1)),
-      paste0("session", 1:length(session_weights))
+      paste0("objective", 1:length(ow1)),
+      paste0("session", 1:length(sw))
     ))
   )
 
-  # weighted weight
+  # objective (row) weights weighted by session (column) weights
   weighted_objective_weights_matrix <- t(apply(
     objective_weights_matrix,
     1,
     FUN = function(x)
-      x * session_weights
+      x * sw
   ))
 
   if (abs(sum(weighted_objective_weights_matrix) - 1) > 1e-8)
-    stop("the sum of weighted weight_objective is not 1")
+    stop("The sum of objective (row) weights weighted by session (column) weights is not 1")
 
   # objective achievement
   oa <- apply(
@@ -129,10 +126,10 @@ assess_coa <- function(data,
   # cbind
   coa <- cbind(
     data,
-    final = as.matrix(data) %*% matrix(session_weights, ncol = 1)[, 1],
+    final = as.matrix(data) %*% matrix(sw, ncol = 1)[, 1],
     t(oa)
   )
-  attr(coa, "weights") <- list(session_weights = session_weights,
+  attr(coa, "weights") <- list(sw = sw,
                                objective_weights_matrix = objective_weights_matrix,
                                weighted_objective_weights_matrix = weighted_objective_weights_matrix)
   coa

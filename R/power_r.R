@@ -51,9 +51,12 @@ power_r <- function(r = 0.2,
                     sig_level = 0.05,
                     power = 0.80,
                     n_ul = 100000L) {
-  n_ul <- as.integer(n_ul)
 
   stopifnot(
+    length(r) == 1L,
+    length(sig_level) == 1L,
+    length(power) == 1L,
+    length(n_ul) == 1L,
     r > -1,
     r < 1,
     r != 0,
@@ -63,6 +66,8 @@ power_r <- function(r = 0.2,
     sig_level < 1,
     n_ul >= 3L
   )
+
+  n_ul <- as.integer(n_ul)
 
   d <- 2 * r / sqrt(1 - r^2) #approximate estimate of d
 

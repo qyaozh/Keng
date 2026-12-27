@@ -35,18 +35,18 @@ Assume that we test the significance of the indirect effect using the **causal s
 
 According to Gignac and Szodorai (2016), we set PRE of a and b to be the square of 0.2. That's 0.04. 
 
-The regression with a has two terms: intercept, and X,  hence `PA` = 2. The regression without a has one term: intercept,  hence `PC` = 1. Then we have:
+The regression with a has two terms: intercept, and X,  hence `pa` = 2. The regression without a has one term: intercept,  hence `pc` = 1. Then we have:
 
 ```{r}
-power_lm(PRE = 0.04)
+power_lm(pre = 0.04)
 ```
 
 Accordingly, the minimum sample size for a is 193.
 
-The regression with b has three terms: intercept, X, and M, hence `PA` = 3. The regression without b has two terms: intercept, and X, hence `PC` = 2.
+The regression with b has three terms: intercept, X, and M, hence `pa` = 3. The regression without b has two terms: intercept, and X, hence `pc` = 2.
 
 ```{r}
-power_lm(PRE = 0.04, PC = 2, PA = 3)
+power_lm(pre = 0.04, pc = 2, pa = 3)
 ```
 
 Accordingly, the minimum sample size for b is 194.
@@ -55,10 +55,10 @@ Taking both a and b into account, the minimum sample size for the indirect effec
 
 ## Moderation
 
-For moderation model, we should ensure the significance of the interaction term. Assume the effect of X on Y is moderated by W, then the compact regression model has three terms: intercept, X, and W, hence the argument `PC` is 3. The augmented regression model has four terms: intercept, X, W, and the interaction term X\*W, hence the argument `PA` is 4. Following Gignac and Szodorai (2016), we assume the PRE of the interaction term is 0.04, then 
+For moderation model, we should ensure the significance of the interaction term. Assume the effect of X on Y is moderated by W, then the compact regression model has three terms: intercept, X, and W, hence the argument `pc` is 3. The augmented regression model has four terms: intercept, X, W, and the interaction term X\*W, hence the argument `pa` is 4. Following Gignac and Szodorai (2016), we assume the PRE of the interaction term is 0.04, then 
 
 ```{r}
-power_lm(PRE = 0.04, PC = 3, PA = 4)
+power_lm(pre = 0.04, pc = 3, pa = 4)
 ```
 
 Accordingly, the minimum sample size we need is 195.
@@ -67,10 +67,10 @@ Accordingly, the minimum sample size we need is 195.
 
 When an independent variable has more-than-two levels, it's commonly recommended to use ANOVA. Actually, we could substitute regression for ANOVA by transforming a multicategorical predictor with k levels into (k-1) predictors.
 
-For example, we have two factors: A and B. Both A and B have three levels. In regression analysis, we should transform A into 2 predictors, A_code1, A_code2. B should be transformed into B_code1 and B_code2. To test the interaction of A and B, we should make products of A and B, then we attain A_code1\*B_code1, A_code2\*B_code1, A_code2\*B_code1, A_code2\*B_code1. The regression for this ANOVA finally has 9 terms: intercept, A_code1, A_code2, B_code1, B_code2, A_code1\*B_code1, A_code2\*B_code1, A_code2\*B_code1, A_code2\*B_code1, hence `PA` = 9. To test the significance of the interaction of A and B, we should conduct hierarchical regression to test the effect of all four products, hence `PC` = 5. For the PRE of all four products as a whole, PRE should be larger than 0.04, and we assume the PRE is 0.13 using Cohen's (1988) criterion for medium effect size. Then we have,
+For example, we have two factors: A and B. Both A and B have three levels. In regression analysis, we should transform A into 2 predictors, A_code1, A_code2. B should be transformed into B_code1 and B_code2. To test the interaction of A and B, we should make products of A and B, then we attain A_code1\*B_code1, A_code2\*B_code1, A_code2\*B_code1, A_code2\*B_code1. The regression for this ANOVA finally has 9 terms: intercept, A_code1, A_code2, B_code1, B_code2, A_code1\*B_code1, A_code2\*B_code1, A_code2\*B_code1, A_code2\*B_code1, hence `pa` = 9. To test the significance of the interaction of A and B, we should conduct hierarchical regression to test the effect of all four products, hence `pc` = 5. For the PRE of all four products as a whole, PRE should be larger than 0.04, and we assume the PRE is 0.13 using Cohen's (1988) criterion for medium effect size. Then we have,
 
 ```{r}
-power_lm(PRE = 0.13, PC = 5, PA = 9)
+power_lm(pre = 0.13, pc = 5, pa = 9)
 ```
 Accordingly, the minimum sample size we need is 94.
 
@@ -79,7 +79,7 @@ Accordingly, the minimum sample size we need is 94.
 Assume the PRE of the focal predictor (e.g., the mediator M in the mediation model, or the interaction term in the moderation model) is the same, the addition of other covariates only changes PC and PA. For example, if we additionally control for gender and age, then for the moderation model we have:
 
 ```{r}
-power_lm(PRE = 0.04, PC = 5, PA = 6)
+power_lm(pre = 0.04, pc = 5, pa = 6)
 ```
 
 Accordingly, the minimum sample size we need is 197. 

@@ -4,7 +4,7 @@
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
 #' @param sig_level Expected significance level. 0 < `sig_level` < 1.
 #' @param n The current sample size. Non-integer `n` is coerced to integer via `as.integer()`.
-#' `n` should be at least 3.
+#' `n` should be at least 3. `n` could be a vector.
 #'
 #' @returns Integer `n`, the t_test of `r` at the sample size `n` with `df`, `SE` of `r`,
 #' `p` (the p-value of t-test), and the post-hoc power analysis with `delta`
@@ -22,15 +22,20 @@ powered_r <- function(r = 0.2,
                       n = 200L,
                       sig_level = 0.05) {
 
-  n <- as.integer(n)
-
   # check arguments
-  stopifnot(r > -1,
-            r < 1,
-            r != 0,
-            sig_level > 0,
-            sig_level < 1,
-            n >= 3L)
+  stopifnot(
+    length(r) == 1L,
+    length(sig_level) == 1L,
+
+    r > -1,
+    r < 1,
+    r != 0,
+    sig_level > 0,
+    sig_level < 1,
+    n >= 3L
+  )
+
+  n <- as.integer(n)
 
   # computation
   df <- n - 2L

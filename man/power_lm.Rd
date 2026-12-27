@@ -5,26 +5,26 @@
 \title{Conduct a priori power analysis, and plan the sample size for regression analysis}
 \usage{
 power_lm(
-  PRE = 0.02,
-  PC = 1L,
-  PA = 2L,
+  pre = 0.02,
+  pc = 1L,
+  pa = 2L,
   sig_level = 0.05,
   power = 0.8,
   n_ul = 100000L
 )
 }
 \arguments{
-\item{PRE}{Proportional Reduction in Error.
+\item{pre}{Proportional Reduction in Error.
 PRE = The square of partial correlation.
 Cohen (1988) suggested >=0.02, >=0.13, and >=0.26 as cut-off values of PRE for small,
 medium, and large effect sizes, respectively.}
 
-\item{PC}{Number of parameters of model C (compact model) without focal predictors of interest.
-Non-integer \code{PC} is coerced to integer via \code{as.integer()}.}
+\item{pc}{Number of parameters of model C (compact model) without focal predictors of interest.
+Non-integer \code{pc} is coerced to integer via \code{as.integer()}.}
 
-\item{PA}{Number of parameters of model A (augmented model) with focal predictors of interest.
-Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
-\code{as.integer(PA)} should be larger than \code{as.integer(PC)}.}
+\item{pa}{Number of parameters of model A (augmented model) with focal predictors of interest.
+Non-integer \code{pa} is coerced to integer via \code{as.integer()}.
+\code{as.integer(pa)} should be larger than \code{as.integer(pc)}.}
 
 \item{sig_level}{Expected significance level for effects of focal predictors. 0 < \code{sig_level} < 1.}
 
@@ -32,7 +32,7 @@ Non-integer \code{PA} is coerced to integer via \code{as.integer()}.
 
 \item{n_ul}{The upper limit of the sample size below which the minimum required sample size is searched for.
 Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.
-\code{as.integer(n_ul)} should be at least \code{as.integer(PA) + 1}. The default is 100000L.}
+\code{as.integer(n_ul)} should be at least \code{as.integer(pa) + 1}. The default is 100000L.}
 }
 \value{
 A Keng_power class, also a list, is returned:
