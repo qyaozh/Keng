@@ -27,6 +27,7 @@ calc_pre <- function(f = NULL, f_squared = NULL, r_p = NULL) {
   # if use |, abs() would always be evaluated and then give an Error.
 
   if (!is.null(r_p)) {
+    r_p <- abs(r_p)
     PRE <- r_p^2 # r_p would not be influenced by the positive or negative sign
     f_squared <- PRE/(1 - PRE) # PRE must >=0 and < 1, hence f_squared > 0 and could be Inf
     f <- sqrt(f_squared)

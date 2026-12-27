@@ -16,14 +16,20 @@
 #' divide(x, 0.27)
 divide <- function(x, criterion = "1sd", ordered = TRUE) {
   stopifnot(is.numeric(x),
-            is.vector(x))
+            is.vector(x),
+            is.logical(ordered),
+            length(ordered) == 1L)
+
+  stopifnot(length(criterion) == 1L,
+            identical(criterion, "1sd") ||
+              (is.numeric(criterion) && criterion > 0 && criterion < 0.5))
   if (criterion == "1sd") {
     ll <- mean(x, na.rm = TRUE) - stats::sd(x, na.rm = TRUE)
     ul <- mean(x, na.rm = TRUE) + stats::sd(x, na.rm = TRUE)
   }
   else if (criterion > 0 && criterion < 0.5) {
-    ll <- stats::quantile(x, criterion)
-    ul <- stats::quantile(x, 1 - criterion)
+    ll <- stats::quantile(x, criterion, na.rm = TRUE)
+    ul <- stats::quantile(x, 1 - criterion, na.rm = TRUE)
   }
   c <- as.character(x)
   c[x <= ll] <- "Low"
