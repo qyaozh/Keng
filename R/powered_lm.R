@@ -33,10 +33,8 @@ powered_lm <- function(pre = 0.04,
   arguments <- list(pre, pc, pa, n, sig_level)
 
   stopifnot(
-    length(n) >= 1L,
-    all(unlist(lapply(list(pre, pc, pa, sig_level), len1))),
-    all(unlist(lapply(arguments, is.numeric))),
-    all(unlist(lapply(arguments, is.finite))),
+    all(vapply(list(pre, pc, pa, sig_level), len1, logical(1))),
+    all(vapply(arguments, function(x) length(x) >= 1L && is.numeric(x) && all(is.finite(x)), logical(1))),
 
     # valid range
     # If pre = 0, the computation would be endless.
