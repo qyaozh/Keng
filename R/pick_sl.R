@@ -48,7 +48,17 @@ pick_sl <- function(size = 1L, verbose = TRUE) {
     length(verbose) == 1L,
     !is.na(verbose)
   )
-  set.seed(NULL)
+
+  # recover seed when exit
+  if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+    old <- get(".Random.seed", envir = globalenv(), inherits = FALSE)
+    on.exit(assign(".Random.seed", old, envir = globalenv()), add = TRUE)
+  } else {
+    on.exit(rm(".Random.seed", envir = globalenv()), add = TRUE)
+  }
+  # make sampling not reproducible
+  set.seed()
+
   balls <- list()
   for (i in 1:size) {
     balls[[i]] <- c(front = sort(sample.int(35, 5)),
