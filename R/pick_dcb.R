@@ -11,16 +11,20 @@
 #' out <- pick_dcb(10, verbose = FALSE)
 #' out
 pick_dcb <- function(size = 1L, verbose = TRUE) {
-  size <- as.integer(size)
 
   stopifnot(
     length(size) == 1L,
+    is.numeric(size),
     is.finite(size),
     size >= 1L,
-    is.logical(verbose),
+
     length(verbose) == 1L,
+    is.logical(verbose),
     !is.na(verbose)
   )
+
+  size <- as.integer(size)
+
   # recover seed when exit
   if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
     old <- get(".Random.seed", envir = globalenv(), inherits = FALSE)

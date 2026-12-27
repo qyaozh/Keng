@@ -8,6 +8,7 @@ cut_r(n)
 }
 \arguments{
 \item{n}{Sample size of Pearson's correlation r. n could be a vector.
+Non-integer n is coerced via as.integer().
 All elements of n should be at least 3.}
 }
 \value{

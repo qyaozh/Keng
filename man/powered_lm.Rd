@@ -19,12 +19,13 @@ Non-integer \code{pc} is coerced to integer via \code{as.integer()}.}
 Non-integer \code{pa} is coerced to integer via \code{as.integer()}.
 \code{as.integer(pa)} should be larger than \code{as.integer(pc)}.}
 
-\item{n}{The current sample size. Integer \code{n} should be at least \code{pa + 1L}. \code{n} could be a vector.}
+\item{n}{The current sample size, should be an integer. \code{n} could be a vector.
+Each \code{n} should be at least \code{pa + 1L}.}
 
 \item{sig_level}{Expected significance level for effects of focal predictors.  0 < \code{sig_level} < 1.}
 }
 \value{
-Integer \code{n}, the F_test of \code{PRE} at the sample size \code{n} with
+\code{n}, the F_test of \code{PRE} at the sample size \code{n} with
 \code{df_A_C},
 \code{df_A} (the df of the model A at the sample size \code{n}),
 \code{F} (the F-test of \code{PRE} at the sample size \code{n}),

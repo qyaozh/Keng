@@ -113,7 +113,7 @@ assess_coa <- function(data,
   # check col names
   names_conflicted <- intersect(names(data), c("final", rownames(objective_weights_by_session)))
   if (length(names_conflicted) > 0L)
-    stop("`data` columns must not use the following names",
+    stop("`data` columns must not use the following names: ",
          paste(sQuote(names_conflicted), collapse = ", "),
          "; these names are reserved for assess_coa()'s results.")
   if (anyDuplicated(names(data)) > 0L)

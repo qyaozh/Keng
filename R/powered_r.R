@@ -27,6 +27,14 @@ powered_r <- function(r = 0.2,
     length(r) == 1L,
     length(sig_level) == 1L,
 
+    is.numeric(r),
+    is.numeric(n),
+    is.numeric(sig_level),
+
+    is.finite(r),
+    is.finite(n),
+    is.finite(sig_level),
+
     r > -1,
     r < 1,
     r != 0,

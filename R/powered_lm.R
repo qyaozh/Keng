@@ -30,29 +30,44 @@ powered_lm <- function(pre = 0.04,
          n = 200L,
          sig_level = 0.05) {
 
-  pc <- as.integer(pc)
-  pa <- as.integer(pa)
-
   stopifnot(
     length(pre) == 1L,
     length(pc) == 1L,
     length(pa) == 1L,
     length(sig_level) == 1L,
 
-    sum(sapply(list(
-      pre, pc, pa, n, sig_level
-    ), is.null)) == 0,
-    pre > 0,
+    is.numeric(pc),
+    is.numeric(pa),
+    is.numeric(n),
+    is.numeric(sig_level),
+
+    is.finite(pc),
+    is.finite(pa),
+    is.finite(n),
+    is.finite(sig_level),
+
+    # valid range
     # If pre = 0, the computation would be endless.
-    pre < 1,
+    pre > 0,
     # pre would be subjected to the F-test, hence should be smaller than 1.
+    pre < 1,
+    # if sig_level = 0, the computation would be endless.
+    sig_level > 0,
+    sig_level < 1
+  )
+
+  pc <- as.integer(pc)
+  pa <- as.integer(pa)
+
+  stopifnot(
     pc >= 0,
     pc < pa,
-    sig_level > 0,
-    # if sig_level = 0, the computation would be endless.
-    sig_level < 1,
     # `n` should be at least `pa + 1L`
-    n >= pa + 1L
+    n >= pa + 1L,
+
+    sum(sapply(list(
+      pre, pc, pa, n, sig_level
+    ), is.null)) == 0
   )
 
   f_squared <- pre / (1 - pre)

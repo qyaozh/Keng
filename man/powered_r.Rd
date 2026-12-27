@@ -10,13 +10,13 @@ powered_r(r = 0.2, n = 200L, sig_level = 0.05)
 \item{r}{Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 of Pearson's correlation r for small, medium, and large effect sizes, respectively.}
 
-\item{n}{The current sample size. Non-integer \code{n} is coerced to integer via \code{as.integer()}.
-\code{n} should be at least 3. \code{n} could be a vector.}
+\item{n}{The current sample size, should be an integer. \code{n} could be a vector.
+Each \code{n} should be at least 3.}
 
 \item{sig_level}{Expected significance level. 0 < \code{sig_level} < 1.}
 }
 \value{
-Integer \code{n}, the t_test of \code{r} at the sample size \code{n} with \code{df}, \code{SE} of \code{r},
+\code{n}, the t_test of \code{r} at the sample size \code{n} with \code{df}, \code{SE} of \code{r},
 \code{p} (the p-value of t-test), and the post-hoc power analysis with \code{delta}
 (the non-centrality parameter of the t-distribution for the alternative hypothesis),
 and \code{power} (the post-hoc power of \code{r} at the sample size \code{n}).
