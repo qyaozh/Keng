@@ -14,7 +14,7 @@
 #' The range of each weight should be 0-1. The sum of `ow1` should be 1.
 #' @param ... ow2, ow3, ...
 #' Other vectors that weight course objectives for session2, session3, ...
-#' The number of objective_weights_session* arguments should be equal to the length of `sw`.
+#' The number of ow* arguments should be equal to the length of `sw`.
 #'
 #' @returns A data.frame containing grades of each session, final grades, and achievements of each
 #' objective. This data.frame also has an attribute named "weights" that contains a list of
@@ -58,7 +58,6 @@ assess_coa <- function(data,
     stop("`data` must contain only numeric grades.")
   if (anyNA(data_matrix))
     stop("`data` contains NA; remove NAs explicitly before calling assess_coa().")
-
 
   # at least 2
   if (length(sw) <=  1)
