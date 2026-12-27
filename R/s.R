@@ -23,9 +23,7 @@ s <- function(x, na.rm = TRUE) {
     length(x) >= 1L && length(x[!is.na(x)]) >= 1L && is.numeric(x),
     len1(na.rm) && is.logical(na.rm) && !is.na(na.rm))
 
-  if (na.rm) {
-    x <- x[!is.na(x)]
-    sqrt(sum((x-mean(x))^2)/length(x))
-  }
-  else sqrt(sum((x-mean(x))^2)/length(x))
+  if (na.rm) x <- x[!is.na(x)]
+
+  sqrt(sum((x-mean(x))^2)/length(x))
 }

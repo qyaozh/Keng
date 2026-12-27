@@ -22,12 +22,10 @@ rmean <- function(x, na.rm = TRUE, dims = 1, verbose = TRUE) {
     all(!vapply(arguments, is.na, logical(1)))
   )
 
-  if (verbose) {
-    if (anyNA(x, recursive = TRUE) && na.rm == TRUE) {
-      message("na.rm = TRUE")
-    } else if (anyNA(x, recursive = TRUE) && na.rm == FALSE)
-      message("NA exists, but na.rm = FALSE.")
-  }
+  if (verbose && anyNA(x, recursive = TRUE)) {
+      if(na.rm == TRUE) message("na.rm = TRUE")
+      else message("NA exists, but na.rm = FALSE.")
+    }
 
   base::rowMeans(x, na.rm = na.rm, dims = dims)
 }

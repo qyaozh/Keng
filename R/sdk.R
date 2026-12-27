@@ -18,11 +18,10 @@ sdk <- function(x, na.rm = TRUE, verbose = TRUE) {
     all(!vapply(arguments, is.na, logical(1)))
   )
 
-  if (verbose) {
-    if (any(is.na(x)) && na.rm == TRUE)
-      message("na.rm = TRUE")
-    else if (any(is.na(x)) && na.rm == FALSE)
-      message("NA exists, but na.rm = FALSE.")
+  if (verbose && anyNA(x, recursive = TRUE)) {
+    if(na.rm == TRUE) message("na.rm = TRUE")
+    else message("NA exists, but na.rm = FALSE.")
   }
+
   stats::sd(x, na.rm = na.rm)
 }

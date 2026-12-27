@@ -80,7 +80,7 @@ power_r <- function(r = 0.2,
       function(n) powered_r(r = r, n = n, sig_level = sig_level)$power - power,
       interval = c(3, n_ul)
     )$root
-  }, error = function(e) {
+  }, error = function(...) {
     # deal with error
     message(
       paste0(
@@ -105,7 +105,8 @@ power_r <- function(r = 0.2,
 
   method <- "power_r"
 
-  out <- structure(
+  # return
+  structure(
     list(
       r = r,
       d = d,
@@ -119,6 +120,4 @@ power_r <- function(r = 0.2,
     ),
     class = c("Keng_power", "list")
   )
-
-  out
 }

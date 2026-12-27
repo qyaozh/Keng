@@ -27,13 +27,10 @@ tablek <- function(...,
 
   dotsNA <- vapply(dots, function(z) anyNA(z, recursive = TRUE), logical(1))
 
-  if (verbose) {
-    if (any(dotsNA) & useNA != "no") {
-      message("useNA != 'no'")
-    } else if (any(dotsNA) & useNA == "no"){
-      message("NA exists, but useNA = 'no'")
+  if (verbose && any(dotsNA)) {
+    if (useNA != "no") message("useNA != 'no'")
+    else message("NA exists, but useNA = 'no'")
     }
-  }
 
   if (missing(dnn)) {
     base::table(...,

@@ -50,8 +50,8 @@ powered_r <- function(r = 0.2,
     # power = 1-beta
     1 - ((stats::pt(cutoff_right, df, abs(delta), lower.tail = TRUE) -
             stats::pt(-cutoff_right, df, abs(delta), lower.tail = TRUE)))
-  # return
-  t_test <- list(
+  # return t_test
+  list(
     n = n,
     df = df,
     SE = SE,
@@ -60,5 +60,4 @@ powered_r <- function(r = 0.2,
     delta = delta,
     power = power
   )
-  t_test
 }

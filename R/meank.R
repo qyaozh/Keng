@@ -20,11 +20,11 @@ meank <- function(x, trim = 0, na.rm = TRUE, verbose = TRUE, ...) {
     len1(verbose),
     !is.na(verbose)
   )
-  if (verbose) {
-    if (any(is.na(x)) && na.rm == TRUE)
-      message("na.rm = TRUE")
-    else if (any(is.na(x)) && na.rm == FALSE)
-      message("NA exists, but na.rm = FALSE.")
+
+  if (verbose && anyNA(x, recursive = TRUE)) {
+    if(na.rm == TRUE) message("na.rm = TRUE")
+    else message("NA exists, but na.rm = FALSE.")
   }
+
   base::mean(x, trim = trim, na.rm = na.rm, ...)
 }

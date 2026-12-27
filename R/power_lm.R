@@ -94,7 +94,7 @@ power_lm <- function(pre = 0.02,
       function(n) powered_lm(pre = pre, pc = pc, pa = pa, n = n, sig_level = sig_level)$power - power,
       interval = c(pa + 1L, n_ul)
     )$root
-  }, error = function(e) {
+  }, error = function(...) {
     # deal with error
     message(
       paste0("The minimum required sample size does not exist within the range of `pa+1` -", n_ul, "."))
@@ -117,7 +117,8 @@ power_lm <- function(pre = 0.02,
 
   method <- "power_lm"
 
-  out <- structure(
+  # return
+  structure(
     list(
       PRE = pre,
       f_squared = f_squared,
@@ -133,6 +134,4 @@ power_lm <- function(pre = 0.02,
     ),
     class = c("Keng_power", "list")
   )
-
-  out
 }

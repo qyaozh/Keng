@@ -69,7 +69,8 @@ powered_lm <- function(pre = 0.04,
                           df_A,
                           lambda,
                           lower.tail = FALSE)
-  F_test <- list(
+  # return F_test
+  list(
     n = n,
     df_A_C = df_A_C,
     df_A = df_A,
@@ -78,5 +79,4 @@ powered_lm <- function(pre = 0.04,
     lambda = lambda,
     power = power
   )
-  F_test
 }

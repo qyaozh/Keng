@@ -68,115 +68,126 @@
 
 compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL, SSEA=NULL, sig_level = 0.05) {
   stopifnot(is.numeric(sig_level),
-            length(sig_level) == 1L,
+            len(sig_level),
             is.finite(sig_level),
             sig_level > 0,
             sig_level < 1)
 
   fit_args <- list(fitC, fitA)
+  fit_null <- vapply(fit_args, is.null, logical(1))
   SSE_args <- list(n, PC, PA, SSEC, SSEA)
+  SSE_null <- vapply(SSE_args, is.null, logical(1))
 
-  if (!(
-    (all(!vapply(fit_args, is.null, logical(1))) & all(vapply(SSE_args, is.null, logical(1)))) |
-    (all(vapply(fit_args, is.null, logical(1))) & all(!vapply(SSE_args, is.null, logical(1))))
-    ))
+  fit_given   <- all(!fit_null)
+  SSE_given   <- all(!SSE_null)
+  fit_absent  <- all(fit_null)
+  SSE_absent  <- all(SSE_null)
+
+  if (!((fit_given &&
+         SSE_absent) ||
+        (fit_absent &&
+         SSE_given)))
     stop("Provide fitC and fitA, or provide n, PC, PA, SSEC, and SSEA instead.")
+  else if (fit_given && SSE_absent) {
+    # Given fitC and fitA, compute SSEC and SSEA
+    n <- length(stats::resid(fitC))
+    if (n != length(stats::resid(fitA)))
+      stop("Sample size of model C must be equal to model A.")
 
-  else if (all(!vapply(fit_args, is.null, logical(1))) & all(vapply(SSE_args, is.null, logical(1)))) {
+    PC <- fitC$rank
+    PA <- fitA$rank
 
-           # Given fitC and fitA, compute SSEC and SSEA
-           n = length(stats::resid(fitC))
-           if (n != length(stats::resid(fitA)))
-             stop("Sample size of model C must be equal to model A.")
+    if (PC >= PA)
+      stop("model C must have fewer parameters than model A.")
 
-           PC <- fitC$rank
-           PA <- fitA$rank
+    df_M  <- n - 1
+    df_C_M <- PC - 1
+    df_C  <- n - PC
+    df_A_M <- PA - 1
+    df_A  <- n - PA
 
-           df_M  <- n - 1
-           df_C_M <- PC - 1
-           df_C  <- n - PC
-           df_A_M <- PA - 1
-           df_A  <- n - PA
+    SSEC <- sum(stats::resid(fitC)^2)
+    SSEA <- sum(stats::resid(fitA)^2)
 
-           if (PC >= PA)
-             stop("model C must have fewer parameters than model A.")
+    # SSE of the mean model
+    model_response <- stats::model.response(stats::model.frame(fitC))
 
-           SSEC = sum(stats::resid(fitC)^2)
-           SSEA = sum(stats::resid(fitA)^2)
+    SSEM <- sum((model_response - mean(model_response))^2)
 
-           # SSE of the mean model
-           SSEM <- sum((
-             stats::model.response(stats::model.frame(fitC)) - mean(stats::model.response(stats::model.frame(fitC)))
-           ) ^ 2)
+    # model C vs the mean model
+    if (SSEM >= SSEC) {
+      PRE_C <- 1 - SSEC / SSEM
+      PRE_C_adj <- 1 - (1 - PRE_C) * (df_M / df_C)
 
-           # model C vs the mean model
-           if (SSEM >= SSEC) {
-             PRE_C <- 1 - SSEC/SSEM
-             PRE_C_adj <- 1 - (1 - PRE_C)*(df_M/df_C)
+      R_squared_C <- (SSEM - SSEC) / SSEM
+      R_squared_adj_C <- 1 - (SSEC / df_C) / (SSEM / df_M)
 
-             R_squared_C <- (SSEM - SSEC)/SSEM
-             R_squared_adj_C <- 1 - (SSEC/df_C)/(SSEM/df_M)
+      f_squared_C <- SSEM / SSEC - 1
+      lambda_C <- f_squared_C * df_C
 
-             f_squared_C <- SSEM/SSEC - 1
-             lambda_C <- f_squared_C*df_C
+      if (PC - 1 > 0) {
+        F_C <- ((SSEM - SSEC) / df_C_M) / (SSEC / df_C)
+        p_C <- stats::pf(F_C, df_C_M, df_C, lower.tail = FALSE)
+        power_post_C <- stats::pf(stats::qf(1 - sig_level, df_C_M, df_C),
+                                  df_C_M,
+                                  df_C,
+                                  lambda_C,
+                                  lower.tail = FALSE)
+      }
+      else {
+        F_C <- NA
+        p_C <- NA
+        power_post_C <- NA
+      }
+    }
+    else {
+      PRE_C <- NA
+      PRE_C_adj <- NA
+      F_C <- NA
+      p_C <- NA
+      R_squared_C <- NA
+      R_squared_adj_C <- NA
+      f_squared_C <- NA
+      lambda_C <- NA
+      power_post_C <- NA
+    }
 
-             if (PC - 1 > 0) {
-               F_C <- ((SSEM - SSEC)/df_C_M)/(SSEC/df_C)
-               p_C <- stats::pf(F_C, df_C_M, df_C, lower.tail = FALSE)
+    if (SSEM >= SSEA) {
+      PRE_A <- 1 - SSEA / SSEM
+      PRE_A_adj <- 1 - (1 - PRE_A) * (df_M / df_A)
 
-               power_post_C <- stats::pf(stats::qf(1-sig_level, df_C_M, df_C), df_C_M, df_C, lambda_C, lower.tail = FALSE)
-             }
-             else {
-               F_C <- NA
-               p_C <- NA
+      R_squared_A <- (SSEM - SSEA) / SSEM
+      R_squared_adj_A <- 1 - (SSEA / df_A) / (SSEM / df_M)
 
-               power_post_C <- NA
-             }
-           }
-           else {
-             PRE_C <- NA
-             PRE_C_adj <- NA
-             F_C <- NA
-             p_C <- NA
-             R_squared_C <- NA
-             R_squared_adj_C <- NA
-             f_squared_C <- NA
-             lambda_C <- NA
-             power_post_C <- NA
-           }
+      f_squared_A <- SSEM / SSEA - 1
+      lambda_A <- f_squared_A * df_A
 
-           if (SSEM >= SSEA) {
-             PRE_A <- 1 - SSEA/SSEM
-             PRE_A_adj <- 1 - (1 - PRE_A)*(df_M/df_A)
-
-             R_squared_A <- (SSEM - SSEA)/SSEM
-             R_squared_adj_A <- 1 - (SSEA/df_A)/(SSEM/df_M)
-
-             f_squared_A <- SSEM/SSEA - 1
-             lambda_A <- f_squared_A*df_A
-
-             if (PA - 1 > 0) {
-               F_A <- ((SSEM - SSEA)/df_A_M)/(SSEA/df_A)
-               p_A <- stats::pf(F_A, df_A_M, df_A, lower.tail = FALSE)
-               power_post_A <- stats::pf(stats::qf(1-sig_level, df_A_M, df_A), df_A_M, df_A, lambda_A, lower.tail = FALSE)
-             }
-             else {
-               F_A <- NA
-               p_A <- NA
-               power_post_A <- NA
-             }
-           }
-           else {
-             PRE_A <- NA
-             PRE_A_adj <- NA
-             F_A <- NA
-             p_A <- NA
-             R_squared_A <- NA
-             R_squared_adj_A <- NA
-             f_squared_A <- NA
-             lambda_A <- NA
-             power_post_A <- NA
-           }
+      if (PA - 1 > 0) {
+        F_A <- ((SSEM - SSEA) / df_A_M) / (SSEA / df_A)
+        p_A <- stats::pf(F_A, df_A_M, df_A, lower.tail = FALSE)
+        power_post_A <- stats::pf(stats::qf(1 - sig_level, df_A_M, df_A),
+                                  df_A_M,
+                                  df_A,
+                                  lambda_A,
+                                  lower.tail = FALSE)
+      }
+      else {
+        F_A <- NA
+        p_A <- NA
+        power_post_A <- NA
+      }
+    }
+    else {
+      PRE_A <- NA
+      PRE_A_adj <- NA
+      F_A <- NA
+      p_A <- NA
+      R_squared_A <- NA
+      R_squared_adj_A <- NA
+      f_squared_A <- NA
+      lambda_A <- NA
+      power_post_A <- NA
+    }
   }
   else {
     # fitC and fitA are not given, assign NAs to R-squared
