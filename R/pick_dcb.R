@@ -29,7 +29,7 @@ pick_dcb <- function(size = 1L, verbose = TRUE) {
     on.exit(rm(".Random.seed", envir = globalenv()), add = TRUE)
   }
   # make sampling not reproducible
-  set.seed()
+  set.seed(NULL)
   balls <- list()
   for (i in 1:size) {
     balls[[i]] <- c(red = sort(sample.int(33, 6)),

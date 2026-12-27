@@ -57,7 +57,7 @@ pick_sl <- function(size = 1L, verbose = TRUE) {
     on.exit(rm(".Random.seed", envir = globalenv()), add = TRUE)
   }
   # make sampling not reproducible
-  set.seed()
+  set.seed(NULL)
 
   balls <- list()
   for (i in 1:size) {
