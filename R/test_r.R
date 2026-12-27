@@ -28,10 +28,10 @@
 #' as cut-off values of `d` for small, medium, and large effect sizes, respectively.
 #' `[[3]]` Integer `n`;
 #' `[[4]]` t-test of `r` (incl., `r`, `df` of r, `SE_r`, `t`, `p_r`),
-#' CI  of `r` at level `1 - sig_level` based on t -test (`LLCI_r_t`, `ULCI_r_t`),
+#' CI of `r` at level `1 - sig_level` based on t-test (`LLCI_r_t`, `ULCI_r_t`),
 #' and post-hoc power of `r` (incl., `delta_post`, `power_post`);
 #' `[[5]]` Fisher's z transformation (incl., `fz` of `r`, z-test of `fz` \[`SE_fz`, `z`, `p_fz`\]),
-#' and CI  of `r` at level `1 - sig_level` derived from `fz`.
+#' and CI (`LLCI_r_fz`, `ULCI_r_fz`)  of `r` at level `1 - sig_level` derived from `fz`.
 #'
 #' Note that the returned CI of `r` may be out of r's valid range \[-1, 1\].
 #' This "error" is deliberately left to users, who should correct the CI manually in reports.
@@ -91,7 +91,12 @@ test_r <- function(r = NULL,
 
   # power of r based on delta
   delta_post <- d * sqrt(df) / 2
-  power_post <- stats::pt(stats::qt(1 - sig_level / 2, df), df, abs(delta_post), lower.tail = FALSE)
+  # t右尾临界值
+  cutoff_right <- stats::qt(1 - sig_level / 2, df)
+  power_post <-
+    # power = 1-beta
+    1 - ((stats::pt(cutoff_right, df, abs(delta_post), lower.tail = TRUE) -
+    stats::pt(-cutoff_right, df, abs(delta_post), lower.tail = TRUE)))
 
   # CI_z, CI based on Fisher's z
   fz <- atanh(r) # Adjustment is not used
