@@ -7,7 +7,7 @@
 s(x, na.rm = TRUE)
 }
 \arguments{
-\item{x}{A numeric R object.}
+\item{x}{A numeric vector with at-least 1 non-NA value.}
 
 \item{na.rm}{logical. Should missing values be removed? The default is TRUE.}
 }
