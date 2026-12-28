@@ -12,7 +12,7 @@
 #' @param sig_level Expected significance level for effects of focal predictors.
 #' In this function, 0 < `sig_level` < 1.
 #' @param power Expected statistical power for effects of focal predictors.
-#' In this function, 0 <= `power` < 1.
+#' In this function, 0 < `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
 #' `as.integer(n_ul)` should be at least `as.integer(pa) + 1`. The default is 100000L.

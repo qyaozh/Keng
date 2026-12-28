@@ -3,7 +3,7 @@
 #' @param r Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
 #' of Pearson's correlation r for small, medium, and large effect sizes, respectively.
 #' @param sig_level Expected significance level. 0 < `sig_level` < 1.
-#' @param power Expected statistical power, 0 <= `power` < 1.
+#' @param power Expected statistical power, 0 < `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
 #' `n_ul` should be at least `3L`. The default is 100000L.
