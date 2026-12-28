@@ -88,8 +88,8 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
   else if (fit_given && SSE_absent) {
 
     # fitC and fitA have common model frame and these common model frames are identical
-    mfC <- model.frame(fitC)
-    mfA <- model.frame(fitA)
+    mfC <- stats::model.frame(fitC)
+    mfA <- stats::model.frame(fitA)
     commonNames <- intersect(names(mfC), names(mfA))
     if (!identical(mfC[commonNames], mfA[commonNames])) {
       stop("Data used by `fitC` differs from that of `fitA`.")
