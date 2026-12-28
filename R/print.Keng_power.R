@@ -33,4 +33,6 @@ print.Keng_power <- function(x, ...) {
                    "Expected power = ", x$power, "\n",
                    "Minimum sample size = ", x$minimum, "\n")
   )
+
+  invisible(x)
 }

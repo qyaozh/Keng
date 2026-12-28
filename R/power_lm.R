@@ -1,16 +1,18 @@
 #' Conduct a priori power analysis, and plan the sample size for regression analysis
 #'
-#' @param pre Proportional Reduction in Error.
-#' PRE = The square of partial correlation.
+#' @param pre Proportional Reduction in Error. PRE = The square of partial correlation.
+#' In this function, 0 < `pre` < 1.
 #' Cohen (1988) suggested >=0.02, >=0.13, and >=0.26 as cut-off values of PRE for small,
 #' medium, and large effect sizes, respectively.
 #' @param pc Number of parameters of model C (compact model) without focal predictors of interest.
 #' Non-integer `pc` is coerced to integer via `as.integer()`.
 #' @param pa Number of parameters of model A (augmented model) with focal predictors of interest.
 #' Non-integer `pa` is coerced to integer via `as.integer()`.
-#' `as.integer(pa)` should be larger than `as.integer(pc)`.
-#' @param sig_level Expected significance level for effects of focal predictors. 0 < `sig_level` < 1.
-#' @param power Expected statistical power for effects of focal predictors, 0 <= `power` < 1.
+#' `as.integer(pa)` must be larger than `as.integer(pc)`.
+#' @param sig_level Expected significance level for effects of focal predictors.
+#' In this function, 0 < `sig_level` < 1.
+#' @param power Expected statistical power for effects of focal predictors.
+#' In this function, 0 <= `power` < 1.
 #' @param n_ul The upper limit of the sample size below which the minimum required sample size is searched for.
 #' Non-integer `n_ul` is coerced to integer via `as.integer()`.
 #' `as.integer(n_ul)` should be at least `as.integer(pa) + 1`. The default is 100000L.
@@ -67,7 +69,7 @@ power_lm <- function(pre = 0.02,
     # pre would be subjected to the F-test, hence should be smaller than 1.
     pre < 1,
     # Actually, power could be set be negative.
-    power >= 0,
+    power > 0,
     power < 1,
     sig_level > 0,
     # if sig_level = 0, the computation would be endless.
@@ -87,7 +89,11 @@ power_lm <- function(pre = 0.02,
   f_squared <- pre / (1 - pre)
   df_A_C <- pa - pc
 
+  # starting gap of current args, n = pa + 1L
+  gap <- powered_lm(pre = pre, pc = pc, pa = pa, n = pa + 1L, sig_level = sig_level)$power - power
+
   # a priori power
+  if (gap < 0) {
   root <- tryCatch({
     # code may return error
     stats::uniroot(
@@ -100,7 +106,8 @@ power_lm <- function(pre = 0.02,
       paste0("The minimum required sample size does not exist within the range of `pa+1` -", n_ul, "."))
     # minimum <- NA
     return(NA)
-  })
+  })}
+  else root <- pa + 1L
 
   # minimum sample size
   minimum <- ceiling(root)

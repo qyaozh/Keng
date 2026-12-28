@@ -62,7 +62,7 @@ power_r <- function(r = 0.2,
     r > -1,
     r < 1,
     r != 0,
-    power >= 0,
+    power > 0,
     power < 1,
     sig_level > 0,
     sig_level < 1,
@@ -73,7 +73,11 @@ power_r <- function(r = 0.2,
 
   d <- 2 * r / sqrt(1 - r^2) #approximate estimate of d
 
+  # starting gap of current args, n = pa + 1L
+  gap <- powered_r(r = r, n = 3, sig_level = sig_level)$power - power
+
   # a priori power
+  if (gap < 0) {
   root <- tryCatch({
     # code may return error
     stats::uniroot(
@@ -88,7 +92,8 @@ power_r <- function(r = 0.2,
              n_ul,"."))
     # minimum <- n_ul
     return(NA)
-  })
+  })}
+  else root <- 3
 
   # minimal sample size
   minimum <- ceiling(root)

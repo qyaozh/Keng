@@ -39,7 +39,7 @@ The full score of each session is implicitly assumed to be 100, since the weight
 sw <- c(0.4, 0.6)
 ```
 
-To assess course objective achievement, the most troublesome work is to tackle the weights of course objectives, and `assess_coa()` simplifies this work. what we need to do is assigning weights to objectives within each session using `ow*` arguments, one `ow*` vector for one session. The element of `ow*` is the weight of corresponding objective in determining the grade of corresponding session, and obviously, the sum of all objective weights within each session should be 1. The length of `ow*` should be the number of the objectives. You may have as many course objectives as you need, and here we simulate 3 objectives. Importantly, the order of elements in `ow*` should strictly corresponds to the order of objectives. Here, we have two sessions, and we need to assign weights using `ow1` and `ow2`. If you has 10 sessions, then you should assign `ow1` to `ow10`.
+To assess course objective achievement, the most troublesome work is to tackle the weights of course objectives, and `assess_coa()` simplifies this work. What we need to do is assigning weights to objectives within each session using `ow*` arguments, one `ow*` vector for one session. The element of `ow*` is the weight of corresponding objective in determining the grade of corresponding session, and obviously, the sum of all objective weights within each session should be 1. The length of `ow*` should be the number of the objectives. You may have as many course objectives as you need, and here we simulate 3 objectives. Importantly, the order of elements in `ow*` should strictly correspond to the order of objectives. Here, we have two sessions, and we need to assign weights using `ow1` and `ow2`. If you have 10 sessions, then you should assign `ow1` to `ow10`.
 
 Before we assign `ow*`, it's helpful to write the objective weights by session matrix out:
 
@@ -56,7 +56,7 @@ ow1 <- c(0.5, 0.3, 0.2)
 ow2 <- c(0.1, 0.3, 0.6)
 ```
 
-It's time for `assess_coa()` to play its role. Pass arguments to it, assign it's return, a data.frame, to `coa`.
+It's time for `assess_coa()` to play its role. Pass arguments to it, then assign its return, a data.frame, to `coa`.
 
 ```{r}
 coa <- assess_coa(data, sw, ow1, ow2)

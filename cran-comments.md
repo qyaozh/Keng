@@ -1,3 +1,28 @@
-* `divide()` has been rewritten. It's left to users to determine whether the returned factor is ordered.
-* `cut_r()` has been rewritten. Now n could be a vector.
-* `dtukey()` has been added to compute the density of the studentized range distribution.
+## R CMD check results
+
+0 errors | 0 warnings | 0 notes
+
+## Test environments
+
+* local: R version 4.6.2 (2026-10-29 ucrt) | Windows 10 x64 x86-64
+* win-builder: R-devel, R-release
+* CRAN checks: all platforms OK
+
+## Changes
+
+This is a major release. Main changes:
+
+* `s()` has been added to compute the biased standard deviation.
+* `len1()` has been added to evaluate whether the length of x is 1.
+* `depress` datasets have been removed.
+* `well` datasets have been refined.
+* `Scale()` has been renamed as `scalek()` to reduce typing.
+* `calc_PRE()` has been renamed as `calc_pre()` to reduce typing.
+* `tablek()` is a wrapper of `base::table()` using argument `useNA = "ifany"`.
+* `meank()` is a wrapper of `base::mean()` using argument `na.rm = TRUE`.
+* `rmean()` is a wrapper of `base::rowMeans()` with `na.rm = TRUE`.
+* `sdk()` is a wrapper of `stats::sd()` with `na.rm = TRUE`.
+
+## Dependencies
+
+No new dependencies were added.

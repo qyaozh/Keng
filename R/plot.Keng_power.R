@@ -36,10 +36,14 @@ plot.Keng_power <- function(x, ...) {
     ylim = c(0, 1),
     ylab = "Power"
   )
+
+  if (!is.na(x$minimum)) {
   graphics::abline(h = x$power, v = x$minimum,
                    lwd = 2, lty = 3, col = "#FCC307")
   graphics::text(x = x$minimum, y = 0.05,
                  labels = x$minimum, col = "#FCC307")
+  }
+
   graphics::title(main = "Power ~ Sample Size", sub = labels,
                   col.sub = "#A7535A")
   invisible(NULL)

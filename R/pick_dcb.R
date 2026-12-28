@@ -36,13 +36,13 @@ pick_dcb <- function(size = 1L, verbose = TRUE) {
   set.seed(NULL)
   balls <- list()
   for (i in 1:size) {
-    balls[[i]] <- c(red = sort(sample.int(33, 6)),
+    balls[[i]] <- list(red = sort(sample.int(33, 6)),
                     blue = sort(sample.int(16, 1)))
     if (verbose)
       cat(
-        paste(balls[[i]][1:6], collapse = ", "),
+        paste(balls[[i]]$red, collapse = ", "),
         "&",
-        balls[[i]][7],
+        balls[[i]]$blue,
         "\n"
       )
   }

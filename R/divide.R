@@ -30,7 +30,7 @@ divide <- function(x, criterion = "1sd", ordered = TRUE) {
     ll <- stats::quantile(x, criterion, na.rm = TRUE)
     ul <- stats::quantile(x, 1 - criterion, na.rm = TRUE)
   }
-  xcharacter <- as.character(x)
+  xcharacter <- as.character(x[!is.na(x)])
   xcharacter[x <= ll] <- "Low"
   xcharacter[x >= ul] <- "High"
   xcharacter[x > ll & x < ul] <- "Medium"

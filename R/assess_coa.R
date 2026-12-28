@@ -42,7 +42,7 @@ assess_coa <- function(data,
                        sw,
                        ow1,
                        ...) {
-  data_matrix <- as.matrix(data)
+
   dots <- list(...)
   ows <- c(list(ow1), dots)
   all_weights <- c(sw, unlist(ows, use.names = FALSE))
@@ -53,13 +53,14 @@ assess_coa <- function(data,
 
   # data.frame
   if (!is.data.frame(data))
-    stop("`data` is not a data.frame.")
+    stop("`data` must be a data.frame.")
+  data_matrix <- as.matrix(data)
   if (!is.numeric(data_matrix))
     stop("`data` must contain only numeric grades.")
   if (anyNA(data_matrix))
     stop("`data` contains NA; remove NAs explicitly before calling assess_coa().")
 
-  # at least 2
+  # at least 2 sessions
   if (length(sw) <=  1)
     stop(
       "The length of `sw` should be at least 2."
@@ -73,6 +74,7 @@ assess_coa <- function(data,
     if (length(ows[[i]]) <= 1)
       stop("The length of objective weights of each session should be at least 2.")
   }
+
   # equal length
   if (length(sw) !=  ncol(data))
     stop(
@@ -80,14 +82,14 @@ assess_coa <- function(data,
     )
   if (length(sw) !=  length(ows))
     stop(
-      "The length of `sw` should be equal to the number of ow* arguments."
+      "The length of `sw` must be equal to the number of ow* arguments."
     )
   for (i in seq_along(dots)) {
     if (length(ow1) != length(dots[[i]]))
       stop("All vectors in ows must have the same length.")
   }
 
-  # sum to 1
+  # weights sum to 1
   if (abs(sum(sw) - 1) > sqrt(.Machine$double.eps))
     stop("The sum of `sw` is not 1")
   if (any(abs(sapply(ows, sum) - 1) > sqrt(.Machine$double.eps)))

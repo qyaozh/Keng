@@ -78,7 +78,7 @@ items is representative to the dimension score or the scale score.
 
 `s()` computes the biased standard deviation.
 
-`len1()` has been aded to evaluate whether the length of x is 1.
+`len1()` has been added to evaluate whether the length of x is 1.
 
 ### Pearson’s r
 
