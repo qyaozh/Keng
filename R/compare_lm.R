@@ -86,9 +86,19 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
   if (!((fit_given && SSE_absent) || (fit_absent && SSE_given)))
     stop("Provide fitC and fitA, or provide n, PC, PA, SSEC, and SSEA instead.")
   else if (fit_given && SSE_absent) {
+
+    # fitC and fitA have common model frame and these common model frames are identical
+    mfC <- model.frame(fitC)
+    mfA <- model.frame(fitA)
+    commonNames <- intersect(names(mfC), names(mfA))
+    if (!identical(mfC[commonNames], mfA[commonNames])) {
+      stop("Data used by `fitC` differs from that of `fitA`.")
+    }
+
     # Given fitC and fitA, compute SSEC and SSEA
-    n <- length(stats::resid(fitC))
-    if (n != length(stats::resid(fitA)))
+    n <- stats::nobs(fitC)
+
+    if (n != stats::nobs(fitA))
       stop("Sample size of model C must be equal to model A.")
 
     PC <- fitC$rank
