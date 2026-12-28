@@ -87,12 +87,17 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
     stop("Provide fitC and fitA, or provide n, PC, PA, SSEC, and SSEA instead.")
   else if (fit_given && SSE_absent) {
 
-    # fitC and fitA have common model frame and these common model frames are identical
+    # fitC and fitA have common columns that are identical
     mfC <- stats::model.frame(fitC)
     mfA <- stats::model.frame(fitA)
     commonNames <- intersect(names(mfC), names(mfA))
     if (!identical(mfC[commonNames], mfA[commonNames])) {
-      stop("Data used by `fitC` differs from that of `fitA`.")
+      stop("fitC and fitA must have common columns that are identical.")
+    }
+
+    # fitC and fitA have common response
+    if (!identical(stats::model.response(mfC), stats::model.response(mfA))) {
+      stop("`fitC` and `fitA` must use the same outcome variable.")
     }
 
     # Given fitC and fitA, compute SSEC and SSEA
