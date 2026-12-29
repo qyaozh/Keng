@@ -7,10 +7,11 @@
 #' @details
 #' `is_num()` does not allow `NA`, `is_nam()` does.
 #'
+#' @export
+#'
 #' @examples is_nam(1)
 #' is_nam(1:5)
 #' is_nam(c(1:5, NA))
-#' @noRd
 
 is_nam <- function(x) {
   # only accept integer, double, exclude logical, character, complex, raw, factor, Date, POSIXt

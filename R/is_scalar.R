@@ -4,11 +4,12 @@
 #'
 #' @returns logical(1).
 #'
+#' @export
+#'
 #' @examples is_scalar(1:5)
 #' is_scalar(1)
 #' is_scalar("1")
 #' is_scalar(TRUE)
-#' @noRd
 
 is_scalar <- function(x) {
   # exclude list, data.frame, environment, Date, POSIXt
