@@ -69,6 +69,7 @@ power_r <- function(r = 0.2,
   )
 
   n_ul <- as.integer(n_ul)
+  if(is.na(n_ul)) stop("as.integer(n_ul) is NA.")
 
   d <- 2 * r / sqrt(1 - r^2) #approximate estimate of d
 

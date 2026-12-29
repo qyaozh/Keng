@@ -24,12 +24,9 @@ dtukey <- function(q, nmeans, df, nranges = 1L) {
 
     all(vapply(arguments, is_scalar, logical(1))),
     all(vapply(arguments, is.numeric, logical(1))),
-    is_num(q),
+    is_scalar_vector(q),
 
-    df >= 2,
-
-    length(q) > 0L,
-    all(is.finite(q))
+    df >= 2
   )
 
   nmeans <- as.integer(nmeans)

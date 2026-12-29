@@ -48,17 +48,21 @@ assess_coa <- function(data,
   all_weights <- c(sw, unlist(ows, use.names = FALSE))
 
   # type
-  if (!is.numeric(all_weights) || anyNA(all_weights) || !all(is.finite(all_weights)))
+  if (!is.numeric(sw) || anyNA(sw) || !all(is.finite(sw)))
     stop("All weights must be finite numeric vectors without NA.")
+  for (i in seq_along(ows))
+    if (!is.numeric(ows[[i]]) || anyNA(ows[[i]]) || !all(is.finite(ows[[i]])))
+      stop("All weights must be finite numeric vectors without NA.")
 
   # data.frame
   if (!is.data.frame(data))
     stop("`data` must be a data.frame.")
-  data_matrix <- as.matrix(data)
-  if (!is.numeric(data_matrix))
+  if (!all(vapply(data, is.numeric, logical(1))))
     stop("`data` must contain only numeric grades.")
-  if (anyNA(data_matrix))
-    stop("`data` contains NA; remove NAs explicitly before calling assess_coa().")
+
+  data_matrix <- as.matrix(data)
+  if (!all(is.finite(data_matrix)))
+    stop("`data` contains non-finite values (NA/NaN/Inf).")
 
   # at least 2 sessions
   if (length(sw) <=  1)

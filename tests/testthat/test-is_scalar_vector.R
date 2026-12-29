@@ -1,0 +1,10 @@
+test_that("is_scalar_vector", {
+  expect_false(is_scalar_vector("a"))
+  expect_false(is_scalar_vector(c(1:5, Inf)))
+  expect_false(is_scalar_vector(data.frame(a=1, b=2)))
+  expect_false(is_scalar_vector(matrix(1)))
+  expect_false(is_scalar_vector(Sys.Date()))
+  expect_false(is_scalar_vector(NA))
+  expect_true(is_scalar_vector(1))
+  expect_false(is_scalar_vector(c(1, NA)))
+})

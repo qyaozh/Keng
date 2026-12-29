@@ -14,8 +14,7 @@
 #'
 #' @examples cut_r(193)
 cut_r <- function(n) {
-  stopifnot(
-    (is_scalar(n) && is.numeric(n)) || is_num(n))
+  stopifnot(is_scalar_vector(n))
   n <- as.integer(n)
   stopifnot(
     all(!is.na(n)),

@@ -66,193 +66,198 @@
 #' fit6 <- lm(y ~ x1 + offset(0.05*x2), dat)
 #' compare_lm(fit6, fit5)
 
-compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL, SSEA=NULL, sig_level = 0.05) {
+compare_lm <- function(fitc=NULL, fita=NULL, n=NULL, pc=NULL, pa=NULL, ssec=NULL, ssea=NULL, sig_level = 0.05) {
   stopifnot(is.numeric(sig_level),
             is_scalar(sig_level),
             sig_level > 0,
             sig_level < 1)
 
-  fit_args <- list(fitC, fitA)
+  fit_args <- list(fitc, fita)
   fit_null <- vapply(fit_args, is.null, logical(1))
-  SSE_args <- list(n, PC, PA, SSEC, SSEA)
-  SSE_null <- vapply(SSE_args, is.null, logical(1))
+  sse_args <- list(n, pc, pa, ssec, ssea)
+  sse_null <- vapply(sse_args, is.null, logical(1))
 
   fit_given   <- all(!fit_null)
-  SSE_given   <- all(!SSE_null)
+  sse_given   <- all(!sse_null)
   fit_absent  <- all(fit_null)
-  SSE_absent  <- all(SSE_null)
+  sse_absent  <- all(sse_null)
 
-  if (!((fit_given && SSE_absent) || (fit_absent && SSE_given)))
+  if (!((fit_given && sse_absent) || (fit_absent && sse_given)))
     stop("Provide fitC and fitA, or provide n, PC, PA, SSEC, and SSEA instead.")
-  else if (fit_given && SSE_absent) {
+  else if (fit_given && sse_absent) {
+
+    stopifnot(inherits(fitc, "lm") && inherits(fita, "lm"))
 
     # Given fitC and fitA, compute SSEC and SSEA
-    n <- stats::nobs(fitC)
+    n <- stats::nobs(fitc)
 
-    if (n != stats::nobs(fitA))
+    if (n != stats::nobs(fita))
       stop("Sample size of model C must be equal to model A.")
 
-    PC <- fitC$rank
-    PA <- fitA$rank
+    pc <- fitc$rank
+    pa <- fita$rank
 
-    if (PC >= PA)
+    if (pc >= pa)
       stop("model C must have fewer parameters than model A.")
 
-    df_M  <- n - 1
-    df_C_M <- PC - 1
-    df_C  <- n - PC
-    df_A_M <- PA - 1
-    df_A  <- n - PA
+    df_m  <- n - 1
+    df_c_m <- pc - 1
+    df_c  <- n - pc
+    df_a_m <- pa - 1
+    df_a  <- n - pa
 
-    SSEC <- sum(stats::residuals(fitC, type = "response")^2)
-    SSEA <- sum(stats::residuals(fitA, type = "response")^2)
+    ssec <- sum(stats::residuals(fitc, type = "response")^2)
+    ssea <- sum(stats::residuals(fita, type = "response")^2)
 
     # SSE of the mean model
-    model_response <- stats::model.response(stats::model.frame(fitC))
+    model_response <- stats::model.response(stats::model.frame(fitc))
 
-    SSEM <- sum((model_response - mean(model_response))^2)
+    ssem <- sum((model_response - mean(model_response))^2)
 
     # model C vs the mean model
-    if (SSEM >= SSEC) {
-      PRE_C <- 1 - SSEC / SSEM
-      PRE_C_adj <- 1 - (1 - PRE_C) * (df_M / df_C)
+    if (ssem >= ssec) {
+      pre_c <- 1 - ssec / ssem
+      pre_c_adj <- 1 - (1 - pre_c) * (df_m / df_c)
 
-      R_squared_C <- (SSEM - SSEC) / SSEM
-      R_squared_adj_C <- 1 - (SSEC / df_C) / (SSEM / df_M)
+      r_squared_c <- (ssem - ssec) / ssem
+      r_squared_adj_c <- 1 - (ssec / df_c) / (ssem / df_m)
 
-      f_squared_C <- SSEM / SSEC - 1
-      lambda_C <- f_squared_C * df_C
+      f_squared_c <- ssem / ssec - 1
+      lambda_c <- f_squared_c * df_c
 
-      if (PC - 1 > 0) {
-        F_C <- ((SSEM - SSEC) / df_C_M) / (SSEC / df_C)
-        p_C <- stats::pf(F_C, df_C_M, df_C, lower.tail = FALSE)
-        power_post_C <- stats::pf(stats::qf(1 - sig_level, df_C_M, df_C),
-                                  df_C_M,
-                                  df_C,
-                                  lambda_C,
+      if (pc - 1 > 0) {
+        F_c <- ((ssem - ssec) / df_c_m) / (ssec / df_c)
+        p_c <- stats::pf(F_c, df_c_m, df_c, lower.tail = FALSE)
+        power_post_c <- stats::pf(stats::qf(1 - sig_level, df_c_m, df_c),
+                                  df_c_m,
+                                  df_c,
+                                  lambda_c,
                                   lower.tail = FALSE)
       }
       else {
-        F_C <- NA
-        p_C <- NA
-        power_post_C <- NA
+        F_c <- NA
+        p_c <- NA
+        power_post_c <- NA
       }
     }
     else {
-      PRE_C <- NA
-      PRE_C_adj <- NA
-      F_C <- NA
-      p_C <- NA
-      R_squared_C <- NA
-      R_squared_adj_C <- NA
-      f_squared_C <- NA
-      lambda_C <- NA
-      power_post_C <- NA
+      pre_c <- NA
+      pre_c_adj <- NA
+      F_c <- NA
+      p_c <- NA
+      r_squared_c <- NA
+      r_squared_adj_c <- NA
+      f_squared_c <- NA
+      lambda_c <- NA
+      power_post_c <- NA
     }
 
-    if (SSEM >= SSEA) {
-      PRE_A <- 1 - SSEA / SSEM
-      PRE_A_adj <- 1 - (1 - PRE_A) * (df_M / df_A)
+    if (ssem >= ssea) {
+      pre_a <- 1 - ssea / ssem
+      pre_a_adj <- 1 - (1 - pre_a) * (df_m / df_a)
 
-      R_squared_A <- (SSEM - SSEA) / SSEM
-      R_squared_adj_A <- 1 - (SSEA / df_A) / (SSEM / df_M)
+      r_squared_a <- (ssem - ssea) / ssem
+      r_squared_adj_a <- 1 - (ssea / df_a) / (ssem / df_m)
 
-      f_squared_A <- SSEM / SSEA - 1
-      lambda_A <- f_squared_A * df_A
+      f_squared_a <- ssem / ssea - 1
+      lambda_a <- f_squared_a * df_a
 
-      if (PA - 1 > 0) {
-        F_A <- ((SSEM - SSEA) / df_A_M) / (SSEA / df_A)
-        p_A <- stats::pf(F_A, df_A_M, df_A, lower.tail = FALSE)
-        power_post_A <- stats::pf(stats::qf(1 - sig_level, df_A_M, df_A),
-                                  df_A_M,
-                                  df_A,
-                                  lambda_A,
+      if (pa - 1 > 0) {
+        F_a <- ((ssem - ssea) / df_a_m) / (ssea / df_a)
+        p_a <- stats::pf(F_a, df_a_m, df_a, lower.tail = FALSE)
+        power_post_a <- stats::pf(stats::qf(1 - sig_level, df_a_m, df_a),
+                                  df_a_m,
+                                  df_a,
+                                  lambda_a,
                                   lower.tail = FALSE)
       }
       else {
-        F_A <- NA
-        p_A <- NA
-        power_post_A <- NA
+        F_a <- NA
+        p_a <- NA
+        power_post_a <- NA
       }
     }
     else {
-      PRE_A <- NA
-      PRE_A_adj <- NA
-      F_A <- NA
-      p_A <- NA
-      R_squared_A <- NA
-      R_squared_adj_A <- NA
-      f_squared_A <- NA
-      lambda_A <- NA
-      power_post_A <- NA
+      pre_a <- NA
+      pre_a_adj <- NA
+      F_a <- NA
+      p_a <- NA
+      r_squared_a <- NA
+      r_squared_adj_a <- NA
+      f_squared_a <- NA
+      lambda_a <- NA
+      power_post_a <- NA
     }
   }
   else {
     # fitC and fitA are not given, assign NAs to R-squared
-    SSEM <- NA
+    ssem <- NA
 
-    PRE_C <- NA
-    PRE_C_adj <- NA
-    F_C <- NA
-    p_C <- NA
-    R_squared_C <- NA
-    R_squared_adj_C <- NA
-    f_squared_C <- NA
-    lambda_C <- NA
-    power_post_C <- NA
+    pre_c <- NA
+    pre_c_adj <- NA
+    F_c <- NA
+    p_c <- NA
+    r_squared_c <- NA
+    r_squared_adj_c <- NA
+    f_squared_c <- NA
+    lambda_c <- NA
+    power_post_c <- NA
 
-    PRE_A <- NA
-    PRE_A_adj <- NA
-    F_A <- NA
-    p_A <- NA
-    R_squared_A <- NA
-    R_squared_adj_A <- NA
-    f_squared_A <- NA
-    lambda_A <- NA
-    power_post_A <- NA
+    pre_a <- NA
+    pre_a_adj <- NA
+    F_a <- NA
+    p_a <- NA
+    r_squared_a <- NA
+    r_squared_adj_a <- NA
+    f_squared_a <- NA
+    lambda_a <- NA
+    power_post_a <- NA
 
     # check arguments
     stopifnot(
-      all(vapply(SSE_args, is_scalar, logical(1))),
-      all(vapply(SSE_args, is.numeric, logical(1))),
+      all(vapply(sse_args, is_scalar, logical(1))),
+      all(vapply(sse_args, is.numeric, logical(1))),
 
       # range
-      SSEC > SSEA,
-      SSEA > 1e-12 * SSEC
+      ssec > ssea,
+      ssea > 1e-12 * ssec
     )
 
-    # convert n to integer
+    # convert to integer
     n <- as.integer(n)
-    PC <- as.integer(PC)
-    PA <- as.integer(PA)
+    if (is.na(n)) stop("as.integer(n) is NA.")
+    pc <- as.integer(pc)
+    if (is.na(pc)) stop("as.integer(pc) is NA.")
+    pa <- as.integer(pa)
+    if (is.na(pa)) stop("as.integer(pa) is NA.")
 
     # check the validity of arguments
     stopifnot(
-      PC >= 0,
-      PC < PA,
-      n > PA)
+      pc >= 0,
+      pc < pa,
+      n > pa)
   }
 
   # PRE for two sets of arguments
-  df_M <- n - 1
-  df_C  <- n - PC
-  df_A  <- n - PA
-  df_A_C <- PA - PC
+  df_m <- n - 1
+  df_c  <- n - pc
+  df_a  <- n - pa
+  df_a_c <- pa - pc
 
-  PRE <- 1 - SSEA/SSEC
-  f_squared <- PRE/(1 - PRE)
-  lambda <- f_squared*df_A
-  F <- ((SSEC - SSEA)/df_A_C )/(SSEA/df_A)
-  p <- stats::pf(F, df_A_C , df_A, lower.tail = FALSE)
-  power_post <- stats::pf(stats::qf(1-sig_level, df_A_C , df_A), df_A_C, df_A, lambda, lower.tail = FALSE)
-  PRE_adj <- 1 - (1 - PRE)*(df_C/df_A)
+  pre <- 1 - ssea/ssec
+  f_squared <- pre/(1 - pre)
+  lambda <- f_squared*df_a
+  F <- ((ssec - ssea)/df_a_c )/(ssea/df_a)
+  p <- stats::pf(F, df_a_c , df_a, lower.tail = FALSE)
+  power_post <- stats::pf(stats::qf(1-sig_level, df_a_c , df_a), df_a_c, df_a, lambda, lower.tail = FALSE)
+  pre_adj <- 1 - (1 - pre)*(df_c/df_a)
 
   # Return
   matrix(
-    c(       SSEM, n,       1,    df_M,                         NA,          NA,              NA,    NA,  NA,  NA,        NA,           NA,
-             SSEC, n,      PC,    df_C,                R_squared_C, f_squared_C, R_squared_adj_C, PRE_C, F_C, p_C, PRE_C_adj, power_post_C,
-             SSEA, n,      PA,    df_A,                R_squared_A, f_squared_A, R_squared_adj_A, PRE_A, F_A, p_A, PRE_A_adj, power_post_A,
-      SSEC - SSEA, n, PA - PC,  df_A_C,  R_squared_A - R_squared_C,   f_squared,              NA,   PRE,   F,   p,   PRE_adj,   power_post),
+    c(       ssem, n,       1,    df_m,                         NA,          NA,              NA,    NA,  NA,  NA,        NA,           NA,
+             ssec, n,      pc,    df_c,                r_squared_c, f_squared_c, r_squared_adj_c, pre_c, F_c, p_c, pre_c_adj, power_post_c,
+             ssea, n,      pa,    df_a,                r_squared_a, f_squared_a, r_squared_adj_a, pre_a, F_a, p_a, pre_a_adj, power_post_a,
+      ssec - ssea, n, pa - pc,  df_a_c,  r_squared_a - r_squared_c,   f_squared,              NA,   pre,   F,   p,   pre_adj,   power_post),
     ncol = 4,
     dimnames = list(
       c("SSE", "n", "Number of parameters", "df", "R_squared", "f_squared", "R_squared_adj", "PRE", "F(PA-PC,n-PA)", "p", "PRE_adj", "power_post"),

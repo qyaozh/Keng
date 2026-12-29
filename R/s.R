@@ -20,7 +20,7 @@
 #' Keng::sdk(x)
 s <- function(x, na.rm = TRUE) {
   stopifnot(
-    is_nam(x),
+    is_nam(x) || (is_scalar(x) && is.numeric(x)),
     length(x[!is.na(x)]) >= 1L,
     is_scalar(na.rm),
     is.logical(na.rm))

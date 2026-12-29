@@ -1,0 +1,10 @@
+test_that("is_nam", {
+  expect_false(is_nam("a"))
+  expect_false(is_nam(c(1:5, Inf)))
+  expect_false(is_nam(data.frame(a=1, b=2)))
+  expect_false(is_nam(matrix(1)))
+  expect_false(is_nam(Sys.Date()))
+  expect_false(is_nam(NA))
+  expect_false(is_nam(1))
+  expect_true(is_nam(c(1, NA)))
+})

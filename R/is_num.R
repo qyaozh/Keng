@@ -1,9 +1,8 @@
-#' Is Numeric Vector
+#' Is Numeric Vector Without NAs
 #'
 #' @param x An R object.
 #'
 #' @returns logical(1).
-#' @export
 #'
 #' @details
 #' `is_num()` serves checking arguments, for which NA is mostly meaningless,
@@ -12,6 +11,7 @@
 #' @examples is_num(1)
 #' is_num(1:5)
 #' is_num(c(1:5, NA))
+#' @noRd
 
 is_num <- function(x) {
   # only accept integer, double, exclude logical, character, complex, raw, factor, Date, POSIXt

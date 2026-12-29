@@ -1,7 +1,7 @@
 test_that("is_scalar", {
   expect_true(is_scalar(1))
   expect_true(is_scalar("1"))
-  expect_true(is_scalar(T))
+  expect_true(is_scalar(TRUE))
   expect_false(is_scalar(NA))
   expect_false(is_scalar(Inf))
   expect_false(is_scalar(1:5))

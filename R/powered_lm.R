@@ -35,7 +35,7 @@ powered_lm <- function(pre = 0.04,
   stopifnot(
     all(vapply(list(pre, pc, pa, sig_level), is_scalar, logical(1))),
     all(vapply(list(pre, pc, pa, sig_level), is.numeric, logical(1))),
-    is_num(n) || (is_scalar(n) && is.numeric(n)),
+    is_scalar_vector(n),
 
     # valid range
     # If pre = 0, the computation would be endless.
@@ -60,24 +60,24 @@ powered_lm <- function(pre = 0.04,
   )
 
   f_squared <- pre / (1 - pre)
-  df_A_C <- pa - pc
+  df_a_c <- pa - pc
 
   # post-hoc power
-  df_A <- n - pa
-  F <- (pre / df_A_C) / ((1 - pre) / df_A)
-  p <- stats::pf(F, df_A_C , df_A, lower.tail = FALSE)
-  lambda <- f_squared * df_A
-  power <- stats::pf(stats::qf((1 - sig_level), df_A_C , df_A),
-                          df_A_C,
-                          df_A,
+  df_a <- n - pa
+  f <- (pre / df_a_c) / ((1 - pre) / df_a)
+  p <- stats::pf(f, df_a_c , df_a, lower.tail = FALSE)
+  lambda <- f_squared * df_a
+  power <- stats::pf(stats::qf((1 - sig_level), df_a_c , df_a),
+                          df_a_c,
+                          df_a,
                           lambda,
                           lower.tail = FALSE)
   # return F_test
   list(
     n = n,
-    df_A_C = df_A_C,
-    df_A = df_A,
-    F = F,
+    df_A_C = df_a_c,
+    df_A = df_a,
+    F = f,
     p = p,
     lambda = lambda,
     power = power
