@@ -21,6 +21,7 @@ from question banks. Questions are named after their types and numbers.
 Assemble Two Tests from Question Bank
 }
 \examples{
+# assemble test A and test B
 ab <- assemble_test()
 # compute the question overlap rate of two sampled tests
 overlap <- length(intersect(unlist(ab[[1]]), unlist(ab[[2]])))/sum(c(40, 10, 4, 2))
