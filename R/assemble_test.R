@@ -19,16 +19,16 @@ assemble_test <- function(banksize = c(100, 100, 100, 100),
                           testsize = c(40, 10, 4, 2)) {
   stopifnot(is_num(banksize),
             is_num(testsize),
-            length(banksize) == length(testsize),
-            all(testsize < banksize))
+            length(banksize) == length(testsize))
 
   banksize <- as.integer(banksize)
   if(anyNA(banksize)) stop("`as.integer(banksize)` is `NA`.")
   testsize <- as.integer(testsize)
   if(anyNA(testsize)) stop("`as.integer(testsize)` is `NA`.")
 
-  stopifnot(all(banksize != 0L),
-            all(testsize != 0L))
+  stopifnot(all(banksize > 0L),
+            all(testsize > 0L),
+            all(testsize < banksize))
 
   tests <- list()
   for (i in 1:2) {

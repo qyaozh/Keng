@@ -16,7 +16,7 @@
 #' If `m` is not `NULL`, the mean of `x` would be transformed to `m`.
 #'
 #' If `m` = `NULL` or 0, and `sd` = 1, `x` would be standardized to be its z-score with m = 0 and sd = 1.
-#' The mean and standardized score are not necessarily 0 and 1.
+#' `m` and `sd`  are not necessarily 0 and 1.
 #'
 #' @export
 #'

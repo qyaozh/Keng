@@ -73,7 +73,7 @@ power_r <- function(r = 0.2,
 
   d <- 2 * r / sqrt(1 - r^2) #approximate estimate of d
 
-  # starting gap of current args, n = pa + 1L
+  # starting gap of current args, n = 3
   gap <- powered_r(r = r, n = 3, sig_level = sig_level)$power - power
 
   # a priori power
@@ -91,7 +91,7 @@ power_r <- function(r = 0.2,
              "The minimum required sample size does not exist within the range of 3 -",
              n_ul,"."))
     # minimum <- n_ul
-    return(NA)
+    return(NA_real_)
   })}
   else root <- 3
 

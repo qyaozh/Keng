@@ -109,6 +109,10 @@ compare_lm <- function(fitc=NULL, fita=NULL, n=NULL, pc=NULL, pa=NULL, ssec=NULL
     ssec <- sum(stats::residuals(fitc, type = "response")^2)
     ssea <- sum(stats::residuals(fita, type = "response")^2)
 
+    stopifnot(
+      ssec > ssea,
+      ssea > 1e-12 * ssec)
+
     # SSE of the mean model
     model_response <- stats::model.response(stats::model.frame(fitc))
 

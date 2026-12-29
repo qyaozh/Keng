@@ -17,5 +17,5 @@ is_scalar_vector <- function(x) {
     is.null(dim(x)) &&
     # exclude Inf, -Inf
     all(is.finite(x)) &&
-    length(x[!is.na(x)]) >= 1L
+    length(x) >= 1L
 }

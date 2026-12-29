@@ -12,7 +12,7 @@
 \item{...}{Further arguments passed to or from other methods. Currently ignored.}
 }
 \value{
-None (invisible NULL).
+invisible(x).
 }
 \description{
 Print primary but not all contents of the Keng_power class

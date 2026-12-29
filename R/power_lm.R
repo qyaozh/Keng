@@ -110,7 +110,7 @@ power_lm <- function(pre = 0.02,
     message(
       paste0("The minimum required sample size does not exist within the range of `pa+1` -", n_ul, "."))
     # minimum <- NA
-    return(NA)
+    return(NA_real_)
   })}
   else root <- pa + 1L
 

@@ -3,7 +3,7 @@
 #' @param x The output object of `power_r()` or `power_lm()`.
 #' @param ... Further arguments passed to or from other methods. Currently ignored.
 #'
-#' @return None (invisible NULL).
+#' @return invisible(x).
 #' @export
 #'
 #' @examples power_lm()
