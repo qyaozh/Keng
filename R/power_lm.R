@@ -77,13 +77,13 @@ power_lm <- function(pre = 0.02,
 
   pc <- as.integer(pc)
   if (is.na(pc))
-    stop("as.integer(pc) is NA.")
+    stop("`as.integer(pc)` is `NA`.")
   pa <- as.integer(pa)
   if (is.na(pa))
-    stop("as.integer(pa) is NA.")
+    stop("`as.integer(pa)` is `NA`.")
   n_ul <- as.integer(n_ul)
   if (is.na(n_ul))
-    stop("as.integer(n_ul) is NA.")
+    stop("`as.integer(n_ul)` is `NA`.")
 
   stopifnot(
     pc >= 0,
