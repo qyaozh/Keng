@@ -9,7 +9,8 @@
 #' from question banks. Questions are named after their types and numbers.
 #' @export
 #'
-#' @examples ab <- assemble_test()
+#' @examples # assemble test A and test B
+#' ab <- assemble_test()
 #' # compute the question overlap rate of two sampled tests
 #' overlap <- length(intersect(unlist(ab[[1]]), unlist(ab[[2]])))/sum(c(40, 10, 4, 2))
 #' cat(paste0("The overlap rate of questions in two tests is ", overlap))
@@ -17,12 +18,17 @@
 assemble_test <- function(banksize = c(100, 100, 100, 100),
                           testsize = c(40, 10, 4, 2)) {
   stopifnot(is_num(banksize),
-            is_num(testsize))
+            is_num(testsize),
+            length(banksize) == length(testsize),
+            all(testsize < banksize))
 
   banksize <- as.integer(banksize)
   if(anyNA(is.na(banksize))) stop("`as.integer(banksize)` is `NA`.")
   testsize <- as.integer(testsize)
   if(anyNA(is.na(testsize))) stop("`as.integer(testsize)` is `NA`.")
+
+  stopifnot(all(banksize != 0L),
+            all(testsize != 0L))
 
   tests <- list()
   for (i in 1:2) {
