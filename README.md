@@ -78,7 +78,14 @@ items is representative to the dimension score or the scale score.
 
 `s()` computes the biased standard deviation.
 
-`len1()` has been added to evaluate whether the length of x is 1.
+### Argument checkers
+
+- `is_scalar()` evaluates whether x is a value of length 1.
+- `is_num()` evaluates whether an R object is a numeric vector without
+  NAs.
+- `is_nam()` evaluates whether an R object is a numeric vector with NAs.
+- `is_scalar_vector()` evaluates whether an R object is a numeric scalar
+  or vector without NAs.
 
 ### Pearson’s r
 

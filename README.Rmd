@@ -72,7 +72,12 @@ Four data sets (i.e., `well`, `well1`, `well2`, `well3`) from the W (well-being)
 
 `s()` computes the biased standard deviation.
 
-`len1()` has been added to evaluate whether the length of x is 1.
+### Argument checkers
+
+* `is_scalar()` evaluates whether x is a value of length 1.
+* `is_num()` evaluates whether an R object is a numeric vector without NAs.
+* `is_nam()` evaluates whether an R object is a numeric vector with NAs.
+* `is_scalar_vector()` evaluates whether an R object is a numeric scalar or vector without NAs.
 
 ### Pearson's r
 
