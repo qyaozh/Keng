@@ -1,7 +1,9 @@
 # Keng 2027.0.0
 
 * `s()` has been added to compute the biased standard deviation.
+* `assemble_test()` has been added to assemble tests via sampling from question banks. 
 * `is_scalar()` has been added to evaluate whether x is a value of length 1.
+* `is_scalar_vector()` has been added to evaluate whether an R object is a numeric scalar or vector without NAs.
 * `is_num()` has been added to evaluate whether an R object is a numeric vector without NAs.
 * `is_nam()` has been added to evaluate whether an R object is a numeric vector with NAs.
 * `depress` datasets have been removed.
