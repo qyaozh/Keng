@@ -130,8 +130,10 @@ for one or a set of predictors in regression analysis.
 `pick_sl()` and `pick_dcb()` have been added to randomly pick numbers
 for Chinese Super Lotto and Double Color Balls.
 
-### Assess OBE-based course objective achievement
+### Teaching tools
 
 `assess_coa()` calculates course objective achievement based on
 students’ grades per session, weights of each session, and weights of
 course objectives within each session.
+
+`assemble_test()` assembles tests via sampling from question banks.
