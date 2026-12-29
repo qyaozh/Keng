@@ -33,8 +33,9 @@ powered_lm <- function(pre = 0.04,
   arguments <- list(pre, pc, pa, n, sig_level)
 
   stopifnot(
-    all(vapply(list(pre, pc, pa, sig_level), len1, logical(1))),
-    all(vapply(arguments, function(x) length(x) >= 1L && is.numeric(x) && all(is.finite(x)), logical(1))),
+    all(vapply(list(pre, pc, pa, sig_level), is_scalar, logical(1))),
+    all(vapply(list(pre, pc, pa, sig_level), is.numeric, logical(1))),
+    is_numvec(n) || (is_scalar(n) && is.numeric(n)),
 
     # valid range
     # If pre = 0, the computation would be endless.

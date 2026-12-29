@@ -1,0 +1,11 @@
+test_that("is_numvec", {
+  expect_false(is_numvec("a"))
+  expect_false(is_numvec(c(1:5, Inf)))
+  expect_false(is_numvec(data.frame(a=1, b=2)))
+  expect_false(is_numvec(matrix(1)))
+  expect_false(is_numvec(Sys.Date()))
+  expect_false(is_numvec(NA))
+  expect_true(is_numvec(1))
+  expect_true(is_numvec(c(1, NA)))
+  expect_true(is_numvec(c(1:5, NA)))
+})

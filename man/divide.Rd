@@ -14,7 +14,7 @@ divide(x, criterion = "1sd", ordered = TRUE)
 \item{ordered}{Logical, determining return an ordered or unordered factor.}
 }
 \value{
-An ordered or unordered factor with levels Low, Medium, and High.
+An ordered or unordered factor with levels low, medium, and high.
 }
 \description{
 Divide a vector into three groups
@@ -25,7 +25,7 @@ or proportions like 0.27. Differing from \code{cut()}, the medium interval of \c
 does not include the left and right limits.
 }
 \examples{
-x <- 1:100
-divide(x)
-divide(x, 0.27)
+divide(1:100)
+divide(1:100, 0.27)
+divide(c(1:100, NA, 20:89))
 }

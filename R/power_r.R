@@ -55,9 +55,8 @@ power_r <- function(r = 0.2,
   arguments <- list(r, sig_level, power, n_ul)
 
   stopifnot(
-    all(vapply(arguments, len1, logical(1))),
+    all(vapply(arguments, is_scalar, logical(1))),
     all(vapply(arguments, is.numeric, logical(1))),
-    all(vapply(arguments, is.finite, logical(1))),
 
     r > -1,
     r < 1,

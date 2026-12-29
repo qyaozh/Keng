@@ -21,8 +21,8 @@ tablek <- function(...,
   dots <- list(...)
 
   stopifnot(
-    len1(useNA) && useNA %in% c("no", "ifany", "always"),
-    len1(verbose) && is.logical(verbose) && !is.na(verbose)
+    is_scalar(useNA) && useNA %in% c("no", "ifany", "always"),
+    is_scalar(verbose) && is.logical(verbose)
   )
 
   dotsNA <- vapply(dots, function(z) anyNA(z, recursive = TRUE), logical(1))

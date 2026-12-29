@@ -20,13 +20,10 @@
 #' Keng::sdk(x)
 s <- function(x, na.rm = TRUE) {
   stopifnot(
-    is.numeric(x),
-    is.null(dim(x)),
-    all(is.finite(x[!is.na(x)])),
+    is_numvec(x),
     length(x[!is.na(x)]) >= 1L,
-    len1(na.rm),
-    is.logical(na.rm),
-    !is.na(na.rm))
+    is_scalar(na.rm),
+    is.logical(na.rm))
 
   if (na.rm) x <- x[!is.na(x)]
 

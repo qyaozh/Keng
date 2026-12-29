@@ -15,19 +15,14 @@
 #' divide(1:100, 0.27)
 #' divide(c(1:100, NA, 20:89))
 divide <- function(x, criterion = "1sd", ordered = TRUE) {
-  stopifnot(is.numeric(x),
-            is.null(dim(x)),
-            length(x) > 2,
-            all(is.finite(x[!is.na(x)])),
-            len1(ordered),
-            is.logical(ordered),
-            !is.na(ordered),
-            len1(criterion)
+  stopifnot(is_numvec(x),
+            is_scalar(ordered),
+            is.logical(ordered)
             )
 
   if(!identical(criterion, "1sd"))
     stopifnot(is.numeric(criterion),
-              is.finite(criterion),
+              is_scalar(criterion),
               criterion > 0,
               criterion < 0.5)
 

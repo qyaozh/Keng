@@ -18,10 +18,10 @@
 calc_pre <- function(f = NULL, f_squared = NULL, r_p = NULL) {
 
   stopifnot(
-    sum(sapply(list(f, f_squared, r_p), is.null)) == 2,
-    is.null(f) || (len1(f)&& is.numeric(f) && is.finite(f) && f >= 0),
-    is.null(f_squared) || (len1(f_squared) && is.numeric(f_squared) && is.finite(f_squared) && f_squared >= 0),
-    is.null(r_p) || (len1(r_p) && is.numeric(r_p) && is.finite(r_p) && abs(r_p) >= 0 && abs(r_p) <= 1))
+    sum(vapply(list(f, f_squared, r_p), is.null, logical(1))) == 2,
+    is.null(f) || (is_scalar(f) && is.numeric(f) && f >= 0),
+    is.null(f_squared) || (is_scalar(f_squared) && is.numeric(f_squared) && f_squared >= 0),
+    is.null(r_p) || (is_scalar(r_p) && is.numeric(r_p) && abs(r_p) >= 0 && abs(r_p) <= 1))
 
   # use || rather than |, then when r_p is NULL, abs() would not be evaluated.
   # if use |, abs() would always be evaluated and then give an Error.

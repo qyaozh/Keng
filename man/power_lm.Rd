@@ -30,7 +30,7 @@ Non-integer \code{pa} is coerced to integer via \code{as.integer()}.
 In this function, 0 < \code{sig_level} < 1.}
 
 \item{power}{Expected statistical power for effects of focal predictors.
-In this function, 0 <= \code{power} < 1.}
+In this function, 0 < \code{power} < 1.}
 
 \item{n_ul}{The upper limit of the sample size below which the minimum required sample size is searched for.
 Non-integer \code{n_ul} is coerced to integer via \code{as.integer()}.

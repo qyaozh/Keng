@@ -34,10 +34,9 @@
 
 scalek <- function(x, m = 0, sd = NULL) {
   stopifnot(
-    is.numeric(x),
-    is.vector(x),
-    is.null(m) || (len1(m) && is.numeric(m) && is.finite(m)),
-    is.null(sd) || (len1(sd) && is.numeric(sd) && is.finite(sd) && sd > 0)
+    is_numvec(x),
+    is.null(m) || (is_scalar(m) && is.numeric(m)),
+    is.null(sd) || (is_scalar(sd) && is.numeric(sd) && sd > 0)
   )
 
   x_mean <- mean(x, na.rm = TRUE)

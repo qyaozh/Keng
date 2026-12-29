@@ -60,9 +60,8 @@ power_lm <- function(pre = 0.02,
                      n_ul = 100000L) {
   arguments <- list(pre, pc, pa, sig_level, power, n_ul)
   stopifnot(
-    all(vapply(arguments, len1, logical(1))),
+    all(vapply(arguments, is_scalar, logical(1))),
     all(vapply(arguments, is.numeric, logical(1))),
-    all(vapply(arguments, is.finite, logical(1))),
 
     # If pre = 0, the computation would be endless.
     pre > 0,

@@ -14,10 +14,7 @@
 #'
 #' @examples cut_r(193)
 cut_r <- function(n) {
-  stopifnot(
-    is.numeric(n),
-    is.finite(n)
-  )
+  stopifnot(is_numvec(n))
   n <- as.integer(n)
   stopifnot(all(n >= 3))
   p <- c(0.1, 0.05, 0.01, 0.001)

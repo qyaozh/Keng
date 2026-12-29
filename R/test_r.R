@@ -62,9 +62,8 @@ test_r <- function(r = NULL,
   arguments <- list(r, n, sig_level)
 
   stopifnot(
-    all(vapply(arguments, len1, logical(1))),
+    all(vapply(arguments, is_scalar, logical(1))),
     all(vapply(arguments, is.numeric, logical(1))),
-    all(vapply(arguments, is.finite, logical(1))),
     abs(r) < 1,
     r != 0,
     n >= 4,

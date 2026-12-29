@@ -42,17 +42,14 @@
 pick_sl <- function(size = 1L, verbose = TRUE) {
 
   stopifnot(
-    len1(size),
+    is_scalar(size),
     is.numeric(size),
-    is.finite(size),
 
-    len1(verbose),
-    is.logical(verbose),
-    !is.na(verbose)
+    is_scalar(verbose),
+    is.logical(verbose)
   )
 
   size <- as.integer(size)
-
   stopifnot(size >= 1L)
 
   # recover seed when exit

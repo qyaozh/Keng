@@ -26,9 +26,12 @@ powered_r <- function(r = 0.2,
   arguments <- list(r, n, sig_level)
 
   stopifnot(
-    all(vapply(list(r, sig_level), len1, logical(1))),
-    all(vapply(arguments, function(x) length(x) >= 1L && is.numeric(x) && all(is.finite(x)), logical(1))),
-
+    is_scalar(r),
+    is.numeric(r),
+    is_scalar(sig_level),
+    is.numeric(sig_level),
+    is_numvec(n),
+    !is.na(n),
     r > -1,
     r < 1,
     r != 0,

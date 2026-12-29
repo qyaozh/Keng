@@ -1,0 +1,11 @@
+test_that("is_scalar", {
+  expect_true(is_scalar(1))
+  expect_true(is_scalar("1"))
+  expect_true(is_scalar(T))
+  expect_false(is_scalar(NA))
+  expect_false(is_scalar(Inf))
+  expect_false(is_scalar(1:5))
+  expect_false(is_scalar(matrix(1)))
+  expect_false(is_scalar(list(1)))
+  expect_false(is_scalar(data.frame(a=1)))
+})

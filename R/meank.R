@@ -13,12 +13,8 @@
 #' meank(c(1, 2, 3, NA))
 meank <- function(x, trim = 0, na.rm = TRUE, verbose = TRUE, ...) {
   stopifnot(
-    is.logical(na.rm),
-    len1(na.rm),
-    !is.na(na.rm),
-    is.logical(verbose),
-    len1(verbose),
-    !is.na(verbose)
+    all(vapply(list(na.rm, verbose), is_scalar), logical(1)),
+    all(vapply(list(na.rm, verbose), is.logical), logical(1))
   )
 
   if (verbose && anyNA(x, recursive = TRUE)) {

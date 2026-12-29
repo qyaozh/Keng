@@ -68,8 +68,7 @@
 
 compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL, SSEA=NULL, sig_level = 0.05) {
   stopifnot(is.numeric(sig_level),
-            len1(sig_level),
-            is.finite(sig_level),
+            is_scalar(sig_level),
             sig_level > 0,
             sig_level < 1)
 
@@ -105,8 +104,8 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
     df_A_M <- PA - 1
     df_A  <- n - PA
 
-    SSEC <- sum(stats::resid(fitC)^2)
-    SSEA <- sum(stats::resid(fitA)^2)
+    SSEC <- sum(stats::residuals(fitC, type = "response")^2)
+    SSEA <- sum(stats::residuals(fitA, type = "response")^2)
 
     # SSE of the mean model
     model_response <- stats::model.response(stats::model.frame(fitC))
@@ -214,9 +213,8 @@ compare_lm <- function(fitC=NULL, fitA=NULL, n=NULL, PC=NULL, PA=NULL, SSEC=NULL
 
     # check arguments
     stopifnot(
-      all(vapply(SSE_args, len1, logical(1))),
+      all(vapply(SSE_args, is_scalar, logical(1))),
       all(vapply(SSE_args, is.numeric, logical(1))),
-      all(vapply(SSE_args, is.finite, logical(1))),
 
       # range
       SSEC > SSEA,

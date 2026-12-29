@@ -13,17 +13,13 @@
 pick_dcb <- function(size = 1L, verbose = TRUE) {
 
   stopifnot(
-    len1(size),
+    all(vapply(list(size, verbose), is_scalar, logical(1))),
     is.numeric(size),
-    is.finite(size),
-    size >= 1L,
-
-    len1(verbose),
-    is.logical(verbose),
-    !is.na(verbose)
+    is.logical(verbose)
   )
 
   size <- as.integer(size)
+  size >= 1L
 
   # recover seed when exit
   if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
