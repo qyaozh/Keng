@@ -1,20 +1,23 @@
-#' Is Numeric Vector
+#' Is Numeric Vector with NAs
 #'
 #' @param x An R object.
 #'
 #' @returns logical(1).
 #' @export
 #'
-#' @examples numvec(1)
-#' numvec(1:5)
-#' numvec(c(1:5, NA))
+#' @details
+#' `is_num()` does not allow `NA`, `is_nam()` does.
+#'
+#' @examples is_nam(1)
+#' is_nam(1:5)
+#' is_nam(c(1:5, NA))
 
-is_numvec <- function(x) {
+is_nam <- function(x) {
   # only accept integer, double, exclude logical, character, complex, raw, factor, Date, POSIXt
   is.numeric(x) &&
     # exclude matrix, array
     is.null(dim(x)) &&
-    # exclude Inf, -Inf, accept NA
+    # exclude Inf, -Inf
     all(!is.infinite(x)) &&
-    length(x) >= 1L
+    length(x) >= 2L
 }

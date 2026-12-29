@@ -34,7 +34,7 @@
 
 scalek <- function(x, m = 0, sd = NULL) {
   stopifnot(
-    is_numvec(x),
+    is_nam(x),
     is.null(m) || (is_scalar(m) && is.numeric(m)),
     is.null(sd) || (is_scalar(sd) && is.numeric(sd) && sd > 0)
   )

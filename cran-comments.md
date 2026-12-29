@@ -13,7 +13,9 @@
 This is a major release. Main changes:
 
 * `s()` has been added to compute the biased standard deviation.
-* `len1()` has been added to evaluate whether the length of x is 1.
+* `is_scalar()` has been added to evaluate whether x is a value of length 1.
+* `is_num()` has been added to evaluate whether an R object is a numeric vector without NAs.
+* `is_nam()` has been added to evaluate whether an R object is a numeric vector with NAs.
 * `depress` datasets have been removed.
 * `well` datasets have been refined.
 * `Scale()` has been renamed as `scalek()` to reduce typing.

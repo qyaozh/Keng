@@ -15,7 +15,7 @@
 #' divide(1:100, 0.27)
 #' divide(c(1:100, NA, 20:89))
 divide <- function(x, criterion = "1sd", ordered = TRUE) {
-  stopifnot(is_numvec(x),
+  stopifnot(is_nam(x),
             is_scalar(ordered),
             is.logical(ordered)
             )

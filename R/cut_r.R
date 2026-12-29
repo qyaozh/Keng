@@ -14,9 +14,12 @@
 #'
 #' @examples cut_r(193)
 cut_r <- function(n) {
-  stopifnot(is_numvec(n))
+  stopifnot(
+    (is_scalar(n) && is.numeric(n)) || is_num(n))
   n <- as.integer(n)
-  stopifnot(all(n >= 3))
+  stopifnot(
+    all(!is.na(n)),
+    all(n >= 3))
   p <- c(0.1, 0.05, 0.01, 0.001)
 
   df_np <- expand.grid(p = p, n = n, KEEP.OUT.ATTRS = FALSE)

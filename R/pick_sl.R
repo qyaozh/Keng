@@ -44,13 +44,14 @@ pick_sl <- function(size = 1L, verbose = TRUE) {
   stopifnot(
     is_scalar(size),
     is.numeric(size),
+    size >= 1L,
 
     is_scalar(verbose),
     is.logical(verbose)
   )
 
   size <- as.integer(size)
-  stopifnot(size >= 1L)
+  stopifnot(!is.na(size))
 
   # recover seed when exit
   if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {

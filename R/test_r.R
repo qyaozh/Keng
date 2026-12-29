@@ -72,6 +72,7 @@ test_r <- function(r = NULL,
   )
 
   n <- as.integer(n)
+  stopifnot(!is.na(n))
 
   d <- 2 * r / sqrt(1 - r ^ 2) # approximate estimate of d
 

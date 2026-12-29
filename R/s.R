@@ -20,7 +20,7 @@
 #' Keng::sdk(x)
 s <- function(x, na.rm = TRUE) {
   stopifnot(
-    is_numvec(x),
+    is_nam(x),
     length(x[!is.na(x)]) >= 1L,
     is_scalar(na.rm),
     is.logical(na.rm))

@@ -23,7 +23,8 @@ dtukey <- function(q, nmeans, df, nranges = 1L) {
   stopifnot(
 
     all(vapply(arguments, is_scalar, logical(1))),
-    is_numvec(q),
+    all(vapply(arguments, is.numeric, logical(1))),
+    is_num(q),
 
     df >= 2,
 
