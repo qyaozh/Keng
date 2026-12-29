@@ -1,16 +1,16 @@
 #' Compare lm()'s fitted outputs using PRE and R-squared
 #'
-#' @param fitC The result of `lm()` of the Compact model (model C).
-#' @param fitA The result of `lm()` of the Augmented model (model A).
+#' @param fitc The result of `lm()` of the Compact model (model C).
+#' @param fita The result of `lm()` of the Augmented model (model A).
 #' @param n Sample size of the model C or model A.
 #' Model C and model A must use the same sample, and hence have the same sample size.
 #' Non-integer `n` is coerced to integer via `as.integer()`.
-#' @param PC The number of parameters in model C. 0 <= `PC`.
+#' @param pc The number of parameters in model C. 0 <= `pc`.
 #' Non-integer `PC` is coerced to integer via `as.integer()`.
-#' @param PA The number of parameters in model A. `PC` < `PA` < `n`.
+#' @param pa The number of parameters in model A. `pc` < `pa` < `n`.
 #' Non-integer `PA` is coerced to integer via `as.integer()`.
-#' @param SSEC The Sum of Squared Errors (SSE) of model C. `SSEC` > `SSEA`.
-#' @param SSEA The Sum of Squared Errors of model A. `SSEA` > 0.
+#' @param ssec The Sum of Squared Errors (SSE) of model C. `ssec` > `ssea`.
+#' @param ssea The Sum of Squared Errors of model A. `ssea` > 0.
 #' @param sig_level Significance level. 0 < `sig_level` < 1. The default value is 0.05.
 #'
 #' @details `compare_lm()` compares model A with model C using PRE (Proportional Reduction in Error), R-squared, f_squared, and post-hoc power.

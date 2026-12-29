@@ -16,25 +16,25 @@ compare_lm(
 )
 }
 \arguments{
+\item{fitc}{The result of \code{lm()} of the Compact model (model C).}
+
+\item{fita}{The result of \code{lm()} of the Augmented model (model A).}
+
 \item{n}{Sample size of the model C or model A.
 Model C and model A must use the same sample, and hence have the same sample size.
 Non-integer \code{n} is coerced to integer via \code{as.integer()}.}
 
-\item{sig_level}{Significance level. 0 < \code{sig_level} < 1. The default value is 0.05.}
-
-\item{fitC}{The result of \code{lm()} of the Compact model (model C).}
-
-\item{fitA}{The result of \code{lm()} of the Augmented model (model A).}
-
-\item{PC}{The number of parameters in model C. 0 <= \code{PC}.
+\item{pc}{The number of parameters in model C. 0 <= \code{pc}.
 Non-integer \code{PC} is coerced to integer via \code{as.integer()}.}
 
-\item{PA}{The number of parameters in model A. \code{PC} < \code{PA} < \code{n}.
+\item{pa}{The number of parameters in model A. \code{pc} < \code{pa} < \code{n}.
 Non-integer \code{PA} is coerced to integer via \code{as.integer()}.}
 
-\item{SSEC}{The Sum of Squared Errors (SSE) of model C. \code{SSEC} > \code{SSEA}.}
+\item{ssec}{The Sum of Squared Errors (SSE) of model C. \code{ssec} > \code{ssea}.}
 
-\item{SSEA}{The Sum of Squared Errors of model A. \code{SSEA} > 0.}
+\item{ssea}{The Sum of Squared Errors of model A. \code{ssea} > 0.}
+
+\item{sig_level}{Significance level. 0 < \code{sig_level} < 1. The default value is 0.05.}
 }
 \value{
 A matrix with 12 rows and 4 columns.
