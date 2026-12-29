@@ -48,5 +48,5 @@ test_that("compare_lm", {
   expect_error(compare_lm(n = n, pc = 3, pa = 2, ssec = ssec, ssea = ssea))
 
   # test 7, error if SSEC < SSEA
-  expect_error(compare_lm(n = n, pc = pc, pc = pc, ssec = 10, ssea = 9))
+  expect_error(compare_lm(n = n, pc = pc, pa = pa, ssec = 10, ssea = 9))
 })

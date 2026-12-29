@@ -23,9 +23,9 @@ assemble_test <- function(banksize = c(100, 100, 100, 100),
             all(testsize < banksize))
 
   banksize <- as.integer(banksize)
-  if(anyNA(is.na(banksize))) stop("`as.integer(banksize)` is `NA`.")
+  if(anyNA(banksize)) stop("`as.integer(banksize)` is `NA`.")
   testsize <- as.integer(testsize)
-  if(anyNA(is.na(testsize))) stop("`as.integer(testsize)` is `NA`.")
+  if(anyNA(testsize)) stop("`as.integer(testsize)` is `NA`.")
 
   stopifnot(all(banksize != 0L),
             all(testsize != 0L))
