@@ -74,14 +74,14 @@ power_r <- function(r = 0.2,
   d <- 2 * r / sqrt(1 - r^2) #approximate estimate of d
 
   # starting gap of current args, n = 3
-  gap <- powered_r(r = r, n = 3, sig_level = sig_level)$power - power
+  gap <- powered_r(r = r, n = 3, sig_level = sig_level, check_n = FALSE)$power - power
 
   # a priori power
   if (gap < 0) {
   root <- tryCatch({
     # code may return error
     stats::uniroot(
-      function(n) powered_r(r = r, n = n, sig_level = sig_level)$power - power,
+      function(n) powered_r(r = r, n = n, sig_level = sig_level, check_n = FALSE)$power - power,
       interval = c(3, n_ul)
     )$root
   }, error = function(...) {
@@ -104,7 +104,7 @@ power_r <- function(r = 0.2,
   } else {
     n_i <- seq(3L, minimum)
   }
-  priori <- powered_r(r = r, n = n_i, sig_level = sig_level)
+  priori <- powered_r(r = r, n = n_i, sig_level = sig_level, check_n = FALSE)
   priori <- data.frame(priori)
   names(priori) <- c("n_i", "df_i", "SE_i", "t_i", "p_i", "delta_i", "power_i")
 

@@ -33,13 +33,13 @@ calc_pre <- function(f = NULL, f_squared = NULL, r_p = NULL) {
     f <- sqrt(f_squared)
   }
   else if (!is.null(f_squared)) {
-    PRE <- f_squared/(1 + f_squared)
+    PRE <- ifelse(is.infinite(f_squared), 1, f_squared/(1 + f_squared))
     r_p <- sqrt(PRE)
     f <- sqrt(f_squared)
   }
   else if ((!is.null(f))) {
     f_squared <- f^2
-    PRE <- f_squared/(1 + f_squared)
+    PRE <- ifelse(is.infinite(f_squared), 1, f_squared/(1 + f_squared))
     r_p <- sqrt(PRE)
   }
 

@@ -95,14 +95,14 @@ power_lm <- function(pre = 0.02,
   df_A_C <- pa - pc
 
   # starting gap of current args, n = pa + 1L
-  gap <- powered_lm(pre = pre, pc = pc, pa = pa, n = pa + 1L, sig_level = sig_level)$power - power
+  gap <- powered_lm(pre = pre, pc = pc, pa = pa, n = pa + 1L, sig_level = sig_level, check_n = FALSE)$power - power
 
   # a priori power
   if (gap < 0) {
   root <- tryCatch({
     # code may return error
     stats::uniroot(
-      function(n) powered_lm(pre = pre, pc = pc, pa = pa, n = n, sig_level = sig_level)$power - power,
+      function(n) powered_lm(pre = pre, pc = pc, pa = pa, n = n, sig_level = sig_level, check_n = FALSE)$power - power,
       interval = c(pa + 1L, n_ul)
     )$root
   }, error = function(...) {
@@ -123,7 +123,7 @@ power_lm <- function(pre = 0.02,
   } else {
     n_i <- seq(pa + 1L, minimum)
   }
-  priori <- powered_lm(pre = pre, pc = pc, pa = pa, n = n_i, sig_level = sig_level)
+  priori <- powered_lm(pre = pre, pc = pc, pa = pa, n = n_i, sig_level = sig_level, check_n = FALSE)
   priori <- data.frame(priori)
   names(priori) <- c("n_i", "df_A_C", "df_A_i", "F_i", "p_i", "lambda_i", "power_i")
 

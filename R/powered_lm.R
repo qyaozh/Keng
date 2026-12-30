@@ -28,36 +28,42 @@ powered_lm <- function(pre = 0.04,
          pc = 1L,
          pa = 2L,
          n = 200L,
-         sig_level = 0.05) {
-
-  arguments <- list(pre, pc, pa, n, sig_level)
+         sig_level = 0.05,
+         check_n = TRUE) {
 
   stopifnot(
     all(vapply(list(pre, pc, pa, sig_level), is_scalar, logical(1))),
     all(vapply(list(pre, pc, pa, sig_level), is.numeric, logical(1))),
     is_scalar_vector(n),
+    is_scalar(check_n) && is.logical(check_n),
 
     # valid range
     # If pre = 0, the computation would be endless.
-    pre > 0,
     # pre would be subjected to the F-test, hence should be smaller than 1.
-    pre < 1,
+    pre > 0 && pre < 1,
+
     # if sig_level = 0, the computation would be endless.
-    sig_level > 0,
-    sig_level < 1
+    sig_level > 0 && sig_level < 1
   )
 
-  pc <- as.integer(pc)
-  pa <- as.integer(pa)
+  if (pc > .Machine$integer.max)
+    stop("pc > .Machine$integer.max")
+  else pc <- as.integer(pc)
+
+  if (pa > .Machine$integer.max)
+    stop("pa > .Machine$integer.max")
+  else pa <- as.integer(pa)
 
   stopifnot(
-    !is.na(pc),
-    !is.na(pa),
     pc >= 0,
     pc < pa,
     # `n` should be at least `pa + 1L`
     n >= pa + 1L
   )
+
+  # check n, but not coerce
+  if (check_n && (n != floor(n)))
+    message("n's value should be integer.")
 
   f_squared <- pre / (1 - pre)
   df_a_c <- pa - pc

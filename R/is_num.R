@@ -5,8 +5,7 @@
 #' @returns logical(1).
 #'
 #' @details
-#' `is_num()` serves checking arguments, for which NA is mostly meaningless,
-#' hence `NA` is not allowed.
+#' `is_num()` accepts numeric vectors without NAs and with length larger than 2.
 #'
 #' @export
 #'

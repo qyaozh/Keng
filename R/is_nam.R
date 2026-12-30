@@ -5,7 +5,7 @@
 #' @returns logical(1).
 #'
 #' @details
-#' `is_num()` does not allow `NA`, `is_nam()` does.
+#' `is_nam()` accepts numeric vectors with NAs and with length larger than 2.
 #'
 #' @export
 #'

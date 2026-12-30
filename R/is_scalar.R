@@ -14,7 +14,7 @@
 is_scalar <- function(x) {
   # exclude list, data.frame, environment, Date, POSIXt
   is.atomic(x) &&
-    # exclude object that has has a class attribute, like factor, Date, POSIXt, difftime
+    # exclude object that has has a class attribute, like factor, Date, POSIXt, difftime, units
     !is.object(x) &&
     # exclude matrix, array
     is.null(dim(x)) &&

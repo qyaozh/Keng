@@ -29,4 +29,4 @@ This is a major release. Main changes:
 
 ## Dependencies
 
-No new dependencies were added.
+Imports `graphics`.

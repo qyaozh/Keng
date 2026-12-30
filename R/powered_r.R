@@ -20,24 +20,24 @@
 #' @examples powered_r()
 powered_r <- function(r = 0.2,
                       n = 200L,
-                      sig_level = 0.05) {
+                      sig_level = 0.05,
+                      check_n = TRUE) {
 
   # check arguments
-  arguments <- list(r, n, sig_level)
-
   stopifnot(
-    is_scalar(r),
-    is.numeric(r),
-    is_scalar(sig_level),
-    is.numeric(sig_level),
+    is_scalar(r) && is.numeric(r),
     is_scalar_vector(n),
-    r > -1,
-    r < 1,
-    r != 0,
-    sig_level > 0,
-    sig_level < 1,
+    is_scalar(sig_level) && is.numeric(sig_level),
+    is_scalar(check_n) && is.logical(check_n),
+
+    r > -1 && r < 1 && r != 0,
+    sig_level > 0 && sig_level < 1,
     n >= 3L
   )
+
+  # check n, but not coerce
+  if (check_n && (n != floor(n)))
+    message("n's value should be integer.")
 
   # computation
   df <- n - 2L
