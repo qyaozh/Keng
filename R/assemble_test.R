@@ -2,8 +2,10 @@
 #'
 #' @param banksize A numeric vector, of which each element indicate
 #' the bank size of each question type.
+#' `banksize` is coerced to integer via `as.integer()`.
 #' @param testsize A numeric vector, of which each element indicate
 #' the test size of each question type in one test.
+#' `testsize` is coerced to integer via `as.integer()`.
 #'
 #' @returns A list of two tests. Each test contains questions randomly sampled
 #' from question banks. Questions are named after their types and numbers.

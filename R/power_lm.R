@@ -57,7 +57,7 @@ power_lm <- function(pre = 0.02,
                      pa = 2L,
                      sig_level = 0.05,
                      power = 0.8,
-                     n_ul = 100000L) {
+                     n_ul = 10000L) {
   arguments <- list(pre, pc, pa, sig_level, power, n_ul)
   stopifnot(
     all(vapply(arguments, is_scalar, logical(1))),
@@ -119,7 +119,8 @@ power_lm <- function(pre = 0.02,
 
   # power plot data
   if (is.na(root)) {
-    n_i <- seq(pa + 1L, n_ul)
+    # root is NA, it's ok to just plot 100 points
+    n_i <- seq(pa + 1L, 100L)
   } else {
     n_i <- seq(pa + 1L, minimum)
   }

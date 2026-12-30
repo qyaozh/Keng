@@ -14,6 +14,8 @@ of Pearson's correlation r for small, medium, and large effect sizes, respective
 Each \code{n} should be at least 3.}
 
 \item{sig_level}{Expected significance level. 0 < \code{sig_level} < 1.}
+
+\item{check_n}{logical(1). Check or not check whether n's value is integer.}
 }
 \value{
 \code{n}, the t_test of \code{r} at the sample size \code{n} with \code{df}, \code{SE} of \code{r},

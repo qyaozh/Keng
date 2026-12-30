@@ -4,6 +4,9 @@
 #'
 #' @returns logical(1).
 #'
+#' @details
+#' `is_scalar_vector()` accepts numeric vectors without NAs, and the length must be at least 1.
+#'
 #' @export
 #'
 #' @examples is_scalar_vector(1)

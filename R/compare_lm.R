@@ -83,22 +83,22 @@ compare_lm <- function(fitc=NULL, fita=NULL, n=NULL, pc=NULL, pa=NULL, ssec=NULL
   sse_absent  <- all(sse_null)
 
   if (!((fit_given && sse_absent) || (fit_absent && sse_given)))
-    stop("Provide fitC and fitA, or provide n, PC, PA, SSEC, and SSEA instead.")
+    stop("Provide fitc and fita, or provide n, pc, pa, ssec, and ssea instead.")
   else if (fit_given && sse_absent) {
 
     stopifnot(inherits(fitc, "lm") && inherits(fita, "lm"))
 
-    # Given fitC and fitA, compute SSEC and SSEA
+    # Given fitc and fita, compute ssec and ssea
     n <- stats::nobs(fitc)
 
     if (n != stats::nobs(fita))
-      stop("Sample size of model C must be equal to model A.")
+      stop("Sample size of model c must be equal to model a.")
 
     pc <- fitc$rank
     pa <- fita$rank
 
     if (pc >= pa)
-      stop("model C must have fewer parameters than model A.")
+      stop("model c must have fewer parameters than model a.")
 
     df_m  <- n - 1
     df_c_m <- pc - 1
@@ -118,7 +118,7 @@ compare_lm <- function(fitc=NULL, fita=NULL, n=NULL, pc=NULL, pa=NULL, ssec=NULL
 
     ssem <- sum((model_response - mean(model_response))^2)
 
-    # model C vs the mean model
+    # model c vs the mean model
     if (ssem >= ssec) {
       pre_c <- 1 - ssec / ssem
       pre_c_adj <- 1 - (1 - pre_c) * (df_m / df_c)
@@ -194,7 +194,7 @@ compare_lm <- function(fitc=NULL, fita=NULL, n=NULL, pc=NULL, pa=NULL, ssec=NULL
     }
   }
   else {
-    # fitC and fitA are not given, assign NAs to R-squared
+    # fitc and fita are not given, assign NAs to r-squared
     ssem <- NA
 
     pre_c <- NA
@@ -242,7 +242,7 @@ compare_lm <- function(fitc=NULL, fita=NULL, n=NULL, pc=NULL, pa=NULL, ssec=NULL
       n > pa)
   }
 
-  # PRE for two sets of arguments
+  # pre for two sets of arguments
   df_m <- n - 1
   df_c  <- n - pc
   df_a  <- n - pa

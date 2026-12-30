@@ -5,6 +5,7 @@
 #' @param sig_level Expected significance level. 0 < `sig_level` < 1.
 #' @param n The current sample size, should be an integer. `n` could be a vector.
 #' Each `n` should be at least 3.
+#' @param check_n logical(1). Check or not check whether n's value is integer.
 #'
 #' @returns `n`, the t_test of `r` at the sample size `n` with `df`, `SE` of `r`,
 #' `p` (the p-value of t-test), and the post-hoc power analysis with `delta`
@@ -37,7 +38,7 @@ powered_r <- function(r = 0.2,
 
   # check n, but not coerce
   if (check_n && (n != floor(n)))
-    message("n's value should be integer.")
+    warning("n's value should be integer.")
 
   # computation
   df <- n - 2L

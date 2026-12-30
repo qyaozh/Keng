@@ -30,6 +30,8 @@ Non-integer \code{pa} is coerced to integer via \code{as.integer()}.
 Each \code{n} should be at least \code{pa + 1L}.}
 
 \item{sig_level}{Expected significance level for effects of focal predictors.  0 < \code{sig_level} < 1.}
+
+\item{check_n}{logical(1). Check or not check whether n's value is integer.}
 }
 \value{
 \code{n}, the F_test of \code{PRE} at the sample size \code{n} with

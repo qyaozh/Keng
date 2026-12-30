@@ -10,7 +10,7 @@ power_lm(
   pa = 2L,
   sig_level = 0.05,
   power = 0.8,
-  n_ul = 100000L
+  n_ul = 10000L
 )
 }
 \arguments{

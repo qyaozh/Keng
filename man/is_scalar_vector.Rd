@@ -15,6 +15,9 @@ logical(1).
 \description{
 Is Numeric Scalar or Vector without NAs
 }
+\details{
+\code{is_scalar_vector()} accepts numeric vectors without NAs, and the length must be at least 1.
+}
 \examples{
 is_scalar_vector(1)
 is_scalar_vector(c(1, NA))

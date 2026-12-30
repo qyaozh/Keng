@@ -12,6 +12,7 @@
 #' @param n The current sample size, should be an integer. `n` could be a vector.
 #' Each `n` should be at least `pa + 1L`.
 #' @param sig_level Expected significance level for effects of focal predictors.  0 < `sig_level` < 1.
+#' @param check_n logical(1). Check or not check whether n's value is integer.
 #'
 #' @returns `n`, the F_test of `PRE` at the sample size `n` with
 #' `df_A_C`,
@@ -63,7 +64,7 @@ powered_lm <- function(pre = 0.04,
 
   # check n, but not coerce
   if (check_n && (n != floor(n)))
-    message("n's value should be integer.")
+    warning("n's value should be integer.")
 
   f_squared <- pre / (1 - pre)
   df_a_c <- pa - pc

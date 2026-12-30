@@ -50,7 +50,7 @@
 power_r <- function(r = 0.2,
                     sig_level = 0.05,
                     power = 0.80,
-                    n_ul = 100000L) {
+                    n_ul = 10000L) {
 
   arguments <- list(r, sig_level, power, n_ul)
 
@@ -100,7 +100,8 @@ power_r <- function(r = 0.2,
 
   # power plot data
   if (is.na(root)) {
-    n_i <- seq(3L, n_ul)
+    # root is NA, it's ok to just plot 100 points
+    n_i <- seq(3L, 100L)
   } else {
     n_i <- seq(3L, minimum)
   }

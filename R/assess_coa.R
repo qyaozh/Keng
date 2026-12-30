@@ -57,6 +57,8 @@ assess_coa <- function(dat,
     stop("dat must be a data.frame.")
   if (!all(vapply(dat, is_num, logical(1))))
     stop("All columns of dat must be numeric vectors without NA.")
+  if (!all(vapply(dat, function(x) all(x <= 100), logical(1))))
+    stop("All grades in dat must be less or equal to 100.")
 
   # at least 2 sessions
   if (length(sw) <=  1)

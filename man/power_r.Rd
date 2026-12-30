@@ -4,7 +4,7 @@
 \alias{power_r}
 \title{Conduct a priori power analysis, and plan the sample size for r}
 \usage{
-power_r(r = 0.2, sig_level = 0.05, power = 0.8, n_ul = 100000L)
+power_r(r = 0.2, sig_level = 0.05, power = 0.8, n_ul = 10000L)
 }
 \arguments{
 \item{r}{Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values

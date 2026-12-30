@@ -8,10 +8,12 @@ assemble_test(banksize = c(100, 100, 100, 100), testsize = c(40, 10, 4, 2))
 }
 \arguments{
 \item{banksize}{A numeric vector, of which each element indicate
-the bank size of each question type.}
+the bank size of each question type.
+\code{banksize} is coerced to integer via \code{as.integer()}.}
 
 \item{testsize}{A numeric vector, of which each element indicate
-the test size of each question type in one test.}
+the test size of each question type in one test.
+\code{testsize} is coerced to integer via \code{as.integer()}.}
 }
 \value{
 A list of two tests. Each test contains questions randomly sampled

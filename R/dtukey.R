@@ -55,7 +55,7 @@ dtukey <- function(q, nmeans, df, nranges = 1L) {
     as.numeric(attr(g, "gradient"))
   }
 
-  # numericDeriv() do not accept integer q
+  # numericDeriv() do not accept integer q, must use as.numeric(q)
   vapply(as.numeric(q), function(qi) {
     if (qi < 0)
       return(0)
