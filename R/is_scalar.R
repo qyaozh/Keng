@@ -18,7 +18,7 @@ is_scalar <- function(x) {
     !is.object(x) &&
     # exclude matrix, array
     is.null(dim(x)) &&
-    # length 1
+    # length 1, the length of NULL is 0.
     length(x) == 1L &&
     !is.na(x) &&
     # exclude Inf, -Inf
