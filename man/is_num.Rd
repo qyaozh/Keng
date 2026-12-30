@@ -16,8 +16,7 @@ logical(1).
 Is Numeric Vector Without NAs
 }
 \details{
-\code{is_num()} serves checking arguments, for which NA is mostly meaningless,
-hence \code{NA} is not allowed.
+\code{is_num()} accepts numeric vectors without NAs and with length larger than 2.
 }
 \examples{
 is_num(1)

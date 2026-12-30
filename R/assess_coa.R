@@ -2,14 +2,14 @@
 #' Assess course objective achievement
 #'
 #' @param dat A wide-format data.frame that only contains student's grades of each session.
-#' `assess_coa` assumes the highest score for each session and the final grade is 100,
+#' `assess_coa` assumes a full score of 100 for each session and for the composite final grade,
 #' given that weights are assigned by users.
 #' @param sw A vector that weights sessions for the final grade.
-#' The length of `sw` is the number of sessions. `sw` >= 2. The range of each weight must be [0, 1].
+#' The length of `sw` is the number of sessions. `sw` >= 2. The range of each weight must be \[0, 1\].
 #' The sum of `sw` must be 1.
 #' @param ow1 A vector that weights course objectives for session 1.
 #' The length of `ow1` is the number of course objectives.
-#' The range of each weight must be [0, 1]. The sum of `ow1` must be 1.
+#' The range of each weight must be \[0, 1\]. The sum of `ow1` must be 1.
 #' @param ... ow2, ow3, ...
 #' Other vectors that weight course objectives for session2, session3, ...
 #' The number of ow* arguments must be equal to the length of `sw`.

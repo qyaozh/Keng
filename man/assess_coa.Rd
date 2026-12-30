@@ -4,26 +4,24 @@
 \alias{assess_coa}
 \title{Assess course objective achievement}
 \usage{
-assess_coa(data, sw, ow1, ...)
+assess_coa(dat, sw, ow1, ...)
 }
 \arguments{
-\item{data}{A wide-format data.frame that only contains student's grades of each session.
-\code{assess_coa} assumes the highest score for each session and the final grade is 100,
+\item{dat}{A wide-format data.frame that only contains student's grades of each session.
+\code{assess_coa} assumes a full score of 100 for each session and for the composite final grade,
 given that weights are assigned by users.}
 
 \item{sw}{A vector that weights sessions for the final grade.
-The length of \code{sw} is the number of sessions. Typically,
-the final grade is based on the regular grade and final exam grade,
-in which condition the length of \code{sw} is 2. The range of each weight should be 0-1.
-The sum of \code{sw} should be 1.}
+The length of \code{sw} is the number of sessions. \code{sw} >= 2. The range of each weight must be [0, 1].
+The sum of \code{sw} must be 1.}
 
 \item{ow1}{A vector that weights course objectives for session 1.
 The length of \code{ow1} is the number of course objectives.
-The range of each weight should be 0-1. The sum of \code{ow1} should be 1.}
+The range of each weight must be [0, 1]. The sum of \code{ow1} must be 1.}
 
 \item{...}{ow2, ow3, ...
 Other vectors that weight course objectives for session2, session3, ...
-The number of ow* arguments should be equal to the length of \code{sw}.}
+The number of ow* arguments must be equal to the length of \code{sw}.}
 }
 \value{
 A data.frame containing grades of each session, final grades, and achievements of each

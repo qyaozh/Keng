@@ -4,7 +4,14 @@
 \alias{powered_lm}
 \title{Compute lm's post-hoc power}
 \usage{
-powered_lm(pre = 0.04, pc = 1L, pa = 2L, n = 200L, sig_level = 0.05)
+powered_lm(
+  pre = 0.04,
+  pc = 1L,
+  pa = 2L,
+  n = 200L,
+  sig_level = 0.05,
+  check_n = TRUE
+)
 }
 \arguments{
 \item{pre}{Proportional Reduction in Error.

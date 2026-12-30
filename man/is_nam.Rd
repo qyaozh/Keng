@@ -16,7 +16,7 @@ logical(1).
 Is Numeric Vector with NAs
 }
 \details{
-\code{is_num()} does not allow \code{NA}, \code{is_nam()} does.
+\code{is_nam()} accepts numeric vectors with NAs and with length larger than 2.
 }
 \examples{
 is_nam(1)

@@ -4,7 +4,7 @@
 \alias{powered_r}
 \title{Compute r's post-hoc power}
 \usage{
-powered_r(r = 0.2, n = 200L, sig_level = 0.05)
+powered_r(r = 0.2, n = 200L, sig_level = 0.05, check_n = TRUE)
 }
 \arguments{
 \item{r}{Pearson's correlation. Cohen (1988) suggested >=0.1, >=0.3, and >=0.5 as cut-off values
