@@ -4,16 +4,20 @@
 \alias{assess_coa}
 \title{Assess course objective achievement}
 \usage{
-assess_coa(dat, sw, ow1, ...)
+assess_coa(dat, sw, point, ow1, ...)
 }
 \arguments{
-\item{dat}{A wide-format data.frame that only contains student's grades of each session.
-\code{assess_coa} assumes a full score of 100 for each session and for the composite final grade,
-given that weights are assigned by users.}
+\item{dat}{A wide-format data.frame that only contains students' scores,
+with one column per session.}
 
 \item{sw}{A vector that weights sessions for the final grade.
-The length of \code{sw} is the number of sessions. \code{sw} >= 2. The range of each weight must be [0, 1].
+The length of \code{sw} is the number of sessions. \code{sw} >= 2.
+The range of each weight must be [0, 1].
 The sum of \code{sw} must be 1.}
+
+\item{point}{A numeric vector of maximum possible scores for sessions.
+The length of \code{point} is the number of sessions.
+Typically the score for each session is 100.}
 
 \item{ow1}{A vector that weights course objectives for session 1.
 The length of \code{ow1} is the number of course objectives.
@@ -32,16 +36,18 @@ session_weights, objective_weights_by_session, and objective_weights_weighted_by
 Assess course objective achievement
 }
 \examples{
-data <- data.frame(
+dat <- data.frame(
   session1 = 60 + sample.int(40, 100, 1),
   session2 = 60 + sample.int(40, 100, 1)
 )
-session_weights    <- c(0.4, 0.6)
+sw <- c(0.4, 0.6)
+point <- c(100, 100)
 ow1 <- c(0.1, 0.4, 0.5)
 ow2 <- c(0.2, 0.2, 0.6)
 coa <- assess_coa(
-  data,
-  session_weights,
+  dat,
+  sw,
+  point,
   ow1,
   ow2
 )
