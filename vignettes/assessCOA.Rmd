@@ -23,12 +23,12 @@ library(tidyr)
 
 `assess_coa()` aims to ease the calculation of course objective achievement in Outcome-Based Education. Course objective achievements are actually proportions of objectives' actual grades in objectives' full grades.
 
-`assess_coa()` has the following arguments: `data`, `sw`, and `ow1`. `...` indicates `ow2`, `ow3` ... You could pass as many `ow*` as you need.
+`assess_coa()` has the following arguments: `dat`, `sw`, `point`, and `ow1`. `...` indicates `ow2`, `ow3` ... You could pass as many `ow*` as you need.
 
-`data` is a data.frame that ONLY contains students' grades in each session. Typically, students' final grades are bases on their regular grades and final exam grades, where the number of session is two. You may use more sessions, for example, 4, which are: listening, speaking, reading, and writing. `data` should be in the common wide-format, in which one student occupies a row, and one session occupies a column. The number of columns in `data` corresponds to the number of sessions you need. You may import data from external data file like ".csv" file or Excel files. Here we simulate the grades of two sessions for 100 students.
+`dat` is a data.frame that ONLY contains students' grades in each session. Typically, students' final grades are bases on their regular grades and final exam grades, where the number of session is two. You may use more sessions, for example, 4, which are: listening, speaking, reading, and writing. `dat` should be in the common wide-format, in which one student occupies a row, and one session occupies a column. The number of columns in `dat` corresponds to the number of sessions you need. You may import data from external data file like ".csv" file or Excel files. Here we simulate the grades of two sessions for 100 students.
 
 ```{r}
-data <- data.frame(
+dat <- data.frame(
 session1 = 60 + sample.int(40, 100, 1), 
 session2 = 60 + sample.int(40, 100, 1))
 ```
@@ -65,7 +65,7 @@ ow2 <- c(0.1, 0.3, 0.6)
 It's time for `assess_coa()` to play its role. Pass arguments to it, then assign its return, a data.frame, to `coa`.
 
 ```{r}
-coa <- assess_coa(data, sw, point, ow1, ow2)
+coa <- assess_coa(dat, sw, point, ow1, ow2)
 ```
 
 Now, let's see the data in `coa`:
@@ -74,7 +74,7 @@ Now, let's see the data in `coa`:
 head(coa)
 ```
 
-`coa` has grades of each session (i.e., `session1`, `session2`), final grade (i.e., `final`), and achievements of each objectives (i.e., `objective1`, `objective2`, `objective3`).
+`coa` has scores of each session (i.e., `session1`, `session2`), final total grade (i.e., `total`), and achievements of each objectives (i.e., `objective1`, `objective2`, `objective3`).
 
 `coa` also has an attribute named "weights", which contains `session_weights`, `objective_weights_by_session`, and `objective_weights_weighted_by_session`. `objective_weights_weighted_by_session` is calculated by weighting `objective_weights_by_session` using `sw`, and is used in `assess_coa()` to calculate achievements. Make sure `objective_weights_by_session` is the same as you intended.
 

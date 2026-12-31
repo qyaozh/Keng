@@ -46,10 +46,10 @@ assess_coa <- function(dat,
                        point,
                        ow1,
                        ...) {
-
+  dat_matrix <- data.matrix(dat)
   dots <- list(...)
   ows <- c(list(ow1), dots)
-  all_weights <- c(sw, unlist(ows, use.names = FALSE))
+  all_weights <- unlist(ows, use.names = FALSE)
 
   # sw type
   if (!is_num(sw))
@@ -66,19 +66,10 @@ assess_coa <- function(dat,
     stop("dat must be a data.frame.")
   if (!all(vapply(dat, is_num, logical(1))))
     stop("All columns of dat must be numeric vectors without NA.")
-  if (!all(sweep(dat, 2, point, "<=")))
-    stop("All score in dat must be less or equal to the maximum possible scores in `point`.")
 
   # at least 2 sessions
-  if (length(sw) <=  1)
-    stop("The length of sw must be at least 2.")
   if (ncol(dat) <=  1)
     stop("The number of columns in dat must be at least 2.")
-  if (length(point) <=  1)
-    stop("The length of point must be at least 2.")
-
-  if (!all(vapply(ows, function(x) length(x) >= 2, logical(1))))
-    stop("The length of objective weights of each session must be at least 2.")
 
   # equal length
   if (length(sw) !=  ncol(dat))
@@ -90,28 +81,38 @@ assess_coa <- function(dat,
   if (length(sw) !=  length(point))
     stop("The length of point must be equal to the number of sessions.")
 
+  # range
+  if (!all(sw > 0))
+    stop("All weights in sw must be larger than 0.")
+  if (!all(sw < 1))
+    stop("All weights in sw must be less than 1.")
+  if (any(all_weights < 0))
+    stop("All weights must be equal to or larger than 0.")
+  if (any(all_weights > 1))
+    stop("All weights must be equal to or less than 1")
+  if (any(point <= 0))
+    stop("Each value in `point` is typically 100, and must be larger than 0.")
+
+  # dat score range
+  if (!all(sweep(dat_matrix, 2, point, "<=")))
+    stop("All score in dat must be less or equal to the maximum possible scores in `point`.")
+  if (any(dat < 0))
+    stop("All score in dat must be larger than or equal to 0.")
+
   # weights sum to 1
   if (abs(sum(sw) - 1) > sqrt(.Machine$double.eps))
     stop("The sum of sw must be 1.")
   if (any(abs(vapply(ows, sum, numeric(1)) - 1) > sqrt(.Machine$double.eps)))
     stop("All objective_weights must sum to 1.")
 
-  # range
-  if (any(all_weights < 0))
-    stop("All weights must be equal to or larger than 0.")
-  if (any(all_weights > 1))
-    stop("All weights must be equal to or smaller than 1")
-  if (any(point <= 0))
-    stop("Each value in `point` is typically 100, and must be larger than 0.")
-
   # objective (row) weights by session (column) matrix
   objective_weights_by_session <- matrix(
     unlist(ows, use.names = FALSE),
     ncol = length(sw),
-    dimnames = (list(
-      paste0("objective", 1:length(ow1)),
+    dimnames = list(
+      paste0("objective", seq_along(ow1)),
       names(dat))
-    ))
+    )
 
   # check dat col names
   names_conflicted <- intersect(names(dat), c("total", rownames(objective_weights_by_session)))
@@ -128,11 +129,7 @@ assess_coa <- function(dat,
   # objective (row) weights weighted by session (column) weights
   objective_weights_weighted_by_session <- sweep(objective_weights_by_session, 2, sw, "*")
 
-  if (abs(sum(objective_weights_weighted_by_session) - 1) > sqrt(.Machine$double.eps))
-    stop("The sum of objective (row) weights weighted by session (column) weights must be 1.")
-
   # objective achievement
-  dat_matrix <- data.matrix(dat)
   rates_matrix <- sweep(dat_matrix, 2, point, "/")
   oa_absolute <- objective_weights_weighted_by_session %*% t(rates_matrix)
   rsum_objective_weights_weighted_by_session <- rowSums(objective_weights_weighted_by_session)
