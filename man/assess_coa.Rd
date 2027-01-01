@@ -28,7 +28,7 @@ Other vectors that weight course objectives for session2, session3, ...
 The number of ow* arguments must be equal to the length of \code{sw}.}
 }
 \value{
-A data.frame containing grades of each session, final grades, and achievements of each
+A data.frame containing grades of each session, final total score, and achievements of each
 objective. This data.frame also has an attribute named "weights" that contains a list of
 session_weights, objective_weights_by_session, and objective_weights_weighted_by_session
 }

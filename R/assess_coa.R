@@ -17,9 +17,9 @@
 #' Other vectors that weight course objectives for session2, session3, ...
 #' The number of ow* arguments must be equal to the length of `sw`.
 #'
-#' @returns A data.frame containing grades of each session, final grades, and achievements of each
+#' @returns A data.frame containing grades of each session, final total score, and achievements of each
 #' objective. This data.frame also has an attribute named "weights" that contains a list of
-#' session_weights, objective_weights_by_session, and objective_weights_weighted_by_session
+#' session_weights, objective_weights_by_session, and objective_weights_weighted_by_session.
 #' @export
 #'
 #' @examples dat <- data.frame(
@@ -95,9 +95,9 @@ assess_coa <- function(dat,
 
   # dat score range
   if (!all(sweep(dat_matrix, 2, point, "<=")))
-    stop("All score in dat must be less or equal to the maximum possible scores in `point`.")
+    stop("All scores in dat must be less or equal to the maximum possible scores in `point`.")
   if (any(dat < 0))
-    stop("All score in dat must be larger than or equal to 0.")
+    stop("All scores in dat must be larger than or equal to 0.")
 
   # weights sum to 1
   if (abs(sum(sw) - 1) > sqrt(.Machine$double.eps))
@@ -136,6 +136,8 @@ assess_coa <- function(dat,
   oa <- t(sweep(oa_absolute, 1, rsum_objective_weights_weighted_by_session, "/"))
   total <- dat_matrix %*% sw
 
+  objective_weights_weighted_by_session <- cbind(objective_weights_weighted_by_session,
+                                                 total = rsum_objective_weights_weighted_by_session)
   # cbind
   coa <- cbind(
     dat,
